@@ -1,0 +1,1 @@
+"""ProductPulse application package."""
