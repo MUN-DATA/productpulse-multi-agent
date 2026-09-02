@@ -1,0 +1,216 @@
+{
+  "run_id": "phase2:sol-baseline:pp-g-005:20260828T051812620053Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-v0.1-pp-g-005",
+  "selected_sources": [
+    "behavior",
+    "change"
+  ],
+  "used_steps": 4,
+  "input_tokens": 2109,
+  "output_tokens": 1738,
+  "estimated_cost_usd": "0.043196",
+  "latency_ms": 25309,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 30000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-g-005",
+    "anomaly_summary": "在 2026-08-08 至 2026-08-15 的观察期内，EU Android v6.0 的搜索结果到加购率为 0.546，对比期为 0.600，相对下降 9%。排序模型替换和库存过滤调整均在观察期开始时发生，现有聚合证据无法确认二者中哪一个是根因，也无法排除交互作用。",
+    "affected_scope": [
+      {
+        "name": "app_version",
+        "values": [
+          "6.0"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "android"
+        ]
+      },
+      {
+        "name": "region",
+        "values": [
+          "EU"
+        ]
+      },
+      {
+        "name": "metric",
+        "values": [
+          "search_result_to_add_to_cart_rate"
+        ]
+      },
+      {
+        "name": "observation_period",
+        "values": [
+          "2026-08-08T00:00:00Z/2026-08-15T00:00:00Z"
+        ]
+      },
+      {
+        "name": "comparison_period",
+        "values": [
+          "2026-08-01T00:00:00Z/2026-08-08T00:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "库存可用性过滤调整可能减少了用户可购买或有吸引力的搜索结果，从而促成搜索结果到加购率下降；目前仅有时间和范围上的一致性，不能确认因果。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "behavior:funnel:005",
+          "change:filter:005"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少用户级库存过滤曝光关联。",
+          "缺少过滤前后可售库存、跨境商品覆盖率和结果集变化数据。",
+          "排序模型在相同时间和范围内同时更换，现有数据无法隔离其影响。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "搜索排序模型替换可能降低了结果相关性或购买意图匹配度，从而促成搜索结果到加购率下降；目前仅有时间和范围上的一致性，不能确认因果。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "behavior:segment:005",
+          "change:model:005"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少用户级模型曝光关联。",
+          "缺少新旧模型的离线质量、结果排序变化及查询分层指标。",
+          "库存过滤在相同时间和范围内同时调整，现有数据无法隔离其影响。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "排序模型与库存过滤的交互作用可能共同造成下降，例如模型提升了随后被过滤商品的排名；现有证据不能区分交互效应与任一单独改动的效应。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "change:filter:005",
+          "change:model:005",
+          "behavior:funnel:005"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少模型版本与过滤配置的联合曝光数据。",
+          "缺少过滤前后的候选集、排名及可售状态快照。",
+          "缺少可估计主效应和交互效应的随机化对照。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "EU Android v6.0 在观察期的搜索结果到加购率为 0.546，对比期为 0.600，相对下降 9%。（behavior:funnel:005）",
+      "分群聚合数据报告了相同范围和幅度的下降，但未提供模型或库存过滤曝光关联。（behavior:segment:005）",
+      "EU Android v6.0 的跨境库存可用性过滤在 2026-08-08 发生调整。（change:filter:005）",
+      "EU Android v6.0 的搜索排序模型在 2026-08-08 替换为 ranker-v4。（change:model:005）",
+      "两个改动与指标观察期在时间、平台、区域和应用版本上均对齐。"
+    ],
+    "unknowns": [
+      "下降是否由排序模型、库存过滤、二者交互或未观测的同期因素造成。",
+      "各改动的实际用户级曝光率及曝光重叠程度。",
+      "下降是否集中于特定 OS 版本、查询类型、用户群、商品类别或跨境商品。",
+      "搜索结果曝光量、无结果率、可售结果数、商品详情访问率及加购事件埋点是否同步变化。",
+      "对收入、订单转化、取消率和用户体验的下游影响。"
+    ],
+    "validation_plan": {
+      "recommended_action": "在具备用户级曝光记录且能够安全回退配置的前提下，起草并经审批后运行 2×2 随机对照实验：旧排序+旧过滤、ranker-v4+旧过滤、旧排序+inventory-filter-v6、ranker-v4+inventory-filter-v6。以旧排序+旧过滤为对照，分别估计排序主效应、过滤主效应及交互效应；若无法实施完整析因实验，则依次对单一改动进行小流量回退测试，但识别能力较弱。",
+      "target_scope": [
+        {
+          "name": "app_version",
+          "values": [
+            "6.0"
+          ]
+        },
+        {
+          "name": "platform",
+          "values": [
+            "android"
+          ]
+        },
+        {
+          "name": "region",
+          "values": [
+            "EU"
+          ]
+        },
+        {
+          "name": "experiment_design",
+          "values": [
+            "2x2 factorial randomized controlled experiment"
+          ]
+        },
+        {
+          "name": "treatment_factors",
+          "values": [
+            "ranker-v4 versus prior ranker",
+            "inventory-filter-v6 versus prior filter"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "search_result_to_add_to_cart_rate，按意向治疗口径比较",
+        "各因素的主效应及排序模型×库存过滤交互效应"
+      ],
+      "guardrail_metrics": [
+        "搜索无结果率",
+        "每次搜索的可售结果数",
+        "搜索结果到商品详情访问率",
+        "整体加购率与订单转化率",
+        "收入或毛利指标",
+        "订单取消率及缺货相关取消率",
+        "搜索延迟和错误率"
+      ],
+      "risks": [
+        "恢复旧过滤可能展示不可售或不合规的跨境库存。",
+        "恢复旧排序可能降低搜索质量或引入已修复问题。",
+        "流量不足可能无法区分两个较小主效应或交互效应。",
+        "若曝光日志不准确，实验归因仍会受污染。",
+        "实验期间其他发布可能干扰估计。"
+      ],
+      "stop_conditions": [
+        "任一实验组出现合规、不可售商品展示或安全风险。",
+        "搜索错误率、延迟、无结果率或缺货相关取消率超过预先批准的阈值。",
+        "核心商业或用户体验护栏出现统计和业务上显著的恶化。",
+        "发现随机化、曝光记录或指标埋点异常，导致实验结果不可解释。"
+      ],
+      "rollback_conditions": [
+        "任一处理组触发停止条件时立即回滚该处理组至批准的安全配置。",
+        "若 ranker-v4 的主效应显示显著负向且护栏无抵消收益，回滚排序模型。",
+        "若 inventory-filter-v6 的主效应显示显著负向且不存在合规必要性或其他抵消收益，回滚过滤配置；如涉及合规要求，则采用修正方案而非直接恢复旧配置。",
+        "若仅联合处理出现显著负向交互，避免同时启用两项改动，并对候选集与排序接口进行修正后复测。"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-G-005",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-g-005",
+    "required_source_coverage": 0.6666666666666666,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 0.8,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": false,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

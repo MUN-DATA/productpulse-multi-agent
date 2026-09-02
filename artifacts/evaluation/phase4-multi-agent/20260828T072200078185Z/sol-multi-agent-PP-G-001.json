@@ -1,0 +1,211 @@
+{
+  "run_id": "multi-agent:pp-g-001:20260828T072200112335Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-v0.1-pp-g-001",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 2,
+  "input_tokens": 5312,
+  "output_tokens": 3373,
+  "estimated_cost_usd": "0.088708",
+  "latency_ms": 41347,
+  "budget": {
+    "max_steps": 4,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-g-001",
+    "anomaly_summary": "Android v3.8 new-user registration completion declined 12% versus the comparison period, with the measurable funnel loss concentrated between phone submission and OTP request. The issue is associated with Android 13/14 users in MY and ID and with the international-country-code phone format. The v2 phone formatter flag matches this scope and timing, but causality remains pending controlled validation.",
+    "affected_scope": [
+      {
+        "name": "app_version",
+        "values": [
+          "3.8"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "android"
+        ]
+      },
+      {
+        "name": "os_version",
+        "values": [
+          "13",
+          "14"
+        ]
+      },
+      {
+        "name": "region",
+        "values": [
+          "MY",
+          "ID"
+        ]
+      },
+      {
+        "name": "user_group",
+        "values": [
+          "new_users"
+        ]
+      },
+      {
+        "name": "phone_format",
+        "values": [
+          "international_country_code"
+        ]
+      },
+      {
+        "name": "funnel_stage",
+        "values": [
+          "phone_submit_to_otp_request"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "The signup_phone_formatter_v2 behavior is associated with rejecting or mishandling international-country-code phone numbers for Android 13/14 new users in MY and ID, reducing progression from phone submission to OTP request. Controlled flag rollback is required to validate causality.",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:flag:001",
+          "behavior:funnel:001",
+          "behavior:segment:001",
+          "feedback:theme:001"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "No randomized or matched comparison between formatter-v2-exposed and unexposed users is supplied.",
+          "No phone-validation error-code or client-log breakdown directly links failed submissions to formatter v2.",
+          "The segment evidence is intentionally enriched for affected users and may overstate population-level concentration."
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "A platform-wide OTP backend outage is less supported because iOS registration remained stable and user feedback points to invalid-phone-number handling rather than only OTP delay.",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "feedback:distractor:001"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:counter:001",
+          "feedback:theme:001"
+        ],
+        "information_gaps": [
+          "No backend OTP request success, latency, or provider-level metrics are supplied."
+        ]
+      }
+    ],
+    "known_facts": [
+      "Android v3.8 new users on OS 13/14 in MY and ID had a phone-submit-to-OTP-request rate of 0.68 versus 0.80, a 15% relative decline (behavior:funnel:001).",
+      "The international-country-code segment had registration completion of 0.616 versus 0.700, a 12% relative decline (behavior:segment:001).",
+      "Four v3.8 Android reports from MY and ID concerned invalid phone numbers, though reports are self-selected (feedback:theme:001).",
+      "The signup_phone_formatter_v2 flag was enabled for Android 13/14 new users in MY and ID at the start of the observation window (change:flag:001).",
+      "iOS v3.8 registration completion in MY and ID remained approximately stable at 0.701 versus 0.700 (behavior:counter:001).",
+      "The avatar-compression change affects an unrelated module and does not explain the funnel-stage concentration (change:distractor:001).",
+      "The OTP-delay report predates v3.8 and does not establish a current outage (feedback:distractor:001)."
+    ],
+    "unknowns": [
+      "Whether disabling formatter v2 restores OTP-request and registration-completion rates.",
+      "Whether effects differ between MY and ID, Android 13 and 14, or specific international dialing-code patterns.",
+      "The distribution of phone-validation error codes under formatter v2 versus the prior formatter.",
+      "Whether OTP provider health contributed independently to the decline.",
+      "Absolute sample sizes, variance, and statistical power for the supplied aggregate rates."
+    ],
+    "validation_plan": {
+      "recommended_action": "Run a controlled formatter rollback experiment for eligible Android v3.8 new users: retain signup_phone_formatter_v2 for control and route treatment to the prior formatter. Randomize persistently at user level, stratified by region and OS version. Start with a limited allocation, verify telemetry and error-code integrity, then increase exposure only if guardrails remain healthy. Evaluate treatment lift overall and by MY/ID, Android 13/14, and international-country-code usage.",
+      "target_scope": [
+        {
+          "name": "app_version",
+          "values": [
+            "3.8"
+          ]
+        },
+        {
+          "name": "platform",
+          "values": [
+            "android"
+          ]
+        },
+        {
+          "name": "os_version",
+          "values": [
+            "13",
+            "14"
+          ]
+        },
+        {
+          "name": "region",
+          "values": [
+            "MY",
+            "ID"
+          ]
+        },
+        {
+          "name": "user_group",
+          "values": [
+            "new_users"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "phone_submit_to_otp_request_rate",
+        "new_user_registration_completion_rate",
+        "invalid_phone_number_error_rate"
+      ],
+      "guardrail_metrics": [
+        "OTP request failure rate",
+        "OTP delivery latency and success rate",
+        "duplicate OTP request rate",
+        "registration crash rate",
+        "phone-number validation false-accept rate",
+        "registration completion outside the targeted scope"
+      ],
+      "risks": [
+        "The prior formatter may reintroduce defects that formatter v2 was intended to address.",
+        "Cross-device registration or unstable assignment could contaminate experiment groups.",
+        "Country-specific phone formats may produce heterogeneous effects hidden by aggregate results.",
+        "Missing or changed validation telemetry could create an apparent improvement without a real user outcome improvement."
+      ],
+      "stop_conditions": [
+        "Stop ramp-up if crash rate, OTP request failure rate, or validation false-accept rate materially worsens in treatment.",
+        "Stop if assignment integrity, exposure logging, or primary funnel telemetry is incomplete.",
+        "Stop for evidence of harmful phone-number normalization or routing in either region."
+      ],
+      "rollback_conditions": [
+        "Restore formatter v2 for all experiment treatment users if any safety guardrail breaches its predefined threshold.",
+        "End the experiment and retain the prior formatter for the affected scope if treatment produces a statistically and operationally meaningful recovery in both OTP-request progression and registration completion without guardrail harm.",
+        "If results are inconclusive, return to the pre-experiment allocation and do not expand beyond Android 13/14 new users in MY and ID."
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-G-001",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-g-001",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

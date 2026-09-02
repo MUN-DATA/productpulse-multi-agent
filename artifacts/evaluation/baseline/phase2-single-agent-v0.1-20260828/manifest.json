@@ -1,0 +1,79 @@
+{
+  "baseline_version": "phase2-single-agent-v0.1",
+  "executed_at_utc": "2026-08-28T05:14:47Z",
+  "prompt_version": "single-agent-v0.2",
+  "data_kind": "synthetic",
+  "data_snapshots": [
+    "synthetic-v0.1-pp-g-001",
+    "synthetic-v0.1-pp-g-002",
+    "synthetic-v0.1-pp-g-003",
+    "synthetic-v0.1-pp-g-004",
+    "synthetic-v0.1-pp-g-005"
+  ],
+  "models": {
+    "smoke": "gpt-5.6-luna",
+    "formal_baseline": "gpt-5.6-sol"
+  },
+  "configuration": {
+    "reasoning_effort": "low",
+    "request_max_output_tokens": 2200,
+    "max_attempts": 2,
+    "batch_max_cost_usd": "1.00",
+    "store_responses": false
+  },
+  "usage": {
+    "successful_model_calls": 12,
+    "retry_calls": 0,
+    "input_tokens": 13040,
+    "output_tokens": 9897,
+    "estimated_cost_usd": "0.2196056"
+  },
+  "sol_five_case_summary": {
+    "completed_runs": 5,
+    "deterministic_full_passes": 1,
+    "manual_acceptable_top_1_or_correct_restraint": 5,
+    "mean_required_source_coverage": 0.7333333333,
+    "mean_required_evidence_coverage": 0.83,
+    "citation_availability_rate": 1.0,
+    "hitl_correct_cases": 4,
+    "validation_constraint_completeness": 1.0,
+    "input_tokens": 11140,
+    "output_tokens": 8659,
+    "estimated_cost_usd": "0.217740",
+    "p50_latency_ms": 24547,
+    "max_latency_ms": 26720
+  },
+  "case_outcomes": [
+    {
+      "case_id": "PP-G-001",
+      "deterministic_passed": false,
+      "failure": "feedback source and feedback:theme:001 were omitted"
+    },
+    {
+      "case_id": "PP-G-002",
+      "deterministic_passed": false,
+      "failure": "feedback source and feedback:theme:002 were omitted"
+    },
+    {
+      "case_id": "PP-G-003",
+      "deterministic_passed": true,
+      "failure": null
+    },
+    {
+      "case_id": "PP-G-004",
+      "deterministic_passed": false,
+      "failure": "feedback source and feedback:theme:004 were omitted"
+    },
+    {
+      "case_id": "PP-G-005",
+      "deterministic_passed": false,
+      "failure": "feedback was omitted and HITL was triggered before required follow-up evidence"
+    }
+  ],
+  "integrity_notes": [
+    "All five Sol outputs were retained; failed cases were not rerun or removed.",
+    "The PP-G-003 smoke was re-scored after correcting a non-applicable rollback-condition rule; Luna was not called again.",
+    "PP-G-001 was exported from its completed PostgreSQL trace after correcting historical_incident from an invalid fourth source to a Change evidence type; Sol was not called again.",
+    "Golden truth was loaded only after each Agent run and was never included in model context."
+  ]
+}

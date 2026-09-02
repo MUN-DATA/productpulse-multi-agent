@@ -1,0 +1,217 @@
+{
+  "run_id": "phase2:sol-baseline:pp-g-002:20260828T051704500914Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-v0.1-pp-g-002",
+  "selected_sources": [
+    "behavior",
+    "change"
+  ],
+  "used_steps": 4,
+  "input_tokens": 2357,
+  "output_tokens": 1745,
+  "estimated_cost_usd": "0.044328",
+  "latency_ms": 23971,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 30000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-g-002",
+    "anomaly_summary": "在 2026-07-16 至 2026-07-23 的 Android v5.2 观察窗口内，3DS 返回到订单确认的转化率由对照期的 90% 降至 75%；Samsung 3DS 用户降至 65%。下降发生在 v5.2 更换支付 SDK 和 3DS 深链回调处理器之后，但现有证据只能支持关联性假设，不能确认因果。",
+    "affected_scope": [
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-07-16T00:00:00Z–2026-07-23T00:00:00Z"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "android"
+        ]
+      },
+      {
+        "name": "app_version",
+        "values": [
+          "5.2"
+        ]
+      },
+      {
+        "name": "checkout_stage",
+        "values": [
+          "three_ds_return_to_order_confirm"
+        ]
+      },
+      {
+        "name": "device",
+        "values": [
+          "samsung（下降最明显）"
+        ]
+      },
+      {
+        "name": "user_group",
+        "values": [
+          "all_3ds",
+          "samsung_3ds"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "Android v5.2 中新增的 3DS 深链回调处理器或 payments-7.4 SDK 集成可能导致部分 3DS 返回未能继续触发订单确认，且该问题可能在 Samsung 设备上更突出。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:release:002",
+          "behavior:funnel:002",
+          "behavior:segment:002"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "无法区分 payments-7.4 SDK 与 deep-link handler v2 各自的影响。",
+          "缺少回调接收、URI 解析、Activity 生命周期、异常和订单确认请求的逐步遥测。",
+          "缺少 Android v5.1、其他 Android 设备族及非 3DS 流程的同期分层数据。",
+          "尚不清楚 Samsung 差异是否受 OS 版本、浏览器或支付提供商构成影响。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "支付授权失败不太可能是当前 3DS 返回后转化下降的主要解释，因为观察期授权成功率与对照期均为 95%；但该指标不能证明应用回调链路健康。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:counter:002"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:funnel:002",
+          "behavior:segment:002"
+        ],
+        "information_gaps": [
+          "授权指标的人群与 3DS 返回漏斗人群并非完全一致。",
+          "缺少按设备、SDK、3DS 状态和提供商拆分的授权结果。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "7 月 11 日的支付提供商延迟事件不太可能解释本次下降，因为它早于 v5.2 观察窗口，且观察期授权成功率稳定。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [
+          "change:distractor:002",
+          "behavior:counter:002"
+        ],
+        "information_gaps": [
+          "缺少观察窗口内提供商延迟、错误率及 3DS 回调投递健康度数据。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "Android v5.2 于 2026-07-16 引入 payments-7.4 SDK，并将 3DS 深链回调处理器替换为 v2。该变更与观察窗口起点对齐。[change:release:002]",
+      "Android v5.2 全部 3DS 用户的 three_ds_return_to_order_confirm_rate 从对照期 90% 降至观察期 75%，相对下降约 16.7%。[behavior:funnel:002]",
+      "Samsung 3DS 用户的同一漏斗指标从 90% 降至 65%，相对下降约 27.8%。[behavior:segment:002]",
+      "观察期支付授权成功率为 95%，与对照期 95% 相同。[behavior:counter:002]",
+      "已记录的提供商延迟事件发生于 2026-07-11，早于本次观察窗口。[change:distractor:002]"
+    ],
+    "unknowns": [
+      "任务描述中的“支付页访问量正常”没有随附可引用证据，当前无法独立验证。",
+      "没有直接的 checkout_completion_rate 数值；现有异常证据仅覆盖 3DS 返回到订单确认这一子漏斗。",
+      "未知异常是否仅影响 Samsung，还是所有 Android 设备均受影响但程度不同。",
+      "未知失败发生在深链未到达、回调解析、状态恢复、订单确认请求还是后端确认阶段。",
+      "未知受影响订单量、收入影响和统计不确定性。",
+      "缺少地区、Samsung 型号、Android OS、浏览器/WebView、支付提供商和 3DS 挑战类型分层。"
+    ],
+    "validation_plan": {
+      "recommended_action": "起草问题单供人工审批：在 Android v5.2 的 3DS 回调链路增加分阶段遥测，并优先针对 Samsung 设备执行受控验证。分别记录 three_ds_return、deep_link_received、callback_parsed、payment_state_restored、order_confirm_requested 和 order_confirmed；按设备、OS、SDK、处理器版本及提供商分层。若可独立配置，在小流量 Samsung 3DS 流量中回退 deep-link handler v2（保持 payments-7.4 不变），与当前实现比较，以区分回调处理器与 SDK 影响。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "android"
+          ]
+        },
+        {
+          "name": "app_version",
+          "values": [
+            "5.2"
+          ]
+        },
+        {
+          "name": "device",
+          "values": [
+            "samsung",
+            "其他 Android 设备作为对照"
+          ]
+        },
+        {
+          "name": "user_group",
+          "values": [
+            "3ds"
+          ]
+        },
+        {
+          "name": "checkout_stage",
+          "values": [
+            "three_ds_return_to_order_confirm"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "three_ds_return_to_order_confirm_rate",
+        "deep_link_received / three_ds_return",
+        "callback_parsed / deep_link_received",
+        "order_confirm_requested / callback_parsed",
+        "order_confirmed / order_confirm_requested"
+      ],
+      "guardrail_metrics": [
+        "payment_authorization_success_rate",
+        "整体 checkout_completion_rate",
+        "支付错误率和崩溃率",
+        "重复订单率",
+        "支付后未生成订单率",
+        "退款或人工客服联系率"
+      ],
+      "risks": [
+        "回退回调处理器可能与 payments-7.4 不兼容。",
+        "新增遥测可能包含敏感支付上下文，必须避免记录支付凭据和完整回调参数。",
+        "设备与 OS 构成差异可能混淆实验结果。",
+        "小流量验证可能不足以检测 Samsung 子群差异。"
+      ],
+      "stop_conditions": [
+        "出现支付凭据、个人信息或完整 3DS 回调参数被记录的风险。",
+        "实验组崩溃率、重复订单率或支付后未生成订单率显著恶化。",
+        "发现回退处理器与 payments-7.4 存在明确兼容性错误。"
+      ],
+      "rollback_conditions": [
+        "实验组 three_ds_return_to_order_confirm_rate 相对当前实现进一步下降。",
+        "实验组支付授权成功率下降或支付错误率明显上升。",
+        "重复订单、错误订单状态或崩溃指标超过既定发布阈值。"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-G-002",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-g-002",
+    "required_source_coverage": 0.6666666666666666,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 0.8,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

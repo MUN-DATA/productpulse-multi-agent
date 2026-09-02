@@ -1,0 +1,233 @@
+{
+  "run_id": "phase2:sol-baseline:pp-g-001:20260828T051637662233Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-v0.1-pp-g-001",
+  "selected_sources": [
+    "behavior",
+    "change"
+  ],
+  "used_steps": 4,
+  "input_tokens": 2372,
+  "output_tokens": 1857,
+  "estimated_cost_usd": "0.046628",
+  "latency_ms": 26720,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 30000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-g-001",
+    "anomaly_summary": "2026-06-10至2026-06-17，v3.8 Android 13/14、MY/ID 新用户的注册漏斗出现下降：国际区号手机号用户注册完成率相对比较期下降12%，且 phone_submit→otp_request 转化率下降15%。同期 iOS 聚合注册完成率基本稳定。证据支持将问题定位到 Android 提交手机号至请求 OTP 之间，并优先怀疑同期启用的 v2 手机号格式化器，但目前不能确认因果。",
+    "affected_scope": [
+      {
+        "name": "app_version",
+        "values": [
+          "3.8"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "android"
+        ]
+      },
+      {
+        "name": "os_version",
+        "values": [
+          "13",
+          "14"
+        ]
+      },
+      {
+        "name": "region",
+        "values": [
+          "MY",
+          "ID"
+        ]
+      },
+      {
+        "name": "user_group",
+        "values": [
+          "new_users"
+        ]
+      },
+      {
+        "name": "funnel_stage",
+        "values": [
+          "phone_submit_to_otp_request"
+        ]
+      },
+      {
+        "name": "phone_format",
+        "values": [
+          "international_country_code"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "v3.8 中启用的 signup_phone_formatter_v2 可能在 Android 13/14 的 MY/ID 国际区号号码上产生错误或不兼容的标准化结果，导致 OTP 请求未发起或被拒绝，进而降低注册完成率。该判断是相关性假设，不是已确认因果。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:flag:001",
+          "behavior:funnel:001",
+          "behavior:segment:001",
+          "behavior:counter:001"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少按功能开关实际曝光与未曝光分组的转化对比。",
+          "缺少格式化前后号码、客户端校验失败、OTP API 请求及响应错误码数据。",
+          "缺少非国际区号格式用户的同口径对照。",
+          "尚不清楚 Android 13/14 之外的 Android 版本是否正常。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "Android 特有的 OTP 客户端调用或服务交互异常也可能造成 phone_submit→otp_request 下滑；iOS 稳定反驳全平台后端故障，但不能排除仅影响 Android 请求格式或客户端集成的故障。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "behavior:funnel:001",
+          "behavior:counter:001"
+        ],
+        "contradicting_evidence_ids": [
+          "change:flag:001"
+        ],
+        "information_gaps": [
+          "没有 OTP API 按平台、系统版本、地区和错误码拆分的成功率或延迟数据。",
+          "没有客户端崩溃、异常或网络请求日志。",
+          "无法区分请求未发出与服务端拒绝。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "同期的头像上传压缩更新不太可能解释注册下降，因为其模块与异常漏斗阶段不一致；仅有发布时间一致不足以支持该原因。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "change:distractor:001"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:funnel:001",
+          "behavior:segment:001"
+        ],
+        "information_gaps": [
+          "缺少证明头像流程是否在注册完成前被调用的流程依赖信息。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "Android 13/14、v3.8、MY/ID 新用户的 phone_submit→otp_request 转化率为0.68，对比值为0.80，相对下降15% [behavior:funnel:001]。",
+      "同一观察窗口内，Android 国际区号手机号分群的注册完成率为0.616，对比值为0.700，相对下降12%；该分群被刻意富集为受影响用户，不能直接代表全部 Android 用户 [behavior:segment:001]。",
+      "iOS v3.8、MY/ID 新用户注册完成率为0.701，对比值为0.700，基本稳定，构成对全平台后端故障的反证 [behavior:counter:001]。",
+      "signup_phone_formatter_v2 于2026-06-10启用，范围为 v3.8 Android 13/14、MY/ID 新用户，与已观察异常在时间和已知人群范围上对齐 [change:flag:001]。",
+      "头像上传压缩更新也在同期部署，但属于无关模块，模块对齐较弱 [change:distractor:001]。"
+    ],
+    "unknowns": [
+      "Android 全量注册完成率的样本量、绝对变化及统计不确定性未提供。",
+      "功能开关的实际曝光率、分配机制和用户级曝光日志未提供。",
+      "受影响号码的格式化输入输出及 OTP 请求错误原因未知。",
+      "Android 其他系统版本、其他地区、其他手机号格式及旧 app 版本的表现未知。",
+      "比较期是否存在流量来源、号码结构或运营活动等构成变化未知。",
+      "未提供 OTP 请求量、成功率、服务端错误率、客户端异常率和延迟指标。"
+    ],
+    "validation_plan": {
+      "recommended_action": "起草一个受控回退实验：在 v3.8 Android 13/14、MY/ID 新用户中，按用户稳定随机分流；处理组关闭 signup_phone_formatter_v2 或回退至旧格式化器，对照组维持 v2。优先从小比例开始，并记录功能开关曝光、格式化结果、OTP 请求是否发出及脱敏错误码。只有当处理组的 phone_submit→otp_request 和注册完成率相对恢复、且号码/OTP 错误同步下降时，才增强 H1；实验结果仍不等同于无条件确认因果。",
+      "target_scope": [
+        {
+          "name": "app_version",
+          "values": [
+            "3.8"
+          ]
+        },
+        {
+          "name": "platform",
+          "values": [
+            "android"
+          ]
+        },
+        {
+          "name": "os_version",
+          "values": [
+            "13",
+            "14"
+          ]
+        },
+        {
+          "name": "region",
+          "values": [
+            "MY",
+            "ID"
+          ]
+        },
+        {
+          "name": "user_group",
+          "values": [
+            "new_users"
+          ]
+        },
+        {
+          "name": "feature_flag",
+          "values": [
+            "signup_phone_formatter_v2"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "phone_submit_to_otp_request_rate",
+        "new_user_registration_completion_rate",
+        "OTP request initiation rate by experiment arm"
+      ],
+      "guardrail_metrics": [
+        "OTP API rejection/error rate by code",
+        "invalid-phone-format validation rate",
+        "duplicate OTP request rate",
+        "registration latency",
+        "client crash and exception rate",
+        "support contacts related to signup or OTP"
+      ],
+      "risks": [
+        "回退旧格式化器可能重新引入已修复的号码标准化问题。",
+        "实验分流若未按用户稳定绑定，可能造成跨组污染或重复 OTP。",
+        "低流量分群可能导致统计功效不足。",
+        "记录号码格式时存在隐私风险，必须仅使用脱敏或结构化诊断字段。"
+      ],
+      "stop_conditions": [
+        "任一实验组出现显著的崩溃、OTP 重复发送或安全/隐私事件。",
+        "OTP API 错误率或注册完成率相对实验前基线明显恶化。",
+        "发现分流、曝光记录或指标埋点不可靠，无法解释组间差异。"
+      ],
+      "rollback_conditions": [
+        "关闭 v2 的处理组在预设最小样本量后未改善主要指标，或主要指标恶化。",
+        "处理组的 OTP 重复发送、无效号码接受率、崩溃率或支持工单超过预设安全阈值。",
+        "出现任何号码数据泄露、合规或账户安全风险。"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-G-001",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-g-001",
+    "required_source_coverage": 0.6666666666666666,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 0.75,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

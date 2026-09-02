@@ -1,0 +1,220 @@
+{
+  "run_id": "multi-agent:pp-g-002:20260828T072241491916Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-v0.1-pp-g-002",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 2,
+  "input_tokens": 5296,
+  "output_tokens": 3724,
+  "estimated_cost_usd": "0.095664",
+  "latency_ms": 44974,
+  "budget": {
+    "max_steps": 4,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-g-002",
+    "anomaly_summary": "在 2026-07-16 至 2026-07-23 的观察期内，Android v5.2 的 3DS 返回到订单确认转化率由对照期的 90% 降至 75%，Samsung 3DS 群体降至 65%。支付授权成功率保持 95%，表明异常与授权环节本身不一致，更集中在 3DS 返回后的订单确认路径。v5.2 同期更换了支付 SDK 和 3DS 深链回调处理器；该变更与异常相关，但因缺少回调级遥测和支付状态对账，因果关系仍待验证。",
+    "affected_scope": [
+      {
+        "name": "app_version",
+        "values": [
+          "5.2"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "android"
+        ]
+      },
+      {
+        "name": "device",
+        "values": [
+          "samsung（影响最明显）"
+        ]
+      },
+      {
+        "name": "user_group",
+        "values": [
+          "3DS checkout"
+        ]
+      },
+      {
+        "name": "funnel_stage",
+        "values": [
+          "three_ds_return → order_confirmed"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-07-16T00:00:00Z–2026-07-23T00:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "Android v5.2 的支付 SDK 升级或新版 3DS 深链回调处理器可能使部分 3DS 返回未继续触发订单确认；该关联在 Samsung 设备上更强，仍待回调遥测及支付状态对账验证。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:release:002",
+          "behavior:funnel:002",
+          "behavior:segment:002",
+          "feedback:theme:002",
+          "behavior:counter:002"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少按设备、SDK/处理器版本划分的 3DS 深链接收、解析、恢复会话及订单确认调用遥测。",
+          "缺少受影响尝试的支付授权状态、订单状态与客户端回调状态逐笔对账。",
+          "缺少 Samsung 机型、Android OS 版本及应用前后台状态细分，无法判断是否仅为特定系统行为。",
+          "尚无回滚旧回调处理器或对照实验结果，因此不能仅凭时间重合推断因果。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "支付网关授权失败不是当前漏斗下降的主要解释；异常更可能发生在授权后或 3DS 返回后的应用流程。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:counter:002",
+          "behavior:funnel:002"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "稳定的总体授权成功率不能证明单个受影响交易的应用回调健康，仍需逐笔状态对账。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "优惠券错误和观察期前的短时提供商延迟事件与当前 Samsung 3DS 异常的范围或时间窗口不匹配，现有证据不支持将其作为主要解释。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "feedback:distractor:002",
+          "change:distractor:002",
+          "behavior:segment:002"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "未提供优惠券错误量级与总体结账完成率贡献，但其发生阶段和设备分布已与核心异常不匹配。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "behavior:funnel:002 显示 Android v5.2 全部 3DS 群体的 three_ds_return_to_order_confirm_rate 从 0.90 降至 0.75，相对下降 16.67%。",
+      "behavior:segment:002 显示 Samsung 3DS 群体同一转化率从 0.90 降至 0.65，相对下降 27.78%，降幅大于整体群体。",
+      "behavior:counter:002 显示支付授权成功率在观察期和对照期均为 0.95。",
+      "change:release:002 记录 v5.2 同时升级至 payments-7.4，并替换了 Android 3DS 深链回调处理器。",
+      "feedback:theme:002 包含 Android v5.2、MY 地区的 3DS 返回失败报告，但用户报告无法区分网关与应用回调故障。",
+      "feedback:distractor:002 的优惠券错误发生在 3DS 之前，且未集中于 Samsung。",
+      "change:distractor:002 所述提供商延迟发生在观察窗口之前，且仅持续 12 分钟。"
+    ],
+    "unknowns": [
+      "checkout_completion_rate 的总体绝对值、样本量、置信区间和流量稳定性未提供。",
+      "异常是否覆盖所有地区，或集中于 MY 等特定地区，尚不明确。",
+      "受影响 Samsung 的具体机型、Android OS、浏览器/WebView 和应用前后台状态未知。",
+      "3DS 返回事件是否代表深链已被客户端正确接收和解析未知。",
+      "授权成功但未确认订单的交易数量、最终结算状态及重复扣款风险未知。",
+      "payments-7.4 SDK 与新版深链处理器各自的独立影响尚未分离。"
+    ],
+    "validation_plan": {
+      "recommended_action": "创建验证型问题单：针对 Android v5.2 的 3DS 返回链路补充 deep-link received、URI parsed、session restored、confirmation requested、order confirmed 和 failure reason 遥测，并将 payment attempt、authorization、3DS transaction 与 order ID 逐笔关联。先在 Samsung 3DS 流量中对新版回调处理器与旧处理器进行受控灰度对照；若无法安全并行，则对小比例 Samsung 流量回滚旧处理器。该动作仅验证关联，不应在完成支付状态对账前发布永久修复。",
+      "target_scope": [
+        {
+          "name": "app_version",
+          "values": [
+            "5.2"
+          ]
+        },
+        {
+          "name": "platform",
+          "values": [
+            "android"
+          ]
+        },
+        {
+          "name": "device",
+          "values": [
+            "samsung",
+            "非 Samsung 对照"
+          ]
+        },
+        {
+          "name": "user_group",
+          "values": [
+            "3DS checkout"
+          ]
+        },
+        {
+          "name": "component",
+          "values": [
+            "payments-7.4",
+            "3DS deep-link callback handler v2"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "three_ds_return_to_order_confirm_rate",
+        "checkout_completion_rate",
+        "3DS deep-link received-to-session-restored rate",
+        "session-restored-to-confirmation-requested rate"
+      ],
+      "guardrail_metrics": [
+        "payment_authorization_success_rate",
+        "重复订单率",
+        "重复扣款或已授权未下单率",
+        "崩溃率与 ANR 率",
+        "非 Samsung 3DS 转化率",
+        "非 3DS 结账完成率"
+      ],
+      "risks": [
+        "回滚回调处理器可能与 payments-7.4 不兼容。",
+        "重放或重复处理 3DS 回调可能造成重复确认或重复订单。",
+        "支付授权与订单状态未对账时，表面转化恢复可能掩盖资金状态不一致。",
+        "小流量或设备型号混合可能导致对照结果不稳定。"
+      ],
+      "stop_conditions": [
+        "出现重复扣款、重复订单或订单与支付状态不可逆不一致。",
+        "实验组支付授权成功率相对对照组显著恶化。",
+        "崩溃率或 ANR 率超出既有发布阈值。",
+        "无法可靠关联 payment attempt、3DS transaction 与 order ID。"
+      ],
+      "rollback_conditions": [
+        "灰度处理器使 three_ds_return_to_order_confirm_rate 或 checkout_completion_rate 进一步下降。",
+        "出现新增的深链解析失败、会话恢复失败或确认请求失败。",
+        "任何资金安全或订单一致性守护指标触发。"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-G-002",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-g-002",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

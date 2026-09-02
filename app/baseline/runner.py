@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from decimal import Decimal
 from typing import List
 from uuid import uuid4
 
@@ -23,7 +24,9 @@ class SingleAgentRunResult:
     used_steps: int
     input_tokens: int
     output_tokens: int
+    estimated_cost_usd: Decimal
     latency_ms: int
+    available_evidence_ids: List[str]
 
 
 class SingleAgentRunner:
@@ -86,7 +89,8 @@ class SingleAgentRunner:
                         ],
                     },
                     output_summary={
-                        "selected_sources": [value.value for value in selected_sources]
+                        "selected_sources": [value.value for value in selected_sources],
+                        "attempt_count": selection.attempt_count,
                     },
                     input_tokens=selection.usage.input_tokens,
                     output_tokens=selection.usage.output_tokens,
@@ -151,6 +155,7 @@ class SingleAgentRunner:
                             item.hypothesis_id for item in diagnosis.value.hypotheses
                         ],
                         "requires_human_approval": diagnosis.value.requires_human_approval,
+                        "attempt_count": diagnosis.attempt_count,
                     },
                     input_tokens=diagnosis.usage.input_tokens,
                     output_tokens=diagnosis.usage.output_tokens,
@@ -175,7 +180,9 @@ class SingleAgentRunner:
                 used_steps=tracker.used_steps,
                 input_tokens=tracker.input_tokens,
                 output_tokens=tracker.output_tokens,
+                estimated_cost_usd=tracker.estimated_cost_usd,
                 latency_ms=tracker.elapsed_ms(),
+                available_evidence_ids=[item.evidence_id for item in evidence],
             )
         except Exception as error:
             status = "budget_exceeded" if isinstance(error, BudgetExceededError) else "failed"

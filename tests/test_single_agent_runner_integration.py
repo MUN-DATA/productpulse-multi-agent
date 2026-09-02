@@ -15,6 +15,7 @@ from app.models.diagnosis import (
     ConfidenceLevel,
     DiagnosisReport,
     RootCauseHypothesis,
+    ScopeDimension,
     ValidationPlan,
 )
 from app.models.evidence import SourceType
@@ -57,7 +58,7 @@ def _report(
     return DiagnosisReport(
         investigation_id=investigation_id,
         anomaly_summary="Offline scripted plumbing validation; not a quality result.",
-        affected_scope={},
+        affected_scope=[ScopeDimension(name="scope", values=["synthetic-test"])],
         hypotheses=[
             RootCauseHypothesis(
                 hypothesis_id="hypothesis:dry-run:1",
@@ -72,7 +73,7 @@ def _report(
         unknowns=unknowns or [],
         validation_plan=ValidationPlan(
             recommended_action="Continue with evidence-aware validation.",
-            target_scope={},
+            target_scope=[ScopeDimension(name="scope", values=["synthetic-test"])],
             primary_metrics=["primary_metric"],
             guardrail_metrics=["guardrail_metric"],
             risks=["This is an offline scripted test."],
@@ -141,6 +142,31 @@ def test_pp_g_001_dry_run_uses_all_three_sources(settings: Settings) -> None:
     assert len(traces.steps) == 5
 
 
+def test_pp_g_002_dry_run_cites_gateway_counter_evidence(settings: Settings) -> None:
+    traces = InMemoryTraceRepository()
+    runner = _runner(
+        settings,
+        "investigation:pp-g-002",
+        [SourceType.behavior, SourceType.feedback, SourceType.change],
+        _report(
+            "investigation:pp-g-002",
+            [
+                "behavior:funnel:002",
+                "behavior:segment:002",
+                "feedback:theme:002",
+                "change:release:002",
+            ],
+            ["behavior:counter:002"],
+            approval=True,
+        ),
+        traces,
+    )
+    result = runner.run("investigation:pp-g-002", run_id="dry-run:test:002")
+    hypothesis = result.report.hypotheses[0]
+    assert "behavior:counter:002" in hypothesis.contradicting_evidence_ids
+    assert result.report.requires_human_approval is True
+
+
 def test_pp_g_003_dry_run_does_not_mechanically_call_feedback(
     settings: Settings,
 ) -> None:
@@ -161,6 +187,35 @@ def test_pp_g_003_dry_run_does_not_mechanically_call_feedback(
     assert result.selected_sources == [SourceType.behavior, SourceType.change]
     assert all(step.step_name != "feedback_tool" for step in traces.steps)
     assert result.report.requires_human_approval is False
+
+
+def test_pp_g_004_dry_run_preserves_primary_and_secondary_evidence(
+    settings: Settings,
+) -> None:
+    traces = InMemoryTraceRepository()
+    runner = _runner(
+        settings,
+        "investigation:pp-g-004",
+        [SourceType.behavior, SourceType.feedback, SourceType.change],
+        _report(
+            "investigation:pp-g-004",
+            [
+                "behavior:cohort:004",
+                "behavior:counter:004",
+                "feedback:theme:004",
+                "change:config:004",
+                "change:distractor:004",
+            ],
+            ["behavior:scope:004"],
+            approval=True,
+        ),
+        traces,
+    )
+    result = runner.run("investigation:pp-g-004", run_id="dry-run:test:004")
+    cited_ids = set(result.report.hypotheses[0].supporting_evidence_ids)
+    assert "change:config:004" in cited_ids
+    assert "change:distractor:004" in cited_ids
+    assert result.report.requires_human_approval is True
 
 
 def test_pp_g_005_dry_run_preserves_information_gap(settings: Settings) -> None:

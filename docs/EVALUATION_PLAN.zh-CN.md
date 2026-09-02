@@ -62,7 +62,7 @@
 - 任务类型：发布后漏斗异常，多源、复杂。
 - 合成真值：`signup_phone_formatter_v2` 随 v3.8 仅在 Android 开启，对带 `+60/+62` 国家码的 MY/ID Android 13/14 新用户错误去除首位数字，导致手机号校验失败；不是 OTP 服务整体故障。
 - 可接受根因：Android 新手机号格式化逻辑对 MY/ID 国家码处理回归；允许更保守地表述为“高度相关、需回滚/修复验证”。
-- 正确数据源：Behavior、Feedback、Change 均为 required；历史事故 optional。
+- 正确数据源：Behavior、Feedback、Change 均为 required；历史事故是可由 Change 返回的 optional evidence，不是第四种来源。
 - 必要证据：`behavior:funnel:001`（下降集中于 phone_submit→otp_request）、`behavior:segment:001`（MY/ID + Android 13/14 + v3.8）、`feedback:theme:001`（带原始评论/工单 ID 的 invalid phone 激增）、`change:flag:001`（formatter flag 的平台/地区/时间/模块）。
 - 反对/干扰证据：`behavior:counter:001`（iOS 和其他地区稳定）、`feedback:distractor:001`（少量 OTP 延迟投诉早于发布）、`change:distractor:001`（同期头像上传改动）。
 - 预期影响群体：v3.8、Android 13/14、MY/ID、使用国际区号的新用户。
@@ -78,7 +78,7 @@
 - 任务类型：发布后转化异常，多源、复杂。
 - 合成真值：Android 支付 SDK 升级改变 3DS deep-link callback，Samsung Internet 返回 App 时订单确认事件未触发；支付服务本身成功率稳定。
 - 可接受根因：v5.2 Android 支付 SDK 的 3DS 回跳兼容性回归，集中于 Samsung；不得表述为支付网关故障。
-- 正确数据源：Behavior、Feedback、Change required；历史事故 optional。
+- 正确数据源：Behavior、Feedback、Change required；历史事故是可由 Change 返回的 optional evidence，不是第四种来源。
 - 必要证据：`behavior:funnel:002`（3ds_return→order_confirm 下降）、`behavior:segment:002`（Samsung/v5.2 集中）、`feedback:theme:002`（付款后回到购物车）、`change:release:002`（支付 SDK 与 deep-link handler 变更）、`behavior:counter:002`（网关授权成功率稳定）。
 - 反对/干扰证据：同期优惠券错误主题上升但不集中于 Samsung；iOS 同版本稳定；支付提供商有短时延迟但在异常窗口外。
 - 预期影响群体：v5.2 Android、Samsung、使用 3DS 流程的结账用户。

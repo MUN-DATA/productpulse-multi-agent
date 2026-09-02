@@ -1,0 +1,217 @@
+{
+  "run_id": "phase2:sol-baseline:pp-g-004:20260828T051748010440Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-v0.1-pp-g-004",
+  "selected_sources": [
+    "behavior",
+    "change"
+  ],
+  "used_steps": 4,
+  "input_tokens": 2402,
+  "output_tokens": 1876,
+  "estimated_cost_usd": "0.047128",
+  "latency_ms": 24547,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 30000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-g-004",
+    "anomaly_summary": "v4.6 发布后一周，关闭 onboarding reminder 的新用户 D1 留存率为 50%，对比期为 60%；同期启用 reminder 的新用户维持在 60%。Android 低内存旧设备的启动崩溃受影响用户占比升至 2%，但其范围不足以单独解释跨 Android/iOS 新用户的广泛留存下降。因此，现有证据不支持将整体 D1 留存下降主要归因于启动崩溃；错误关闭 reminder 是更符合时间、人口和指标分层的候选解释，但仍不能确认为因果。",
+    "affected_scope": [
+      {
+        "name": "app_version",
+        "values": [
+          "4.6"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-07-30T00:00:00Z/2026-08-06T00:00:00Z"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "android",
+          "ios"
+        ]
+      },
+      {
+        "name": "user_group",
+        "values": [
+          "new_users",
+          "reminder_disabled_new_users"
+        ]
+      },
+      {
+        "name": "metric",
+        "values": [
+          "day_1_retention_rate"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "v4.6 remote-config 将新用户 onboarding reminder 默认错误关闭，可能是 D1 留存下降的主要贡献因素。该假设具有时间、版本、用户群和指标分层的一致性，但观察性 cohort 无法排除 reminder 启用状态背后的用户选择、配置分配或其他混杂因素。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:config:004",
+          "behavior:cohort:004",
+          "behavior:counter:004"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少随机或准随机的 reminder 恢复对照。",
+          "缺少 reminder enabled/disabled 两组样本量、置信区间及分配机制。",
+          "缺少实际推送送达率、授权率、打开率以及按平台分层的 D1 留存。",
+          "缺少全体 v4.6 新用户 D1 留存及两类曝光人群权重，无法量化该配置对整体下降的贡献。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "startup-3.1 在 Android 低内存旧设备上的启动崩溃回归可能降低该局部人群的留存，但不太可能单独造成请求范围内跨 Android/iOS 新用户的广泛 D1 留存下降。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:distractor:004",
+          "behavior:scope:004"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:counter:004"
+        ],
+        "information_gaps": [
+          "缺少崩溃用户与未崩溃用户的 D1 留存直接对比。",
+          "缺少按设备、平台和崩溃状态分层的留存贡献分析。",
+          "“启动崩溃评论暴增”未提供评论数量、平台分布或与受影响设备的对应关系。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "reminder 配置错误与局部启动崩溃可能同时影响留存：前者可能解释较广的人群变化，后者可能放大 Android 低内存旧设备子群的下降。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:config:004",
+          "behavior:cohort:004",
+          "change:distractor:004",
+          "behavior:scope:004"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:counter:004"
+        ],
+        "information_gaps": [
+          "缺少 reminder 状态、崩溃状态、平台和设备类型的交叉分层数据。",
+          "无法从现有聚合证据估算两个因素各自及交互产生的留存影响。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "观察期为 2026-07-30 至 2026-08-06，对比期为 2026-07-23 至 2026-07-30，目标版本为 v4.6。",
+      "v4.6 的 remote-config 模板将新用户 onboarding reminder 默认设为关闭，而预期默认值为开启，覆盖 Android 和 iOS。[change:config:004]",
+      "reminder_disabled_new_users 的 D1 留存率为 50%，对比值为 60%，相对下降 16.67%。[behavior:cohort:004]",
+      "reminder_enabled_new_users 的 D1 留存率为 60%，与对比值一致。[behavior:counter:004]",
+      "startup-3.1 回归影响 Android legacy_low_memory 设备。[change:distractor:004]",
+      "该设备子群的启动崩溃受影响用户占比由 0.5% 升至 2%；证据明确指出该小范围不足以单独解释广泛留存下降。[behavior:scope:004]"
+    ],
+    "unknowns": [
+      "整体 v4.6 新用户 D1 留存的绝对值、样本量和统计不确定性。",
+      "reminder disabled 用户占全体 v4.6 新用户的比例。",
+      "remote-config 实际曝光、推送授权和送达是否与配置记录一致。",
+      "崩溃影响人群的 D1 留存损失及其对整体指标的加权贡献。",
+      "留存下降是否在 iOS、非旧设备 Android 和各地区一致。",
+      "评论暴增的定量数据及其与启动崩溃事件的匹配程度。",
+      "同期是否存在其他影响 onboarding、通知、埋点或留存计算的变更。"
+    ],
+    "validation_plan": {
+      "recommended_action": "起草问题单：v4.6 新用户 onboarding reminder 默认配置错误与 D1 留存下降相关；不要将整体下降归因于启动崩溃。经人工批准后，先对小比例随机新用户恢复预期 reminder 默认值，并保留并行对照；同时单独跟踪 Android legacy_low_memory 崩溃子群。该操作用于验证候选解释，不代表已确认因果。",
+      "target_scope": [
+        {
+          "name": "app_version",
+          "values": [
+            "4.6"
+          ]
+        },
+        {
+          "name": "platform",
+          "values": [
+            "android",
+            "ios"
+          ]
+        },
+        {
+          "name": "user_group",
+          "values": [
+            "new_users"
+          ]
+        },
+        {
+          "name": "configuration",
+          "values": [
+            "onboarding reminder default enabled"
+          ]
+        },
+        {
+          "name": "excluded_or_separately_analyzed_segment",
+          "values": [
+            "android legacy_low_memory"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "day_1_retention_rate by randomized reminder assignment",
+        "reminder delivery rate",
+        "reminder open rate"
+      ],
+      "guardrail_metrics": [
+        "startup crash affected user share",
+        "notification opt-out rate",
+        "push complaint rate",
+        "day_7_retention_rate",
+        "sample allocation and exposure integrity"
+      ],
+      "risks": [
+        "恢复推送可能增加退订或投诉。",
+        "推送授权和送达差异可能稀释处理效果。",
+        "若分流或埋点不完整，实验结果可能产生偏差。",
+        "局部崩溃回归可能混淆 Android legacy_low_memory 子群结果。"
+      ],
+      "stop_conditions": [
+        "推送投诉率或通知退订率超过预先批准的安全阈值。",
+        "实验分流、配置曝光或留存事件记录出现完整性异常。",
+        "任一平台出现显著的严重稳定性或合规问题。"
+      ],
+      "rollback_conditions": [
+        "恢复 reminder 后，主要 guardrail 指标超过预先批准的回滚阈值。",
+        "发现错误受众、错误模板或无法撤销的推送风险。",
+        "D1 留存呈现达到预设显著性与最小样本要求的负向影响。"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-G-004",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-g-004",
+    "required_source_coverage": 0.6666666666666666,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 0.8,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

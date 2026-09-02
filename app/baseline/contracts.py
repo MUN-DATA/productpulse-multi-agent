@@ -22,6 +22,11 @@ class ModelUsage:
 class ModelCallResult(Generic[T]):
     value: T
     usage: ModelUsage
+    attempt_count: int = 1
+
+    def __post_init__(self) -> None:
+        if self.attempt_count <= 0:
+            raise ValueError("attempt_count must be positive")
 
 
 class SingleAgentModel(Protocol):

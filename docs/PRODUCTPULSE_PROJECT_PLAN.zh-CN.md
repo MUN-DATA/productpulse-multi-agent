@@ -3,10 +3,10 @@
 ## 1. 文档信息
 
 - 项目：ProductPulse: Multi-Source Product Anomaly Diagnosis and Experiment Planning Multi-Agent Platform
-- 当前阶段：Phase 2——单 Agent Baseline（In Progress）
+- 当前阶段：Phase 4 已完成；下一阶段为 Phase 5——正式评估
 - 基线日期：2026-08-27
 - 数据性质：仅使用明确标注的合成数据
-- 当前事实：Phase 0 已由用户确认通过；Phase 1 出口条件已满足并按用户继续指令进入 Phase 2；尚未初始化 Git；Phase 2 离线工程管线和 Trace 已验证，真实模型质量基线尚未授权运行
+- 当前事实：Phase 0—4 已通过；项目已连接 Private GitHub；Single-Agent 与 Multi-Agent v0.1 真实结果均已固定；Phase 4 已验证 Reviewer、一次补查、Planner、PostgreSQL HITL 恢复、Mock 幂等写入和节点 Trace
 
 ## 2. 一句话定位
 
@@ -45,15 +45,16 @@ ProductPulse 位于 BI、埋点、客服、发布和实验系统之上，按需�
 | Behavior Tool | Verified | 返回结构化指标证据 | 固定输入的数值测试通过 |
 | Feedback Search Tool | Verified | 返回带原始 ID 的证据 | 检索/分类回归测试通过 |
 | Change Tool | Verified | 返回变更与事件时间线 | 时间和关联规则测试通过 |
-| 单 Agent Baseline | In Progress | 固定集可端到端运行 | 指标、成本、延迟可复现 |
-| Coordinator | Planned | 可按需路由并控制预算 | 路由 Golden Tests 通过 |
-| 三个调查 Agent | Planned | 独立契约/权限/上下文可运行 | 独立评估和失败测试通过 |
-| 并行调查与部分失败 | Planned | 可聚合成功/失败分支 | 注入失败后的恢复测试通过 |
-| Evidence Reviewer | Planned | 可输出支持/反对/缺口/排序 | 冲突与无依据结论 Case 通过 |
-| Experiment Planner | Planned | 可输出受约束验证草案 | 确定性统计和约束测试通过 |
-| Checkpoint/HITL/恢复 | Planned | 能暂停、保存、审批后恢复 | 通过/拒绝/重复请求测试通过 |
-| Mock 写入与审计 | Planned | 业务层幂等写入 | 重放与审计完整性测试通过 |
-| Tracing/成本/延迟 | In Progress（Run/Step dry-run 已验证） | Run/Step/Attempt 可记录 | 关键路径字段完整性测试通过 |
+| 单 Agent Baseline | Verified | 固定集可端到端运行 | 首版五 Case 指标、成本、延迟和失败已保存 |
+| Coordinator | Verified | 可按需路由 | 代表任务与误匹配回归测试通过 |
+| 三个调查 Agent | Verified（离线编排范围） | 独立契约/权限/上下文可运行 | 来源/快照/最小上下文和失败测试通过 |
+| 并行调查与部分失败 | Verified | 可聚合成功/失败分支 | 并行屏障与注入失败恢复测试通过 |
+| Evidence Reviewer | Verified（首版五 Case 范围） | 可输出支持/反对/缺口/排序 | 真实 Sol 五 Case 与人工复核已保存 |
+| Experiment Planner | Verified（首版五 Case 范围） | 可输出受约束验证草案 | 五 Case 约束/HITL 通过 |
+| PostgreSQL Checkpoint | Verified | 状态按 thread 保存 | 三个代表 Case 写入、读取、清理及权限测试通过 |
+| HITL/审批恢复 | Verified（合成工程范围） | 能暂停、保存、审批后恢复 | PostgreSQL 跨连接批准/拒绝与重放测试通过 |
+| Mock 写入与审计 | Verified（合成工程范围） | 业务层幂等写入 | 批准/拒绝/相同重放/冲突重放测试通过 |
+| Tracing/成本/延迟 | Verified（Single-Agent 范围） | Run/Step/Attempt 可记录 | 五 Case 真实调用字段与数据库 Trace 已核对 |
 | 正式 Evaluation | Planned | 四种方案跑固定集 | 报告可复现且含失败案例 |
 | Docker Compose | Planned | 本地容器可启动 | 干净环境复现通过 |
 | 扩展场景一 | Planned | 核心组件复用运行 | 专属 Case 评估通过 |
@@ -89,9 +90,23 @@ Phase 1 出口条件：
 
 实现 Coordinator、三个调查 Agent、最小上下文、条件路由、并行、部分失败、Checkpoint 和核心场景端到端运行。
 
+Phase 3 出口条件：
+
+- [x] Coordinator 只依据运行时任务做确定性按需路由，不读取 Golden 真值。
+- [x] Behavior/Feedback/Change Agent 具有独立工具、最小上下文、输出验证和失败边界。
+- [x] 已路由分支在同一 LangGraph superstep 并行执行，并在延迟节点汇合。
+- [x] 单分支失败返回 `partial`，成功分支证据不丢失。
+- [x] PostgreSQL Checkpoint 使用独立 schema/角色，无法访问 runtime/evaluation。
+- [x] PP-G-001/003/005 使用真实 Repository/Tool/Checkpoint 端到端通过。
+- [x] 全量 Ruff 与 68 项测试通过；本阶段没有付费模型调用。
+
 ### Phase 4：Reviewer 与 HITL
 
 加入可验证审查规则、有限补查、Planner、Interrupt、审批恢复、Mock 幂等写入和审计。
+
+完成记录：Reviewer 护栏、一次补查与二次审查、Planner、PostgreSQL Interrupt 恢复、Mock
+幂等写入/审计、真实 Structured Reviewer 和节点 Trace 均已验证。Sol 五 Case 为 5/5 确定性
+通过、人工 Top-1 4/5、Top-3 5/5，总成本 `$0.371184`；PP-G-004 排序退化被保留。
 
 ### Phase 5：正式评估
 
@@ -158,7 +173,21 @@ Phase 1 的第一小步应把已覆盖全部 5 个 Golden Case 的共享逻辑�
 - Single-Agent 的任务、模型调用和最终诊断输出协议：`Implemented`。
 - 顺序按需工具调用、证据引用校验、`diagnose_only` 护栏和预算终止：`Implemented`，离线 dry-run 已验证。
 - PostgreSQL `agent_runs`/`agent_steps` 与最小权限 Trace Writer：`Verified`（当前 dry-run 范围）。
-- PP-G-001/003/005 离线管线复核：通过；仅证明工程路径，不计入模型质量结果。
-- 验证范围：`38 passed`，Ruff 与 Trace 权限 SQL 通过。
-- 真实 Single-Agent 模型适配与 5 个 Golden Case 的质量、成本、延迟基线：`Planned`；真实模型调用未获明确授权。
-- Phase 2 整体状态：`In Progress`；真实可复现 Baseline 保存后才能进入 Phase 3。
+- PP-G-002/004 事件级 Seed 已补齐；当前五 Case 共 299,080 条事件级合成数据，均可独立重建和校验。
+- PP-G-001—005 离线管线复核：通过；仅证明工程路径，不计入模型质量结果。
+- Prompt `single-agent-v0.2`、Provider 无关结构化客户端边界和最多两次瞬时错误重试：`Implemented`。
+- Evaluator-only 数据库角色、确定性评分与 JSON 结果导出：`Implemented`；语义质量仍需人工/独立 Judge。
+- OpenAI Responses API Adapter、严格输出 Schema、Luna/Sol 固定价格快照、共享 `$1.00` 批次成本断路器和受控执行脚本：`Implemented`，离线测试已验证。
+- 验证范围：`59 passed`，Ruff、五 Case Seed 校验及 Trace/Evaluator 权限 SQL 通过。
+- 真实基线：Luna 冒烟 + Sol 五 Case 共 12 次成功调用、无重试，总估算成本 `$0.2196056`；Sol 1/5 全确定性通过，5/5 人工 Top-1/正确克制可接受，4/5 HITL 正确。
+- 主要失败：四个复杂 Case 漏选 Feedback；PP-G-005 在证据不足时提前触发 HITL。结果已固定在 `artifacts/evaluation/baseline/phase2-single-agent-v0.1-20260828/`，没有删除失败 Case。
+- Phase 2 整体状态：`Verified`（首版合成数据与指定模型配置范围）；允许下一轮进入 Phase 3。
+
+## 11. Phase 3 完成记录
+
+- Python 运行环境升级为 3.13，项目支持范围冻结为 3.11—3.13；使用 LangGraph 1.2 与 PostgreSQL Checkpoint 3.x。
+- Coordinator、三个专业调查节点、并行 fan-out/fan-in、结构化部分失败和最小上下文：`Verified`。
+- `runtime_checkpoint` schema、`productpulse_checkpoint_writer` 角色和四张 LangGraph 持久化表：`Verified`；与业务数据、Golden 真值隔离。
+- PP-G-001/003/005 真实数据链路分别返回 7/4/5 条证据并保存可读取终态；测试 thread 已清理。
+- 全量验证为 `68 passed`，Ruff 通过；仅证明 Phase 3 编排、隔离与恢复底座，不代表诊断质量已经优于 Single Agent。
+- Phase 2 冻结基线未修改；Phase 4 将实现 Evidence Reviewer、有限补查、Planner、Interrupt/HITL 和 Mock 幂等写入。

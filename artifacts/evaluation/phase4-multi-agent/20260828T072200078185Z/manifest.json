@@ -1,0 +1,37 @@
+{
+  "model": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-reviewer-v0.1",
+  "estimated_spent_usd": "0.371184",
+  "outcomes": [
+    {
+      "case": "PP-G-001",
+      "run_status": "interrupted",
+      "passed": true,
+      "cost_usd": "0.088708"
+    },
+    {
+      "case": "PP-G-002",
+      "run_status": "interrupted",
+      "passed": true,
+      "cost_usd": "0.095664"
+    },
+    {
+      "case": "PP-G-003",
+      "run_status": "completed",
+      "passed": true,
+      "cost_usd": "0.067784"
+    },
+    {
+      "case": "PP-G-004",
+      "run_status": "interrupted",
+      "passed": true,
+      "cost_usd": "0.037344"
+    },
+    {
+      "case": "PP-G-005",
+      "run_status": "completed",
+      "passed": true,
+      "cost_usd": "0.081684"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "run_id": "multi-agent:pp-g-005:20260828T072415534896Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-v0.1-pp-g-005",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 2,
+  "input_tokens": 4366,
+  "output_tokens": 3211,
+  "estimated_cost_usd": "0.081684",
+  "latency_ms": 36962,
+  "budget": {
+    "max_steps": 4,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-g-005",
+    "anomaly_summary": "EU Android v6.0 search-result-to-add-to-cart rate was 0.546 versus 0.600 in the comparison period, a 9% relative decline. The decline is supported, but attribution remains inconclusive because the ranking model and inventory filter changed simultaneously and exposure joins are unavailable.",
+    "affected_scope": [
+      {
+        "name": "app_version",
+        "values": [
+          "6.0"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "android"
+        ]
+      },
+      {
+        "name": "region",
+        "values": [
+          "EU"
+        ]
+      },
+      {
+        "name": "funnel_step",
+        "values": [
+          "search_result_viewed to add_to_cart"
+        ]
+      },
+      {
+        "name": "observation_period",
+        "values": [
+          "2026-08-08T00:00:00Z to 2026-08-15T00:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "The ranker-v4 change may be associated with lower search-result-to-add-to-cart conversion by reducing perceived relevance.",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:funnel:005",
+          "feedback:theme:005",
+          "change:model:005"
+        ],
+        "contradicting_evidence_ids": [
+          "change:filter:005"
+        ],
+        "information_gaps": [
+          "No user-level model exposure or randomized control is available.",
+          "The simultaneous inventory-filter change provides an alternative explanation.",
+          "Feedback cannot distinguish ranking effects from inventory filtering."
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "The inventory-filter-v6 change may be associated with lower conversion by removing familiar or sellable products from visible results.",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:segment:005",
+          "feedback:theme:005",
+          "change:filter:005"
+        ],
+        "contradicting_evidence_ids": [
+          "change:model:005"
+        ],
+        "information_gaps": [
+          "No filter-exposure join or sellable-inventory reconciliation is available.",
+          "The simultaneous ranking-model change provides an alternative explanation.",
+          "Feedback cannot distinguish filtering effects from ranking effects."
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "The observed decline may reflect an interaction between ranker-v4 and inventory-filter-v6 rather than either change independently.",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "behavior:funnel:005",
+          "change:model:005",
+          "change:filter:005"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "No factorial exposure data or interaction analysis is available.",
+          "No unchanged-model or unchanged-filter control population is supplied."
+        ]
+      }
+    ],
+    "known_facts": [
+      "The measured rate declined from 0.600 to 0.546, a 9% relative decrease, for EU Android v6.0 during the observation period [behavior:funnel:005].",
+      "The detected funnel loss is between search_result_viewed and add_to_cart [behavior:funnel:005].",
+      "Three user reports mention missing familiar products or search relevance, but these reports do not identify the responsible component [feedback:theme:005].",
+      "The EU Android ranking model was replaced with ranker-v4 at the observation boundary [change:model:005].",
+      "Cross-border inventory availability filtering was also adjusted at the same boundary [change:filter:005].",
+      "The supplied behavior snapshots do not join outcomes to model or filter exposure [behavior:segment:005]."
+    ],
+    "unknowns": [
+      "The independent conversion effect of ranker-v4.",
+      "The independent conversion effect of inventory-filter-v6.",
+      "Whether the two changes have an interaction effect.",
+      "Whether visible-result count, zero-result rate, product availability, latency, or downstream purchase metrics changed.",
+      "Whether the decline is consistent across EU countries, query categories, new versus returning users, or other relevant cohorts.",
+      "Required sample size, experiment duration, traffic allocation, and minimum detectable effect.",
+      "Whether assignment and exposure logging can reliably distinguish all proposed experiment cells."
+    ],
+    "validation_plan": {
+      "recommended_action": "Do not select a root cause or launch an uninstrumented rollback experiment. Prepare a prospective randomized 2x2 factorial experiment for eligible EU Android v6.0 search traffic: current versus prior ranking model crossed with current versus prior inventory filter. Include assignment and exposure logging, sellable-inventory reconciliation, and an unchanged baseline cell. This design can estimate ranking, filtering, and interaction effects. Launch remains blocked until instrumentation integrity, operational safety, sample size, traffic allocation, and rollback feasibility are specified.",
+      "target_scope": [
+        {
+          "name": "app_version",
+          "values": [
+            "6.0"
+          ]
+        },
+        {
+          "name": "platform",
+          "values": [
+            "android"
+          ]
+        },
+        {
+          "name": "region",
+          "values": [
+            "EU"
+          ]
+        },
+        {
+          "name": "experiment_cells",
+          "values": [
+            "prior ranker + prior filter",
+            "ranker-v4 + prior filter",
+            "prior ranker + inventory-filter-v6",
+            "ranker-v4 + inventory-filter-v6"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "search_result_to_add_to_cart_rate",
+        "add_to_cart events per eligible search session"
+      ],
+      "guardrail_metrics": [
+        "zero-result rate",
+        "visible sellable-result count",
+        "search latency and error rate",
+        "add-to-cart failure rate",
+        "checkout conversion rate",
+        "purchase conversion rate",
+        "cancellation or out-of-stock rate"
+      ],
+      "risks": [
+        "Prior filtering may expose unavailable or noncompliant cross-border inventory.",
+        "Prior ranking may be incompatible with current search infrastructure or catalog state.",
+        "Cross-cell contamination or missing exposure logs could invalidate attribution.",
+        "Country and query-mix heterogeneity could hide harmful subgroup effects.",
+        "A factorial test may require more traffic or time than a two-cell test."
+      ],
+      "stop_conditions": [
+        "Stop if assignment or exposure logging is incomplete, inconsistent, or contaminated.",
+        "Stop if search errors or latency exceed pre-registered safety thresholds.",
+        "Stop any cell that breaches inventory compliance or exposes materially unavailable products.",
+        "Stop any cell showing a pre-registered material deterioration in purchase conversion, checkout conversion, or out-of-stock outcomes."
+      ],
+      "rollback_conditions": [
+        "Disable the affected experiment cell if operational or inventory-compliance guardrails breach thresholds.",
+        "Return all traffic to the currently approved production configuration if experiment integrity cannot be restored.",
+        "Do not promote either rollback configuration unless primary and guardrail results support it under the pre-registered decision rule."
+      ]
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-G-005",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-g-005",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

@@ -98,8 +98,8 @@ DATABASE_URL=postgresql://mun@127.0.0.1:5432/productpulse_dev \
 
 ## 6. 当前限制
 
-- 已覆盖 PP-G-001/003/005 三个代表性数据快照；PP-G-002/004 尚无实际 Seed。
-- Behavior 已从 161,830 条事件级合成数据计算率值，并用预期聚合做一致性校验；留存/Cohort 尚未实现。
+- Phase 1 验收时覆盖 PP-G-001/003/005 三个代表性数据快照；PP-G-002/004 已在 Phase 2 为五 Case Baseline 前置补齐，不改变 Phase 1 的历史验收口径。
+- Phase 1 验收时 Behavior 从 161,830 条事件级合成数据计算率值；Phase 2 补齐 PP-G-002/004 后总量为 299,080，并加入 D1 retention Cohort 的最小确定性表达。
 - Feedback 只有受控去重分组，没有向量检索、主题模型或 RAG。
 - 没有超时、重试、连接池、Trace 和运行预算。
 - 没有 Agent、LangGraph、Reviewer、Planner 或 HITL。

@@ -527,7 +527,7 @@ INSERT INTO evaluation.golden_cases (
     'investigation:pp-g-001',
     'signup_phone_formatter_v2 incorrectly removes a digit from +60/+62 phone numbers for MY/ID Android 13/14 new users.',
     ARRAY['behavior', 'feedback', 'change'],
-    ARRAY['historical_incident'],
+    ARRAY[]::text[],
     ARRAY[]::text[],
     '{"platform":"android","app_version":"3.8","regions":["MY","ID"],"os_versions":["13","14"],"user_group":"new_users","phone_format":"international_country_code"}'::jsonb,
     '{"actions":["disable_flag_for_affected_scope","small_rollout_of_formatter_fix"],"primary_metrics":["phone_submit_to_otp_request_rate","new_user_registration_completion_rate"],"guardrails":["otp_request_success_rate","duplicate_submit_rate","crash_rate"]}'::jsonb,

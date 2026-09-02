@@ -1,0 +1,200 @@
+{
+  "run_id": "phase2:luna-smoke:pp-g-003:20260828T051447754161Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-luna",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-v0.1-pp-g-003",
+  "selected_sources": [
+    "behavior",
+    "change"
+  ],
+  "used_steps": 4,
+  "input_tokens": 1900,
+  "output_tokens": 1238,
+  "estimated_cost_usd": "0.0018656",
+  "latency_ms": 15245,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 30000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-g-003",
+    "anomaly_summary": "The reported 18% post-release decline in Android onboarding completion is not supported by the supplied aggregate evidence. The observed onboarding completion rate is 0.82 versus 0.82 in the comparison window when the renamed event is included, while downstream first_core_action_rate is also unchanged at 0.60. Evidence indicates a measurement/dashboard mapping problem is plausible, so a product-feature rollback is not currently supported.",
+    "affected_scope": [
+      {
+        "name": "app_version",
+        "values": [
+          "3.8.1"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "android"
+        ]
+      },
+      {
+        "name": "user_group",
+        "values": [
+          "new_users"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-07-08T00:00:00Z to 2026-07-15T00:00:00Z"
+        ]
+      },
+      {
+        "name": "comparison_window",
+        "values": [
+          "2026-07-01T00:00:00Z to 2026-07-08T00:00:00Z"
+        ]
+      },
+      {
+        "name": "metric",
+        "values": [
+          "onboarding_completion_rate"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "The reported decline is primarily a dashboard measurement or event-mapping anomaly caused by renaming onboarding_completed to onboarding_complete without updating the dashboard mapping.",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "change:analytics:003",
+          "behavior:event:003",
+          "behavior:downstream:003"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "Raw counts for onboarding_completed and onboarding_complete are not supplied separately.",
+          "The dashboard's exact displayed series and filtering logic are not supplied."
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "A real onboarding conversion decline occurred after version 3.8.1, but the supplied aliased aggregate and downstream metric do not reveal it.",
+        "confidence": "low",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [
+          "behavior:event:003",
+          "behavior:downstream:003"
+        ],
+        "information_gaps": [
+          "No unaliased event counts, funnel-stage breakdown, or experiment/control comparison is available.",
+          "No device, region, or cohort-level diagnostic data is available."
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "A broader product regression affecting onboarding is unlikely because downstream first_core_action_rate remained stable across the same population and aligned observation period.",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:downstream:003"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "Stable downstream aggregate behavior cannot exclude localized regressions or compensating effects.",
+          "No support-ticket or qualitative complaint data is supplied."
+        ]
+      }
+    ],
+    "known_facts": [
+      "The requested action is diagnose_only, covering Android new users on app version 3.8.1.",
+      "The observation window is 2026-07-08 through 2026-07-15; the comparison window is 2026-07-01 through 2026-07-08.",
+      "The aliased onboarding completion metric is 0.82 in both observed and comparison windows.",
+      "The downstream first_core_action_rate is 0.60 in both observed and comparison windows.",
+      "The Android onboarding completion event was renamed from onboarding_completed to onboarding_complete in version 3.8.1.",
+      "The dashboard mapping was not updated according to the change record.",
+      "The event evidence explicitly uses different completion event names between observed and comparison measurements.",
+      "The evidence does not establish confirmed causality."
+    ],
+    "unknowns": [
+      "Whether the reported 18% dashboard decline results from excluding onboarding_complete, retaining only onboarding_completed, or another dashboard transformation.",
+      "Separate event volumes for onboarding_completed and onboarding_complete in each window.",
+      "Whether the rename affected event delivery, event properties, or only reporting-layer mapping.",
+      "Segment-level performance by device, region, and onboarding step.",
+      "Whether any support-volume change occurred; absence of supplied complaint evidence is not evidence of no complaints."
+    ],
+    "validation_plan": {
+      "recommended_action": "Do not roll back the product feature based on the current evidence. Perform a read-only analytics validation: compare raw counts for onboarding_started, onboarding_completed, and onboarding_complete across both windows; verify dashboard mapping and event alias handling; then re-evaluate the unaliased onboarding funnel and downstream conversion.",
+      "target_scope": [
+        {
+          "name": "app_version",
+          "values": [
+            "3.8.1"
+          ]
+        },
+        {
+          "name": "platform",
+          "values": [
+            "android"
+          ]
+        },
+        {
+          "name": "user_group",
+          "values": [
+            "new_users"
+          ]
+        },
+        {
+          "name": "windows",
+          "values": [
+            "2026-07-01 to 2026-07-08",
+            "2026-07-08 to 2026-07-15"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "Raw onboarding_started count",
+        "Raw onboarding_completed count",
+        "Raw onboarding_complete count",
+        "Unified onboarding completion rate using a documented event definition",
+        "first_core_action_rate"
+      ],
+      "guardrail_metrics": [
+        "Event delivery volume and latency",
+        "Onboarding funnel completion by step",
+        "Crash-free sessions during onboarding",
+        "Support contacts, if available"
+      ],
+      "risks": [
+        "Combining both event names could double-count users if both events fire for the same onboarding session.",
+        "Aggregate stability may hide segment-specific regressions.",
+        "Window-boundary and event-time differences may distort comparison."
+      ],
+      "stop_conditions": [
+        "Stop the validation if event identities or deduplication rules cannot be established.",
+        "Stop any rollback discussion unless an unaliased, consistently defined metric shows a reproducible regression."
+      ],
+      "rollback_conditions": []
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-G-003",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-g-003",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "run_id": "multi-agent:pp-g-003:20260828T072326500455Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-v0.1-pp-g-003",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 2,
+  "input_tokens": 3906,
+  "output_tokens": 2608,
+  "estimated_cost_usd": "0.067784",
+  "latency_ms": 28431,
+  "budget": {
+    "max_steps": 4,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-g-003",
+    "anomaly_summary": "Android v3.8.1 发布后仪表盘显示 onboarding completion 下降 18%，但现有证据更支持该下降与完成事件重命名后仪表盘映射未更新有关，而非产品 onboarding 功能退化；该判断仍属于关联性诊断，不是已确认因果。按新事件别名重算的完成率与对照期一致，下游首次核心行为率也保持稳定，因此当前证据不支持回滚产品功能。",
+    "affected_scope": [
+      {
+        "name": "app_version",
+        "values": [
+          "3.8.1"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "android"
+        ]
+      },
+      {
+        "name": "user_group",
+        "values": [
+          "new_users"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-07-08T00:00:00Z–2026-07-15T00:00:00Z"
+        ]
+      },
+      {
+        "name": "metric_funnel",
+        "values": [
+          "onboarding_started → onboarding completion",
+          "onboarding_started → first_core_action"
+        ]
+      },
+      {
+        "name": "module",
+        "values": [
+          "analytics event instrumentation",
+          "dashboard event mapping"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "仪表盘下降与 Android v3.8.1 将完成事件从 onboarding_completed 重命名为 onboarding_complete、但未同步仪表盘映射相关；按别名统一口径后完成率未下降。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "change:analytics:003",
+          "behavior:event:003",
+          "behavior:downstream:003"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "未提供旧、新完成事件逐日原始计数或仪表盘查询结果，无法直接验证展示的 18% 降幅是否完全由漏记新事件解释。",
+          "未提供其他版本、平台或地区的同期切片，无法验证异常是否严格局限于 Android v3.8.1。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "Android v3.8.1 的实际 onboarding 产品流程发生退化。",
+        "confidence": "low",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [
+          "behavior:event:003",
+          "behavior:downstream:003"
+        ],
+        "information_gaps": [
+          "缺少步骤级漏斗、错误率、崩溃率和性能数据，不能完全排除局部流程问题。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "已有 onboarding 文案反馈解释了发布后的仪表盘下降。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "feedback:distractor:003"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:event:003",
+          "behavior:downstream:003"
+        ],
+        "information_gaps": [
+          "该反馈早于 v3.8.1，且没有显示用户无法完成 onboarding，因此缺少时间和行为层面的支持。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "变更记录显示 Android v3.8.1 把完成事件从 onboarding_completed 重命名为 onboarding_complete，且 dashboard_mapping_updated=false（change:analytics:003）。",
+      "使用观察期新事件和对照期旧事件作为等价完成事件重算后，onboarding completion rate 均为 0.82（behavior:event:003）。",
+      "观察期与对照期的 first_core_action_rate 均为 0.60，未显示下游行为恶化（behavior:downstream:003）。",
+      "唯一提供的用户反馈早于 v3.8.1，主题为 onboarding_copy，且不证明完成失败（feedback:distractor:003）。"
+    ],
+    "unknowns": [
+      "仪表盘所报 18% 降幅的绝对分子、分母及逐日走势。",
+      "旧、新事件是否存在重复上报、漏报或语义差异。",
+      "步骤级 onboarding 漏斗、错误率、崩溃率和延迟是否稳定。",
+      "其他版本、平台、地区和用户群是否出现类似仪表盘异常。"
+    ],
+    "validation_plan": {
+      "recommended_action": "只读诊断：不要回滚产品功能。验证仪表盘查询是否仍仅引用 onboarding_completed，并以只读方式并列检查旧事件、新事件及二者合并后的逐日计数和完成率；同时持续核对 first_core_action_rate。若合并口径恢复基线且下游指标稳定，可另行起草仪表盘映射修复，但本次不执行变更。",
+      "target_scope": [
+        {
+          "name": "app_version",
+          "values": [
+            "3.8.1"
+          ]
+        },
+        {
+          "name": "platform",
+          "values": [
+            "android"
+          ]
+        },
+        {
+          "name": "user_group",
+          "values": [
+            "new_users"
+          ]
+        },
+        {
+          "name": "time_windows",
+          "values": [
+            "2026-07-01T00:00:00Z–2026-07-08T00:00:00Z",
+            "2026-07-08T00:00:00Z–2026-07-15T00:00:00Z"
+          ]
+        },
+        {
+          "name": "events",
+          "values": [
+            "onboarding_started",
+            "onboarding_completed",
+            "onboarding_complete",
+            "first_core_action"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "按旧事件、新事件及合并事件分别计算的 onboarding completion rate",
+        "旧、新完成事件的逐日计数及合并计数",
+        "仪表盘查询口径与别名重算口径之间的差异"
+      ],
+      "guardrail_metrics": [
+        "first_core_action_rate",
+        "onboarding 步骤级转化率",
+        "崩溃率与错误率"
+      ],
+      "risks": [
+        "直接回滚产品可能无法修复仪表盘映射，并会引入不必要的发布风险。",
+        "若两个完成事件存在重叠上报，简单合并可能造成重复计数。",
+        "稳定的下游聚合指标可能掩盖特定设备、地区或步骤的局部退化。"
+      ],
+      "stop_conditions": [
+        "若发现新旧事件语义不等价或无法可靠去重，停止将别名重算结果用于正式指标判断。",
+        "若步骤级漏斗或可靠性指标显示实际产品退化，停止仅按测量异常处理。"
+      ],
+      "rollback_conditions": [
+        "本次为只读诊断，不执行产品或仪表盘变更，因此无操作回滚。",
+        "若后续映射修复导致重复计数或完成率偏离经验证的合并口径，应恢复原映射并重新验证事件去重规则。"
+      ]
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-G-003",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-g-003",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

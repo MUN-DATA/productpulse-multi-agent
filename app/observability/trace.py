@@ -116,8 +116,11 @@ class InMemoryTraceRepository:
 
 
 class PostgresTraceRepository:
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings, *, approach: str = "single_agent") -> None:
+        if approach not in {"single_agent", "multi_agent"}:
+            raise ValueError("Unsupported trace approach")
         self._settings = settings
+        self._approach = approach
 
     def start_run(
         self,
@@ -136,11 +139,12 @@ class PostgresTraceRepository:
                     run_id, investigation_id, approach, status, model_name,
                     prompt_version, max_steps, max_input_tokens, max_output_tokens,
                     max_cost_usd, started_at, is_dry_run
-                ) VALUES (%s, %s, 'single_agent', 'running', %s, %s, %s, %s, %s, %s, %s, %s)
+                ) VALUES (%s, %s, %s, 'running', %s, %s, %s, %s, %s, %s, %s, %s)
                 """,
                 (
                     run_id,
                     investigation_id,
+                    self._approach,
                     model_name,
                     prompt_version,
                     budget.max_steps,

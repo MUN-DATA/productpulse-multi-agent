@@ -1,0 +1,32 @@
+{
+  "model": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-reviewer-v0.1",
+  "estimated_spent_usd": "0",
+  "outcomes": [
+    {
+      "case": "pp-g-001",
+      "passed": false,
+      "error_type": "BadRequestError"
+    },
+    {
+      "case": "pp-g-002",
+      "passed": false,
+      "error_type": "BadRequestError"
+    },
+    {
+      "case": "pp-g-003",
+      "passed": false,
+      "error_type": "BadRequestError"
+    },
+    {
+      "case": "pp-g-004",
+      "passed": false,
+      "error_type": "BadRequestError"
+    },
+    {
+      "case": "pp-g-005",
+      "passed": false,
+      "error_type": "BadRequestError"
+    }
+  ]
+}

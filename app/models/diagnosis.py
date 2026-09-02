@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Any, Dict, List
+from typing import List
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ConfidenceLevel(str, Enum):
@@ -12,7 +12,16 @@ class ConfidenceLevel(str, Enum):
     high = "high"
 
 
-class RootCauseHypothesis(BaseModel):
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class ScopeDimension(StrictModel):
+    name: str = Field(min_length=1)
+    values: List[str] = Field(min_length=1)
+
+
+class RootCauseHypothesis(StrictModel):
     hypothesis_id: str = Field(min_length=1)
     statement: str = Field(min_length=1)
     confidence: ConfidenceLevel
@@ -21,9 +30,9 @@ class RootCauseHypothesis(BaseModel):
     information_gaps: List[str]
 
 
-class ValidationPlan(BaseModel):
+class ValidationPlan(StrictModel):
     recommended_action: str = Field(min_length=1)
-    target_scope: Dict[str, Any]
+    target_scope: List[ScopeDimension]
     primary_metrics: List[str]
     guardrail_metrics: List[str]
     risks: List[str]
@@ -31,10 +40,10 @@ class ValidationPlan(BaseModel):
     rollback_conditions: List[str]
 
 
-class DiagnosisReport(BaseModel):
+class DiagnosisReport(StrictModel):
     investigation_id: str = Field(min_length=1)
     anomaly_summary: str = Field(min_length=1)
-    affected_scope: Dict[str, Any]
+    affected_scope: List[ScopeDimension]
     hypotheses: List[RootCauseHypothesis] = Field(min_length=1, max_length=3)
     known_facts: List[str]
     unknowns: List[str]
