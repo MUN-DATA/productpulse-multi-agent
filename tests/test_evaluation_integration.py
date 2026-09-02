@@ -164,6 +164,7 @@ def test_baseline_record_exports_reproducible_configuration(
     budget = RunBudget()
     record = BaselineEvaluationRecord(
         run_id="evaluation:test:pp-g-003",
+        approach="single_agent",
         model_name="fake-structured-model",
         prompt_version="single-agent-v0.2",
         data_snapshot_version=spec.data_snapshot_version,

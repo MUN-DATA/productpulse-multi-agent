@@ -97,7 +97,11 @@ class MultiAgentRunner:
                         },
                         output_summary={
                             "hypothesis_count": len(
-                                state.get("review", {}).get("hypotheses", [])
+                                (
+                                    state.get("review")
+                                    or state.get("synthesis")
+                                    or {}
+                                ).get("hypotheses", [])
                             ),
                             "attempt_count": int(raw_usage["attempt_count"]),
                         },

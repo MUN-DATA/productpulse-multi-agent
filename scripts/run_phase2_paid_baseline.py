@@ -113,6 +113,7 @@ def execute_case(
     )
     record = BaselineEvaluationRecord(
         run_id=result.run_id,
+        approach="single_agent",
         model_name=model_name,
         prompt_version=PROMPT_VERSION,
         data_snapshot_version=golden.data_snapshot_version,

@@ -3,7 +3,7 @@
 ## 1. 文档信息
 
 - 项目：ProductPulse: Multi-Source Product Anomaly Diagnosis and Experiment Planning Multi-Agent Platform
-- 当前阶段：Phase 4 已完成；下一阶段为 Phase 5——正式评估
+- 当前阶段：Phase 5——正式评估（In Progress）
 - 基线日期：2026-08-27
 - 数据性质：仅使用明确标注的合成数据
 - 当前事实：Phase 0—4 已通过；项目已连接 Private GitHub；Single-Agent 与 Multi-Agent v0.1 真实结果均已固定；Phase 4 已验证 Reviewer、一次补查、Planner、PostgreSQL HITL 恢复、Mock 幂等写入和节点 Trace
@@ -55,7 +55,7 @@ ProductPulse 位于 BI、埋点、客服、发布和实验系统之上，按需�
 | HITL/审批恢复 | Verified（合成工程范围） | 能暂停、保存、审批后恢复 | PostgreSQL 跨连接批准/拒绝与重放测试通过 |
 | Mock 写入与审计 | Verified（合成工程范围） | 业务层幂等写入 | 批准/拒绝/相同重放/冲突重放测试通过 |
 | Tracing/成本/延迟 | Verified（Single-Agent 范围） | Run/Step/Attempt 可记录 | 五 Case 真实调用字段与数据库 Trace 已核对 |
-| 正式 Evaluation | Planned | 四种方案跑固定集 | 报告可复现且含失败案例 |
+| 正式 Evaluation | In Progress | 四种方案跑固定集 | 报告可复现且含失败案例 |
 | Docker Compose | Planned | 本地容器可启动 | 干净环境复现通过 |
 | 扩展场景一 | Planned | 核心组件复用运行 | 专属 Case 评估通过 |
 | 扩展场景二 | Planned | 核心组件复用运行 | 专属 Case 评估通过 |
@@ -111,6 +111,11 @@ Phase 3 出口条件：
 ### Phase 5：正式评估
 
 扩充到 30—50 个固定 Case，对比直接 LLM、单 Agent、完整 Multi-Agent、无 Reviewer 消融；完整报告成功、失败、成本和延迟。
+
+当前已进入本阶段。已冻结公平比较代码契约、输出 Schema 指纹、聚合指标和 Reviewer v0.2
+五 Case Candidate 门禁；Direct LLM 与 No-Reviewer 路径已离线验证，全量 `94 passed`。真实
+Candidate/对照批次、扩展 Case 与正式报告仍待完成，详见
+`docs/PHASE5_FORMAL_EVALUATION.zh-CN.md`。
 
 ### Phase 6：扩展场景
 

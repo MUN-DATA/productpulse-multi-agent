@@ -34,6 +34,17 @@
 - 防过拟合说明：代码中没有 reminder、crash 或 PP-G-004 特定 ID/关键词。
 - 原始证据：`artifacts/evaluation/phase4-multi-agent/20260828T072200078185Z/`。
 
+## PP-ISSUE-003：Phase 4 导出记录沿用了 Single-Agent 默认 approach
+
+- 发现阶段：Phase 5 正式评估协议冻结。
+- 现象：Phase 4 v0.1 的文件路径、文件名和 Prompt 均为 Multi-Agent，但 JSON 记录中的
+  `approach` 因 `BaselineEvaluationRecord` 默认值而写成 `single_agent`。
+- 影响：不影响模型输出、确定性评分、成本和人工复核；若直接按 `approach` 自动聚合，会把
+  Phase 4 结果错误归入 Single-Agent。
+- 处理：冻结的 v0.1 artifact 不回写；将 `approach` 改为新导出必须显式提供，Phase 2/4
+  脚本分别显式写入 `single_agent` 与 `multi_agent`。Phase 5 不按错误元数据聚合旧记录。
+- 当前状态：`Verified`；Phase 5 全量 `94 passed`，新导出缺少显式 `approach` 时会在构造期失败。
+
 ## 记录规则
 
 以后发现以下问题时必须在当轮主动告知用户，并追加本文件：

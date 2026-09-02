@@ -132,6 +132,7 @@ def main() -> int:
                 )
                 record = BaselineEvaluationRecord(
                     run_id=run_id,
+                    approach="multi_agent",
                     model_name=SOL_MODEL,
                     prompt_version=REVIEWER_PROMPT_VERSION,
                     data_snapshot_version=golden.data_snapshot_version,

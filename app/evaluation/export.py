@@ -13,7 +13,7 @@ from app.models.evidence import SourceType
 
 class BaselineEvaluationRecord(BaseModel):
     run_id: str
-    approach: str = "single_agent"
+    approach: str
     model_name: str
     prompt_version: str
     data_snapshot_version: str
