@@ -3,7 +3,7 @@
 ## 1. 文档信息
 
 - 项目：ProductPulse: Multi-Source Product Anomaly Diagnosis and Experiment Planning Multi-Agent Platform
-- 当前阶段：Phase 6——扩展业务场景（Verified）；下一阶段 Phase 7（Planned）
+- 当前阶段：Phase 7——交付（Verified，本地合成环境）
 - 基线日期：2026-08-27
 - 数据性质：仅使用明确标注的合成数据
 - 当前事实：Phase 0—5 已通过；项目已连接 Private GitHub；四方案二十 Case 正式结果已固定；
@@ -57,9 +57,9 @@ ProductPulse 位于 BI、埋点、客服、发布和实验系统之上，按需�
 | Mock 写入与审计 | Verified（合成工程范围） | 业务层幂等写入 | 批准/拒绝/相同重放/冲突重放测试通过 |
 | Tracing/成本/延迟 | Verified（四方案范围） | Run/Step/Attempt 可记录 | 80 次正式调用、四种独立身份与成本汇总已核对 |
 | 正式 Evaluation | Verified | 四种方案跑固定集 | 80 次正式运行、盲审、失败分析与 Go/No-Go 报告已保存 |
-| Docker Compose | Planned | 本地容器可启动 | 干净环境复现通过 |
-| 扩展场景一 | In Progress | 机会任务、确定性评分、API 与 Mock Opportunity 写入已运行 | 专属 Case 评估通过 |
-| 扩展场景二 | Planned | 核心组件复用运行 | 专属 Case 评估通过 |
+| Docker Compose | Verified | 本地容器可启动 | PostgreSQL 18 空卷、API、Smoke 与容器内 190 测试通过 |
+| 扩展场景一 | Verified | 机会任务、确定性评分、API 与 Mock Opportunity 写入已运行 | PP-O-001—003 通过 |
+| 扩展场景二 | Verified | 核心组件复用运行 | PP-L-001—003 通过 |
 | MCP 加分项 | Planned | 1—2 个 Mock 系统接入 | 集成与失败测试通过 |
 
 ## 6. 分阶段路线与出口条件
@@ -158,7 +158,9 @@ PostgreSQL Seed、三类 Evidence ID、FastAPI、LangGraph、HITL、Mock 幂等�
 
 ### Phase 7：交付
 
-完成 Docker Compose、README、架构/数据流图、Demo、API 文档、评估报告、失败分析、技术取舍、面试材料和中英文简历描述。
+已完成 Docker Compose、README、架构/数据流图、Demo、API 示例、评估报告、失败分析、技术取舍、
+面试材料和中英文简历描述。PostgreSQL 18 空卷启动、全部迁移/Seed、API readiness、Demo Smoke 和
+容器内 `190 passed` 已验证。云部署与真实企业数据接入不属于当前已验证范围。
 
 ## 7. Phase 0 验收标准
 

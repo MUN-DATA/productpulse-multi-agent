@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: productpulse_dev
+          POSTGRES_USER: productpulse
+          POSTGRES_PASSWORD: productpulse_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U productpulse -d productpulse_dev"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://productpulse:productpulse_ci_only@127.0.0.1:5432/productpulse_dev
+      PRODUCTPULSE_MAX_COST_USD: "1.00"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install package
+        run: pip install -e '.[dev]'
+      - name: Apply migrations
+        run: |
+          for migration in sql/migrations/*.sql; do
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$migration"
+          done
+      - name: Load synthetic data
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/seeds/all_representative.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/seeds/phase6_opportunity_001_003.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/seeds/phase6_release_risk_001_003.sql
+          python scripts/setup_checkpoint.py
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        run: pytest -q

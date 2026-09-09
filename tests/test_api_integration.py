@@ -12,7 +12,13 @@ client = TestClient(app)
 def test_health() -> None:
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "phase": "6"}
+    assert response.json() == {"status": "ok", "version": "0.1.0"}
+
+
+def test_readiness_checks_the_dedicated_database() -> None:
+    response = client.get("/ready")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ready", "database": "productpulse_dev"}
 
 
 def test_opportunity_scoring_endpoint_is_deterministic_and_requires_no_model() -> None:

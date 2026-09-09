@@ -205,6 +205,45 @@ PP-G-005 必要证据覆盖恢复为 100%。
   Seed 后验证 1,575 条反馈、Golden/runtime 双向权限隔离及完整信号复算。
 - 状态：`Verified`；失败事务无残留，修正后数据库校验和端到端测试通过。
 
+## PP-ISSUE-018：PostgreSQL 18 Docker volume 挂载路径已变化
+
+- 发现阶段：Phase 7 首次从零执行 Docker Compose。
+- 现象：数据库容器在初始化前退出。PostgreSQL 18 官方镜像改用按主版本分层的数据目录，继续把
+  volume 挂在 `/var/lib/postgresql/data` 会被入口脚本拒绝。
+- 影响：本机已有 PostgreSQL 验证不受影响，但陌生环境无法按 README 一键启动。
+- 处理：将项目专属命名 volume 挂到 `/var/lib/postgresql`，删除仅由本次失败创建且未完成初始化的
+  `productpulse_multi_agent_postgres` volume，然后重新从空卷执行迁移和 Seed。
+- 状态：`Verified`；修正挂载路径后容器已进入初始化脚本，旧路径问题不再出现。
+
+## PP-ISSUE-019：PostgreSQL 容器初始化阶段尚未开放 TCP
+
+- 发现阶段：Phase 7 第二次从零执行 Docker Compose。
+- 现象：数据库集群已成功创建，但 `docker-entrypoint-initdb.d` 执行期间仅监听 Unix socket；脚本
+  强制连接 `127.0.0.1`，得到 connection refused。
+- 影响：所有迁移在执行前停止，API 不会在空数据库上错误启动。
+- 处理：初始化脚本改用官方入口阶段支持的 `psql --username --dbname` socket 连接，不在此阶段
+  构造 TCP URL。
+- 状态：`Verified`；迁移和全部 Seed 已在空 volume 中执行完成。
+
+## PP-ISSUE-020：数据库 healthcheck 在临时初始化服务阶段过早成功
+
+- 发现阶段：Phase 7 第三次从零执行 Docker Compose。
+- 现象：PostgreSQL 入口脚本执行迁移时会启动临时 socket 服务；原 healthcheck 未指定 host，提前
+  报告 healthy。API 随即连接容器 TCP 地址，恰逢数据库完成初始化并重启，因此 connection refused。
+- 影响：数据已经正确初始化，但 API 首次启动退出，需要人工重启，不满足一键启动。
+- 处理：数据库 healthcheck 强制检查 `127.0.0.1` TCP，只有最终 PostgreSQL 服务监听网络后 API
+  才能启动。
+- 状态：`Verified`；第四次空卷启动中数据库和 API 均一次达到 healthy，Demo Smoke 通过。
+
+## PP-ISSUE-021：Docker 镜像遗漏冻结评估产物
+
+- 发现阶段：Phase 7 容器内全量测试。
+- 现象：API 与 Demo Smoke 已成功，但 190 项测试中有 2 项盲审测试找不到 Phase 5 冻结 JSON；
+  Dockerfile 只复制了代码、测试和 evaluation 目录，没有复制 `artifacts/evaluation`。
+- 影响：线上 API 功能不受影响，但镜像无法独立复现正式评估相关测试，交付证据不完整。
+- 处理：把已脱敏、已纳入 Git 的冻结 `artifacts` 复制进镜像；`.dockerignore` 继续排除 local/tmp。
+- 状态：`Verified`；重建仅 API 镜像后容器内全量测试 `190 passed`。
+
 ## 记录规则
 
 以后发现以下问题时必须在当轮主动告知用户，并追加本文件：

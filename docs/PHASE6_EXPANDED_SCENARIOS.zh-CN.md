@@ -94,5 +94,5 @@ PostgreSQL Seed、三类来源 Evidence ID 校验、独立 Evaluator、FastAPI�
 - 使用离线 Model Double 完成主要门禁；任何真实模型评估仍需用户重新明确授权；
 - README 只能陈述合成环境中已经验证的能力。
 
-以上出口条件均已满足，全量回归为 `189 passed`。两个扩展场景的决策核心是确定性规则，因此不需要用 LLM Model Double
+以上出口条件均已满足；加入 Phase 7 readiness 门禁后当前全量回归为 `190 passed`。两个扩展场景的决策核心是确定性规则，因此不需要用 LLM Model Double
 伪装一个没有必要的模型步骤；本阶段没有真实模型调用。Phase 6 状态为 `Verified`。

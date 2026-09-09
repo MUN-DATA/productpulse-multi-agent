@@ -5,6 +5,7 @@ from typing import List
 from fastapi import FastAPI, HTTPException
 
 from app.config import Settings
+from app.db import runtime_connection
 from app.models.evidence import EvidenceEnvelope
 from app.opportunity.scoring import (
     OpportunityAssessment,
@@ -37,7 +38,14 @@ def _settings() -> Settings:
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "phase": "6"}
+    return {"status": "ok", "version": app.version}
+
+
+@app.get("/ready")
+def ready() -> dict:
+    with runtime_connection(_settings()) as connection:
+        connection.execute("SELECT 1").fetchone()
+    return {"status": "ready", "database": "productpulse_dev"}
 
 
 @app.post(
