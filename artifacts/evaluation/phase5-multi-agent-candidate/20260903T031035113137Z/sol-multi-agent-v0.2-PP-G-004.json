@@ -1,0 +1,178 @@
+{
+  "run_id": "multi-agent-v0.2:pp-g-004:20260903T031421400650Z",
+  "approach": "multi_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-reviewer-v0.3",
+  "data_snapshot_version": "synthetic-v0.1-pp-g-004",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 2,
+  "input_tokens": 5472,
+  "output_tokens": 3613,
+  "estimated_cost_usd": "0.094148",
+  "latency_ms": 42338,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-g-004",
+    "anomaly_summary": "v4.6 发布后一周报告出现新用户 D1 留存下降，并伴随 Android“启动崩溃”反馈增加。现有证据不支持将崩溃列为广泛留存异常的主要解释：崩溃影响约 2% 活跃用户且限于 Android 低内存旧设备（behavior:scope:004），不足以单独解释 Android、iOS 新用户范围的主要指标。提醒默认关闭与 D1 留存下降在受影响人群和指标上直接对齐，但因缺少受控恢复结果，因果关系仍待验证。",
+    "affected_scope": [
+      {
+        "name": "app_version",
+        "values": [
+          "4.6"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "android",
+          "ios"
+        ]
+      },
+      {
+        "name": "user_group",
+        "values": [
+          "new_users"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-07-30T00:00:00Z/2026-08-06T00:00:00Z"
+        ]
+      },
+      {
+        "name": "primary_metric",
+        "values": [
+          "day_1_retention_rate"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "v4.6 远程配置错误将新用户 onboarding reminder 默认关闭，与主要 D1 留存下降相关，是当前首要候选解释；因果关系需通过受控恢复验证。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "change:config:004",
+          "behavior:cohort:004"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:counter:004"
+        ],
+        "information_gaps": [
+          "缺少随机或分阶段恢复提醒后的 D1 留存增量结果。",
+          "缺少 reminder_disabled_new_users 在全部 v4.6 新用户中的占比，因而尚不能量化其对总体下降的完整贡献。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "startup-3.1 在 Android legacy_low_memory 设备引发了真实启动崩溃回归，并可能降低该窄人群的留存，但不足以解释主要受影响人口中的广泛 D1 留存下降。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "change:distractor:004",
+          "behavior:scope:004",
+          "feedback:theme:004"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:scope:004",
+          "behavior:counter:004"
+        ],
+        "information_gaps": [
+          "未提供崩溃受影响用户相对于未崩溃用户的 D1 留存漏斗。",
+          "反馈仅覆盖 Android US 且存在主动报告偏差，不能推断总体留存影响。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "reminder_disabled_new_users 的 D1 留存为 0.50，对照为 0.60，相对下降约 16.7%（behavior:cohort:004）。",
+      "reminder_enabled_new_users 的 D1 留存为 0.60，与对照持平（behavior:counter:004）。",
+      "v4.6 配置记录显示 onboarding reminder 对 Android、iOS 新用户被错误地默认关闭（change:config:004）。",
+      "Android legacy_low_memory 设备存在 startup-3.1 崩溃回归（change:distractor:004）。",
+      "崩溃影响用户份额为 2%，对照为 0.5%；证据明确指出该窄人群不足以单独解释广泛留存下降（behavior:scope:004）。",
+      "Android US 的启动崩溃反馈增加，但反馈存在主动报告偏差，不能代表总体影响（feedback:theme:004）。"
+    ],
+    "unknowns": [
+      "提醒配置错误在全部 v4.6 新用户中的实际暴露比例。",
+      "恢复提醒后 D1 留存是否显著回升，以及增量大小。",
+      "总体 D1 留存下降分别由提醒关闭和启动崩溃贡献多少。",
+      "崩溃用户的 D1 留存相对于同类未崩溃用户的差异。"
+    ],
+    "validation_plan": {
+      "recommended_action": "起草两个分级问题：P1 为 v4.6 新用户 onboarding reminder 默认关闭，执行受控分阶段恢复至 intended_default_enabled=true，并按原配置与恢复配置比较 D1 留存；P2 为 Android legacy_low_memory 的 startup-3.1 启动崩溃，单独修复和监控。不得在验证完成前表述为已确认因果。",
+      "target_scope": [
+        {
+          "name": "primary_validation_population",
+          "values": [
+            "app_version=4.6",
+            "user_group=new_users",
+            "platform=android|ios",
+            "reminder_disabled_or_restored"
+          ]
+        },
+        {
+          "name": "secondary_issue_population",
+          "values": [
+            "app_version=4.6",
+            "platform=android",
+            "device=legacy_low_memory"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "day_1_retention_rate by reminder configuration/exposure",
+        "reminder enablement and delivery rate"
+      ],
+      "guardrail_metrics": [
+        "startup_crash_user_share",
+        "notification opt-out rate",
+        "push delivery failure rate",
+        "day_0 activation rate"
+      ],
+      "risks": [
+        "恢复提醒可能增加通知退订或负面反馈。",
+        "非随机配置恢复可能受到渠道、平台或时间趋势混杂。",
+        "总体留存改善可能掩盖 Android 低内存设备的独立崩溃问题。"
+      ],
+      "stop_conditions": [
+        "恢复组通知退订率或负面反馈超过预设安全阈值。",
+        "实验分流、提醒曝光或 D1 留存埋点不完整，无法可靠比较。",
+        "startup_crash_user_share 在恢复期间显著恶化。"
+      ],
+      "rollback_conditions": [
+        "恢复提醒后出现明显通知发送故障、合规风险或退订率异常。",
+        "任一核心 guardrail 超过预先批准的回滚阈值。"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-G-004",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-g-004",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

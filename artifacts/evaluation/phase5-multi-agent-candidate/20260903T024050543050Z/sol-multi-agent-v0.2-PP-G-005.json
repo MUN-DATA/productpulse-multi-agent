@@ -1,0 +1,192 @@
+{
+  "run_id": "multi-agent-v0.2:pp-g-005:20260903T024233349342Z",
+  "approach": "multi_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-reviewer-v0.2",
+  "data_snapshot_version": "synthetic-v0.1-pp-g-005",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 2,
+  "input_tokens": 4736,
+  "output_tokens": 3396,
+  "estimated_cost_usd": "0.086864",
+  "latency_ms": 45492,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-g-005",
+    "anomaly_summary": "在 2026-08-08 至 2026-08-15，EU Android v6.0 的搜索结果浏览到加购率由比较期的 0.600 降至 0.546，相对下降 9%。下降发生在搜索结果浏览至加购环节。排序模型替换与跨境库存过滤调整同时上线，现有证据只能支持两者均与异常相关，无法确认单一根因或区分各自贡献。",
+    "affected_scope": [
+      {
+        "name": "app_version",
+        "values": [
+          "6.0"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "android"
+        ]
+      },
+      {
+        "name": "region",
+        "values": [
+          "EU"
+        ]
+      },
+      {
+        "name": "funnel",
+        "values": [
+          "search_result_viewed -> add_to_cart"
+        ]
+      },
+      {
+        "name": "observation_period",
+        "values": [
+          "2026-08-08T00:00:00Z/2026-08-15T00:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "跨境库存可用性过滤调整可能减少用户熟悉或可接受商品的展示，从而促成搜索到加购率下降；该关联仍待验证。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:funnel:005",
+          "feedback:theme:005",
+          "change:filter:005"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少过滤策略的用户级或请求级曝光关联。",
+          "缺少过滤前后可售库存、结果数量、零结果率及被过滤商品的对账。",
+          "用户反馈无法区分库存过滤与排序模型影响。",
+          "排序模型在同一时间和同一范围内变更，构成未隔离的替代解释。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "搜索排序模型替换可能降低结果相关性或改变商品排序，从而促成搜索到加购率下降；该关联仍待验证。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:funnel:005",
+          "feedback:theme:005",
+          "change:model:005"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少用户级或请求级模型曝光关联。",
+          "缺少新旧模型离线相关性、在线点击及排名位置变化数据。",
+          "用户反馈无法区分排序变化与库存过滤影响。",
+          "库存过滤在同一时间和同一范围内变更，构成未隔离的替代解释。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "EU Android v6.0 的 search_result_to_add_to_cart_rate 在观察期为 0.546，比较期为 0.600，相对下降 9%。",
+      "漏斗证据将下降定位在 search_result_viewed 到 add_to_cart 环节，但不能区分同时发生的变更。",
+      "排序模型替换和跨境库存过滤调整均在 2026-08-08 发生，且覆盖 EU Android v6.0。",
+      "观察到 3 条与熟悉商品缺失或搜索相关性有关的用户反馈。",
+      "现有快照没有排序模型或库存过滤的曝光关联。"
+    ],
+    "unknowns": [
+      "两项变更各自对主指标的增量影响及交互效应。",
+      "异常是否集中于跨境商品、特定查询、商品类别、用户群或 OS 版本。",
+      "过滤调整是否减少可售结果、增加零结果或错误排除可售库存。",
+      "新排序模型是否降低相关性、点击率或高意向商品的排名。",
+      "观察期与比较期的流量结构、库存供给及其他同期因素是否可比。"
+    ],
+    "validation_plan": {
+      "recommended_action": "在补齐曝光记录和可售库存对账后，设计受控的 2×2 因子实验：排序模型使用旧版或 ranker-v4，库存过滤使用旧版或 inventory-filter-v6。先进行小流量随机分配，估计两项变更的独立效应与交互效应；当前缺少曝光关联和库存安全核验，属于实验启动的阻塞缺口，因此本轮不安排上线。",
+      "target_scope": [
+        {
+          "name": "app_version",
+          "values": [
+            "6.0"
+          ]
+        },
+        {
+          "name": "platform",
+          "values": [
+            "android"
+          ]
+        },
+        {
+          "name": "region",
+          "values": [
+            "EU"
+          ]
+        },
+        {
+          "name": "experiment_cells",
+          "values": [
+            "旧排序+旧过滤",
+            "ranker-v4+旧过滤",
+            "旧排序+inventory-filter-v6",
+            "ranker-v4+inventory-filter-v6"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "search_result_to_add_to_cart_rate"
+      ],
+      "guardrail_metrics": [
+        "search_result_click_through_rate",
+        "zero_result_rate",
+        "results_per_search",
+        "sellable_inventory_error_rate",
+        "add_to_cart_to_purchase_rate",
+        "search_latency",
+        "cross_border_order_cancellation_rate"
+      ],
+      "risks": [
+        "恢复旧过滤可能展示不可售或不合规的跨境商品。",
+        "旧排序模型与当前索引或客户端可能存在兼容性问题。",
+        "两项变更可能存在交互效应，单因素回滚会产生误导。",
+        "若曝光埋点或随机分流不完整，实验结果无法可靠解释。"
+      ],
+      "stop_conditions": [
+        "任一实验单元出现不可售或不合规商品展示。",
+        "cross_border_order_cancellation_rate 显著恶化。",
+        "搜索延迟或错误率超过既定运营阈值。",
+        "曝光记录缺失、随机化失衡或实验单元污染导致结果不可解释。"
+      ],
+      "rollback_conditions": [
+        "任何库存安全、合规或订单履约护栏触发时立即恢复当前安全配置。",
+        "核心加购率持续恶化且达到预设统计与业务阈值时停止对应实验单元。",
+        "发现旧模型或旧过滤与 v6.0 不兼容时立即回滚。"
+      ]
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-G-005",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-g-005",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 0.8,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

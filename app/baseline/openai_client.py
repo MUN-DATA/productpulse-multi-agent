@@ -22,6 +22,15 @@ from app.baseline.retry import TransientModelError
 T = TypeVar("T", bound=BaseModel)
 
 
+class StructuredOutputValidationError(ValueError):
+    """A billable provider response that failed the local Pydantic contract."""
+
+    def __init__(self, message: str, usage: ModelUsage, raw_output: str) -> None:
+        super().__init__(message)
+        self.usage = usage
+        self.raw_output = raw_output
+
+
 @dataclass(frozen=True)
 class ModelPrice:
     input_per_million_usd: Decimal
@@ -133,10 +142,15 @@ class OpenAIResponsesClient:
             self._guard.settle(reservation, usage.estimated_cost_usd)
             if not response.output_text:
                 raise ValueError("OpenAI response contained no structured output text")
-            return ModelCallResult(
-                value=response_model.model_validate_json(response.output_text),
-                usage=usage,
-            )
+            try:
+                value = response_model.model_validate_json(response.output_text)
+            except Exception as error:
+                raise StructuredOutputValidationError(
+                    f"{response_model.__name__} rejected provider structured output: {error}",
+                    usage,
+                    response.output_text,
+                ) from error
+            return ModelCallResult(value=value, usage=usage)
         except (APIConnectionError, APITimeoutError, RateLimitError, InternalServerError) as error:
             self._guard.release(reservation)
             raise TransientModelError(f"transient OpenAI error: {type(error).__name__}") from error

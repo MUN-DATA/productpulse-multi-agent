@@ -1,0 +1,210 @@
+{
+  "run_id": "multi-agent-v0.2:pp-g-002:20260903T031130473044Z",
+  "approach": "multi_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-reviewer-v0.3",
+  "data_snapshot_version": "synthetic-v0.1-pp-g-002",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 2,
+  "input_tokens": 5756,
+  "output_tokens": 4218,
+  "estimated_cost_usd": "0.107384",
+  "latency_ms": 54253,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-g-002",
+    "anomaly_summary": "Android v5.2 的 3DS 返回后订单确认率由 90% 降至 75%，Samsung 3DS 用户降至 65%；支付授权成功率保持 95%。证据支持异常集中在授权后的 3DS 返回/订单确认环节，并与 v5.2 的支付 SDK 及回调处理器变更相关联，但尚不能据此确认因果，也缺少 checkout_completion_rate 的直接分群数据。",
+    "affected_scope": [
+      {
+        "name": "app_version",
+        "values": [
+          "5.2"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "android"
+        ]
+      },
+      {
+        "name": "device",
+        "values": [
+          "samsung（最明显）"
+        ]
+      },
+      {
+        "name": "user_group",
+        "values": [
+          "3ds"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-07-16T00:00:00Z–2026-07-23T00:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "Android v5.2 的支付 SDK 升级或新版 3DS deep-link 回调处理器可能导致部分 3DS 返回未继续完成订单确认；该变更与异常相关联，因果关系待验证。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:release:002",
+          "behavior:funnel:002",
+          "behavior:segment:002",
+          "behavior:counter:002",
+          "feedback:theme:002"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少 checkout_completion_rate 在 Android v5.2、3DS 与 Samsung 范围内的直接变化数据。",
+          "缺少按设备拆分的 deep-link 接收、回调解析、会话恢复和 order_confirmed 事件日志。",
+          "尚未区分 payments-7.4 SDK 与 deep-link handler v2 各自的影响。",
+          "需要核对支付最终状态，排除已授权但客户端未确认或重复下单的风险。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "优惠券错误是一个真实但独立的结账问题，可能影响少量 Android v5.2 用户，但不太可能解释本次以 Samsung 3DS 返回后确认下降为特征的主要异常。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "feedback:distractor:002"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:funnel:002",
+          "behavior:segment:002"
+        ],
+        "information_gaps": [
+          "没有优惠券错误对整体 checkout_completion_rate 的量化贡献。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "此前的支付服务商短时延迟事件不太可能是本观察期内异常的主要解释。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "change:distractor:002",
+          "behavior:counter:002"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:funnel:002"
+        ],
+        "information_gaps": [
+          "稳定授权率不能单独证明所有服务商回调均健康，但未提供观察期内新的服务商事故证据。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "Android v5.2 全体 3DS 用户的 three_ds_return_to_order_confirm_rate 从 90% 降至 75%（behavior:funnel:002）。",
+      "Android v5.2 Samsung 3DS 用户的相同转化率从 90% 降至 65%，降幅大于全体 3DS 用户（behavior:segment:002）。",
+      "观察期支付授权成功率维持 95%，与比较期一致（behavior:counter:002）。",
+      "v5.2 同时升级至 payments-7.4 并替换为 deep-link handler v2，且记录标明 3DS 回调发生变更（change:release:002）。",
+      "存在 Android v5.2 的 3DS 返回失败用户报告，但报告本身不能区分网关与应用回调问题（feedback:theme:002）。"
+    ],
+    "unknowns": [
+      "目标指标 checkout_completion_rate 的直接降幅、样本量和统计不确定性。",
+      "Samsung 之外各设备系列对整体下降的贡献。",
+      "失败会话在 deep-link 接收、回调解析、会话恢复、订单确认请求或确认响应中的具体中断位置。",
+      "失败订单的授权、捕获、撤销及最终订单状态是否一致。",
+      "SDK 升级与回调处理器变更的独立影响。"
+    ],
+    "validation_plan": {
+      "recommended_action": "起草并执行定向验证：将问题暂定为“Android v5.2 3DS 返回后订单确认下降，Samsung 最明显”，为 deep-link 接收、回调解析、会话恢复和 order_confirmed 增加关联日志；比较 handler v2 与旧处理器，或在受控 Samsung 3DS 流量中暂时回退 handler v2，同时保持支付 SDK 不变，以隔离回调处理器影响。仅在支付状态对账完成后考虑发布修复。",
+      "target_scope": [
+        {
+          "name": "app_version",
+          "values": [
+            "5.2"
+          ]
+        },
+        {
+          "name": "platform",
+          "values": [
+            "android"
+          ]
+        },
+        {
+          "name": "device",
+          "values": [
+            "samsung",
+            "其他 Android 设备对照组"
+          ]
+        },
+        {
+          "name": "user_group",
+          "values": [
+            "3ds"
+          ]
+        },
+        {
+          "name": "funnel",
+          "values": [
+            "three_ds_return→order_confirmed"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "three_ds_return_to_order_confirm_rate",
+        "checkout_completion_rate（按 Android v5.2、3DS、Samsung 分群）"
+      ],
+      "guardrail_metrics": [
+        "payment_authorization_success_rate",
+        "支付状态与订单状态不一致率",
+        "重复订单率",
+        "3DS deep-link 回调错误率",
+        "非 Samsung Android 结账完成率"
+      ],
+      "risks": [
+        "回退处理器可能与 payments-7.4 不兼容。",
+        "已授权但未确认的交易可能造成用户重复支付或订单状态不一致。",
+        "Samsung 定向结果可能无法推广到全部 Android 设备。",
+        "当前漏斗证据是 checkout_completion_rate 的间接代理。"
+      ],
+      "stop_conditions": [
+        "实验或回退导致支付状态与订单状态不一致率上升。",
+        "支付授权成功率相对对照组出现明显下降。",
+        "出现重复订单、重复扣款或无法恢复的会话错误。",
+        "样本或埋点不足以可靠计算目标漏斗。"
+      ],
+      "rollback_conditions": [
+        "受控回退后任一支付安全或一致性护栏恶化。",
+        "非 Samsung Android 的结账完成率出现显著负向变化。",
+        "旧处理器与 payments-7.4 出现兼容性错误或崩溃。"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-G-002",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-g-002",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

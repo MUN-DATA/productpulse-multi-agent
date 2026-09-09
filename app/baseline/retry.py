@@ -20,6 +20,18 @@ class TransientModelError(RuntimeError):
         self.usage = usage
 
 
+class RetryExhaustedError(TransientModelError):
+    def __init__(
+        self,
+        message: str,
+        usage: ModelUsage,
+        *,
+        attempt_count: int,
+    ) -> None:
+        super().__init__(message, usage)
+        self.attempt_count = attempt_count
+
+
 @dataclass(frozen=True)
 class RetryPolicy:
     max_attempts: int = 2
@@ -71,7 +83,15 @@ class RetryingStructuredCompletionClient:
                 output_tokens += error.usage.output_tokens
                 cost += error.usage.estimated_cost_usd
                 if attempt == self._policy.max_attempts:
-                    raise
+                    raise RetryExhaustedError(
+                        f"transient model error exhausted {attempt} attempts",
+                        ModelUsage(
+                            input_tokens=input_tokens,
+                            output_tokens=output_tokens,
+                            estimated_cost_usd=cost,
+                        ),
+                        attempt_count=attempt,
+                    ) from error
                 if self._policy.backoff_seconds:
                     sleep(self._policy.backoff_seconds * attempt)
         raise AssertionError("retry loop must return or raise")

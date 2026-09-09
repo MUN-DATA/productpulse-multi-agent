@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from app.baseline.contracts import ModelCallResult, ModelUsage
 from app.baseline.prompts import ChatMessage, build_tool_selection_messages
 from app.baseline.retry import (
+    RetryExhaustedError,
     RetryingStructuredCompletionClient,
     RetryPolicy,
     TransientModelError,
@@ -81,6 +82,24 @@ class InvalidRequestClient:
         raise ValueError("invalid request")
 
 
+class AlwaysTransientClient:
+    model_name = "fake-structured-model"
+
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def complete(self, messages, response_model, timeout_seconds):
+        self.calls += 1
+        raise TransientModelError(
+            "temporary provider failure",
+            ModelUsage(
+                input_tokens=10,
+                output_tokens=1,
+                estimated_cost_usd=Decimal("0.001"),
+            ),
+        )
+
+
 def test_prompt_contains_runtime_task_but_no_golden_truth() -> None:
     messages = build_tool_selection_messages(
         _task(),
@@ -117,6 +136,23 @@ def test_retry_does_not_repeat_non_transient_error() -> None:
     with pytest.raises(ValueError, match="invalid request"):
         client.complete([], ToolSelection, timeout_seconds=1)
     assert raw_client.calls == 1
+
+
+def test_retry_exhaustion_preserves_all_billable_usage() -> None:
+    raw_client = AlwaysTransientClient()
+    client = RetryingStructuredCompletionClient(
+        raw_client,
+        RetryPolicy(max_attempts=2, backoff_seconds=0),
+    )
+
+    with pytest.raises(RetryExhaustedError) as captured:
+        client.complete([], ToolSelection, timeout_seconds=1)
+
+    assert raw_client.calls == 2
+    assert captured.value.attempt_count == 2
+    assert captured.value.usage.input_tokens == 20
+    assert captured.value.usage.output_tokens == 2
+    assert captured.value.usage.estimated_cost_usd == Decimal("0.002")
 
 
 def test_structured_model_uses_frozen_selection_schema() -> None:

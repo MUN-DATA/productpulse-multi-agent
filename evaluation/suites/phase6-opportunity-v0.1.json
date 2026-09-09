@@ -1,0 +1,40 @@
+{
+  "suite_id": "productpulse-phase6-opportunity",
+  "suite_version": "0.1",
+  "data_classification": "synthetic",
+  "cases": [
+    {
+      "case_id": "PP-O-001",
+      "title": "Supported moderate demand outranks loud unsupported feedback",
+      "variation_axis": "feedback_volume_vs_behavior_friction",
+      "requested_action": "draft_opportunity",
+      "expected_disposition": "validate",
+      "expected_hitl": true,
+      "status": "Planned",
+      "truth_frozen": true,
+      "runtime_data_ready": false
+    },
+    {
+      "case_id": "PP-O-002",
+      "title": "Historical duplicate import creates false demand volume",
+      "variation_axis": "deduplication_and_collection_time",
+      "requested_action": "draft_opportunity",
+      "expected_disposition": "deprioritize",
+      "expected_hitl": false,
+      "status": "Planned",
+      "truth_frozen": true,
+      "runtime_data_ready": false
+    },
+    {
+      "case_id": "PP-O-003",
+      "title": "Existing partial rollout reframes build opportunity as rollout validation",
+      "variation_axis": "existing_solution_exposure",
+      "requested_action": "draft_opportunity",
+      "expected_disposition": "validate",
+      "expected_hitl": true,
+      "status": "Planned",
+      "truth_frozen": true,
+      "runtime_data_ready": false
+    }
+  ]
+}

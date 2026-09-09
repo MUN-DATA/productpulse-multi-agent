@@ -7,7 +7,7 @@ from app.baseline.prompts import ChatMessage
 from app.models.evidence import EvidenceEnvelope
 from app.models.investigation import InvestigationTask
 
-REVIEWER_PROMPT_VERSION = "multi-agent-reviewer-v0.2"
+REVIEWER_PROMPT_VERSION = "multi-agent-reviewer-v0.3"
 
 
 def build_reviewer_messages(
@@ -35,6 +35,10 @@ def build_reviewer_messages(
                 "scope alignment and metric alignment, then explain the ranking. A real "
                 "but narrow issue is contributing_issue, not primary_candidate, when it "
                 "cannot explain the main metric across the main affected population. "
+                "Every hypothesis you include must cite at least one supplied supporting "
+                "evidence ID; omit unsupported speculation. When scope or metric alignment "
+                "affects a candidate or its rank, cite the supplied behavioral segment, "
+                "cohort or funnel evidence that supports that alignment. "
                 "Return at most one targeted follow-up request. On review round 2, do not "
                 "request another follow-up: remain inconclusive when evidence is still "
                 "insufficient and set action_ready=false. Set action_ready=true only when "

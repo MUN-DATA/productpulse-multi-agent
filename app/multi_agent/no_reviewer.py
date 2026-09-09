@@ -19,7 +19,8 @@ from app.models.diagnosis import (
     ValidationPlan,
 )
 from app.models.evidence import EvidenceEnvelope
-from app.models.investigation import InvestigationTask, RequestedAction
+from app.models.investigation import InvestigationTask
+from app.multi_agent.approval_policy import decide_approval
 from app.multi_agent.contracts import InvestigationGraphState
 
 NO_REVIEWER_PROMPT_VERSION = "multi-agent-no-reviewer-v0.1"
@@ -186,6 +187,10 @@ def build_no_reviewer_graph(
     def finalize_node(state: NoReviewerGraphState) -> Dict[str, Any]:
         task = InvestigationTask.model_validate(state["task"])
         draft = NoReviewerSynthesis.model_validate(state["synthesis"])
+        approval = decide_approval(
+            task.requested_action,
+            action_ready=draft.action_ready,
+        )
         report = DiagnosisReport(
             investigation_id=task.investigation_id,
             anomaly_summary=draft.anomaly_summary,
@@ -194,10 +199,7 @@ def build_no_reviewer_graph(
             known_facts=draft.known_facts,
             unknowns=draft.unknowns,
             validation_plan=draft.validation_plan,
-            requires_human_approval=(
-                task.requested_action != RequestedAction.diagnose_only
-                and draft.action_ready
-            ),
+            requires_human_approval=approval.requires_human_approval,
         )
         return {"report": report.model_dump(mode="json")}
 

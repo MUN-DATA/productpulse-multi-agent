@@ -117,7 +117,12 @@ class InMemoryTraceRepository:
 
 class PostgresTraceRepository:
     def __init__(self, settings: Settings, *, approach: str = "single_agent") -> None:
-        if approach not in {"single_agent", "multi_agent"}:
+        if approach not in {
+            "direct_llm",
+            "single_agent",
+            "multi_agent",
+            "no_reviewer",
+        }:
             raise ValueError("Unsupported trace approach")
         self._settings = settings
         self._approach = approach

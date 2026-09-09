@@ -1,0 +1,178 @@
+{
+  "run_id": "multi-agent-v0.2:pp-g-004:20260903T024210757448Z",
+  "approach": "multi_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-reviewer-v0.2",
+  "data_snapshot_version": "synthetic-v0.1-pp-g-004",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 1,
+  "input_tokens": 2691,
+  "output_tokens": 1650,
+  "estimated_cost_usd": "0.043764",
+  "latency_ms": 22575,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-g-004",
+    "anomaly_summary": "v4.6 新用户的 D1 留存下降与 onboarding reminder 默认关闭存在跨平台、同人群和同指标的关联；现有证据不支持将启动崩溃列为主异常的主要解释。崩溃回归是真实但狭窄的 Android legacy_low_memory 设备问题，应作为独立的 contributing issue 处理。因果关系仍需通过受控恢复验证。",
+    "affected_scope": [
+      {
+        "name": "app_version",
+        "values": [
+          "4.6"
+        ]
+      },
+      {
+        "name": "user_group",
+        "values": [
+          "new_users"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "android",
+          "ios"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-07-30T00:00:00Z/2026-08-06T00:00:00Z"
+        ]
+      },
+      {
+        "name": "primary_metric",
+        "values": [
+          "day_1_retention_rate"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "v4.6 onboarding reminder 被错误地默认关闭，与新用户 D1 留存下降相关，是主异常的首要候选解释，但仍待受控恢复验证。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "change:config:004",
+          "behavior:cohort:004",
+          "behavior:counter:004"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少随机或准实验式的 reminder 恢复结果，无法仅凭时间和暴露关联判断因果。",
+          "未提供 reminder_disabled 与 reminder_enabled 新用户的样本量、分配机制及潜在构成差异。",
+          "未提供 Android、iOS 分平台的 D1 留存效果，跨平台效果一致性仍未知。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "startup-3.1 在 Android legacy_low_memory 设备上造成真实的启动崩溃回归，可能降低该小群体的留存，但不足以单独解释主要新用户群体的 D1 留存下降。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "change:distractor:004",
+          "behavior:scope:004",
+          "feedback:theme:004"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:counter:004"
+        ],
+        "information_gaps": [
+          "未提供崩溃暴露用户与未暴露用户的 D1 留存差异。",
+          "未提供 legacy_low_memory 设备在 v4.6 新用户中的精确占比；现有 2% 指标以 active users 为分母。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "v4.6 的 remote-config 记录显示 onboarding reminder 对新用户被错误地设为默认关闭，预期值为开启。",
+      "reminder_disabled 新用户的 D1 留存为 0.50，对比期为 0.60，相对下降约 16.7%。",
+      "reminder_enabled 新用户的 D1 留存为 0.60，与对比期持平。",
+      "Android legacy_low_memory 设备存在 startup crash 回归；受影响 active-user share 为 2.0%，对比期为 0.5%。",
+      "US Android 用户反馈中出现 startup_crash 主题，但反馈样本不能直接代表总体留存影响。"
+    ],
+    "unknowns": [
+      "总体 v4.6 新用户 D1 留存的绝对值、变化幅度和平台拆分。",
+      "reminder cohort 的样本量、置信区间及 cohort 可比性。",
+      "恢复 reminder 后 D1 留存是否改善，以及改善是否在 Android、iOS 均出现。",
+      "崩溃用户的直接 D1 留存损失及其在新用户中的人口占比。"
+    ],
+    "validation_plan": {
+      "recommended_action": "起草两个分离的问题：主问题为修正 v4.6 新用户 onboarding reminder 的错误默认值，并以分阶段受控恢复验证 D1 留存；次要问题为修复 Android legacy_low_memory 设备上的 startup-3.1 崩溃回归。不得将 reminder 恢复后的改善预先表述为已确认因果。",
+      "target_scope": [
+        {
+          "name": "primary_rollout",
+          "values": [
+            "app_version=4.6",
+            "user_group=new_users",
+            "platform=android,ios",
+            "reminder_default=enabled"
+          ]
+        },
+        {
+          "name": "crash_fix",
+          "values": [
+            "app_version=4.6",
+            "platform=android",
+            "device=legacy_low_memory"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "day_1_retention_rate by reminder exposure",
+        "day_1_retention_rate by platform"
+      ],
+      "guardrail_metrics": [
+        "reminder opt-out rate",
+        "push delivery failure rate",
+        "notification complaint rate",
+        "startup_crash_affected_user_share",
+        "day_0 activation rate"
+      ],
+      "risks": [
+        "reminder_enabled 与 disabled cohort 可能存在选择或配置分配偏差。",
+        "推送恢复可能增加通知投诉或退订。",
+        "总体留存改善可能被同期变化混淆。",
+        "崩溃修复与 reminder 恢复同时发布会降低归因清晰度。"
+      ],
+      "stop_conditions": [
+        "reminder 恢复组出现统计或运营上显著的 D1 留存恶化。",
+        "通知投诉、退订或投递失败超过预设安全阈值。",
+        "startup crash 指标在 rollout 期间显著恶化。"
+      ],
+      "rollback_conditions": [
+        "将 reminder 配置恢复至试验前状态，如果任一 guardrail 超过预设阈值。",
+        "回退 startup-3.1 或启用设备定向降级，如果 legacy_low_memory 崩溃率未改善或继续上升。"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-G-004",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-g-004",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

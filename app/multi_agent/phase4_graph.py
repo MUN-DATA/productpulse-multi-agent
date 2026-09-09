@@ -15,6 +15,8 @@ from app.multi_agent.planner import ExperimentPlanner
 from app.multi_agent.review import EvidenceReviewer, FollowUpRequest, ReviewDraft
 from app.multi_agent.workflow import WorkflowWriter
 
+FOLLOW_UP_ROUTING_POLICY_VERSION = "follow-up-routing-v0.1"
+
 
 class FollowUpExecutor(Protocol):
     def execute(
@@ -104,18 +106,31 @@ def build_review_and_hitl_graph(
         available = {
             item["evidence_id"]: item for item in state.get("evidence", [])
         }
+        existing_ids = set(available)
         available.update(
             {item.evidence_id: item.model_dump(mode="json") for item in supplemental}
         )
+        new_evidence_count = len(set(available) - existing_ids)
         workflow_writer.complete_follow_up(
             gap_id=result["gap_id"],
             follow_up_id=result["follow_up_id"],
         )
         return {
-            "follow_up": result,
+            "follow_up": {
+                **result,
+                "returned_evidence_count": len(supplemental),
+                "new_evidence_count": new_evidence_count,
+            },
             "follow_up_attempts": 1,
             "evidence": list(available.values()),
         }
+
+    def after_follow_up(state: Phase4GraphState) -> str:
+        follow_up = state.get("follow_up", {})
+        if int(follow_up.get("new_evidence_count", 0)) > 0:
+            return "review"
+        report = DiagnosisReport.model_validate(state["report"])
+        return "approval" if report.requires_human_approval else "done"
 
     def approval_node(
         state: Phase4GraphState,
@@ -163,6 +178,10 @@ def build_review_and_hitl_graph(
         after_plan,
         {"approval": "approval", "follow_up": "follow_up", "done": END},
     )
-    builder.add_edge("follow_up", "review")
+    builder.add_conditional_edges(
+        "follow_up",
+        after_follow_up,
+        {"review": "review", "approval": "approval", "done": END},
+    )
     builder.add_edge("approval", END)
     return builder.compile(checkpointer=checkpointer)

@@ -15,6 +15,7 @@ def get_investigation(connection: Connection, investigation_id: str) -> Dict[str
         cursor.execute(
             """
             SELECT
+                task_kind,
                 investigation_id,
                 query,
                 metric_key,

@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from uuid import uuid4
 
 import psycopg
+import pytest
 
 from app.baseline.budget import BudgetTracker, RunBudget
 from app.config import Settings
@@ -72,6 +73,52 @@ def test_postgres_trace_repository_persists_and_finishes_run() -> None:
 
         assert run == ("completed", 1, ["behavior", "change"], True)
         assert step_count == 1
+    finally:
+        with psycopg.connect(settings.database_url) as connection:
+            connection.execute(
+                "DELETE FROM runtime.agent_runs WHERE run_id = %s",
+                (run_id,),
+            )
+
+
+@pytest.mark.parametrize("approach", ["direct_llm", "no_reviewer"])
+def test_phase5_approaches_have_distinct_trace_identity(approach: str) -> None:
+    settings = Settings(
+        database_url=os.getenv(
+            "DATABASE_URL", "postgresql://mun@127.0.0.1:5432/productpulse_dev"
+        )
+    )
+    repository = PostgresTraceRepository(settings, approach=approach)
+    run_id = f"test:trace:{approach}:{uuid4()}"
+    started_at = datetime.now(timezone.utc)
+    tracker = BudgetTracker(RunBudget())
+
+    try:
+        repository.start_run(
+            run_id,
+            "investigation:pp-g-003",
+            "scripted-offline-test-model",
+            "phase5-test",
+            tracker.budget,
+            started_at,
+            True,
+        )
+        repository.finish_run(
+            run_id,
+            "completed",
+            datetime.now(timezone.utc),
+            tracker,
+            [],
+            None,
+            None,
+        )
+
+        with psycopg.connect(settings.database_url) as connection:
+            stored_approach = connection.execute(
+                "SELECT approach FROM runtime.agent_runs WHERE run_id = %s",
+                (run_id,),
+            ).fetchone()[0]
+        assert stored_approach == approach
     finally:
         with psycopg.connect(settings.database_url) as connection:
             connection.execute(

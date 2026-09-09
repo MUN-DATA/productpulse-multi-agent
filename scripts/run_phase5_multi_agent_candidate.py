@@ -6,7 +6,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from app.baseline.budget import RunBudget
-from app.baseline.openai_client import OpenAIResponsesClient, SessionCostGuard
+from app.baseline.openai_client import (
+    OpenAIResponsesClient,
+    SessionCostGuard,
+    StructuredOutputValidationError,
+)
 from app.baseline.retry import RetryingStructuredCompletionClient, RetryPolicy
 from app.config import Settings
 from app.evaluation.export import BaselineEvaluationRecord, export_baseline_record
@@ -24,7 +28,10 @@ from app.evaluation.scoring import score_baseline_report
 from app.models.diagnosis import DiagnosisReport
 from app.models.evidence import SourceType
 from app.multi_agent.checkpoint import postgres_checkpointer
-from app.multi_agent.phase4_graph import build_review_and_hitl_graph
+from app.multi_agent.phase4_graph import (
+    FOLLOW_UP_ROUTING_POLICY_VERSION,
+    build_review_and_hitl_graph,
+)
 from app.multi_agent.phase4_runner import MultiAgentRunner
 from app.multi_agent.planner import ExperimentPlanner
 from app.multi_agent.review import EvidenceReviewer
@@ -46,7 +53,7 @@ RETRY_POLICY = RetryPolicy(max_attempts=2, backoff_seconds=0.5)
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Run the explicitly authorized Phase 5 Reviewer v0.2 five-case "
+            "Run the explicitly authorized Phase 5 Reviewer candidate five-case "
             "candidate gate. This is not the complete Phase 5 comparison."
         )
     )
@@ -71,8 +78,8 @@ def main() -> int:
     args = parse_args()
     if not args.execute:
         raise SystemExit("Refusing paid calls without --execute")
-    if REVIEWER_PROMPT_VERSION != "multi-agent-reviewer-v0.2":
-        raise SystemExit("Phase 5 candidate gate requires Reviewer v0.2")
+    if REVIEWER_PROMPT_VERSION != "multi-agent-reviewer-v0.3":
+        raise SystemExit("Phase 5 candidate gate requires Reviewer v0.3")
 
     settings = Settings.from_env()
     settings.validate_model_configuration(SOL_MODEL)
@@ -123,12 +130,13 @@ def main() -> int:
     reviewer = EvidenceReviewer(StructuredReviewerModel(client, timeout_seconds=75))
     output_dir = args.output_dir / timestamp()
     outcomes: list[dict] = []
+    candidate_version = REVIEWER_PROMPT_VERSION.rsplit("-", 1)[-1]
 
     with postgres_checkpointer(settings) as saver:
         for investigation_id in FORMAL_CASES:
             case_key = investigation_id.rsplit(":", 1)[-1]
             thread_id = f"phase5-candidate:{case_key}:{timestamp()}"
-            run_id = f"multi-agent-v0.2:{case_key}:{timestamp()}"
+            run_id = f"multi-agent-{candidate_version}:{case_key}:{timestamp()}"
             graph = build_review_and_hitl_graph(
                 investigation_graph=build_default_investigation_graph(settings),
                 reviewer=reviewer,
@@ -183,7 +191,8 @@ def main() -> int:
                 )
                 export_baseline_record(
                     record,
-                    output_dir / f"sol-multi-agent-v0.2-{golden.case_id}.json",
+                    output_dir
+                    / f"sol-multi-agent-{candidate_version}-{golden.case_id}.json",
                 )
                 outcomes.append(
                     {
@@ -195,14 +204,34 @@ def main() -> int:
                     }
                 )
             except Exception as error:
-                outcomes.append(
-                    {
+                outcome = {
+                    "case": case_key.upper(),
+                    "deterministic_passed": False,
+                    "semantic_review_status": "not_available",
+                    "error_type": type(error).__name__,
+                }
+                if isinstance(error, StructuredOutputValidationError):
+                    outcome["cost_usd"] = str(error.usage.estimated_cost_usd)
+                    output_dir.mkdir(parents=True, exist_ok=True)
+                    invalid_record = {
                         "case": case_key.upper(),
-                        "deterministic_passed": False,
-                        "semantic_review_status": "not_available",
+                        "approach": EvaluationApproach.multi_agent.value,
+                        "model": SOL_MODEL,
+                        "prompt_version": REVIEWER_PROMPT_VERSION,
                         "error_type": type(error).__name__,
+                        "error_message": str(error),
+                        "usage": {
+                            "input_tokens": error.usage.input_tokens,
+                            "output_tokens": error.usage.output_tokens,
+                            "estimated_cost_usd": str(error.usage.estimated_cost_usd),
+                        },
+                        "raw_output": error.raw_output,
                     }
-                )
+                    (output_dir / f"invalid-{case_key.upper()}.json").write_text(
+                        json.dumps(invalid_record, ensure_ascii=False, indent=2),
+                        encoding="utf-8",
+                    )
+                outcomes.append(outcome)
             finally:
                 saver.delete_thread(thread_id)
 
@@ -212,6 +241,7 @@ def main() -> int:
         "candidate_gate_only": True,
         "contract": contract.model_dump(mode="json"),
         "prompt_version": REVIEWER_PROMPT_VERSION,
+        "follow_up_routing_policy_version": FOLLOW_UP_ROUTING_POLICY_VERSION,
         "estimated_spent_usd": str(guard.spent_usd),
         "manual_review_required": True,
         "outcomes": outcomes,

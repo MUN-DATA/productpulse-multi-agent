@@ -110,49 +110,93 @@ def cleanup(thread_ids: list[str]) -> None:
                 )
 
 
-def test_postgres_writer_is_idempotent_and_rejects_conflicting_replay() -> None:
+def _workflow_context():
     settings = Settings(database_url=DATABASE_URL)
     task = InvestigationRepository(settings).get("investigation:pp-g-001")
     report = ExperimentPlanner().plan(task, pp_g_001_review())
-    writer = PostgresWorkflowWriter(settings)
-    approved_thread = f"phase4-writer-approved-{uuid4()}"
-    rejected_thread = f"phase4-writer-rejected-{uuid4()}"
+    return task, report, PostgresWorkflowWriter(settings)
+
+
+def test_approval_rejection_does_not_create_mock_artifact() -> None:
+    task, report, writer = _workflow_context()
+    thread_id = f"phase5-rejected-{uuid4()}"
+    try:
+        rejected = writer.record_decision(
+            thread_id=thread_id,
+            task=task,
+            report=report,
+            approved=False,
+            reason="rejected integration test",
+        )
+        assert rejected["artifact_id"] is None
+        with psycopg.connect(DATABASE_URL) as connection:
+            artifact_id = connection.execute(
+                "SELECT artifact_id FROM runtime.approval_decisions WHERE thread_id = %s",
+                (thread_id,),
+            ).fetchone()[0]
+        assert artifact_id is None
+    finally:
+        cleanup([thread_id])
+
+
+def test_repeated_approval_is_idempotent() -> None:
+    task, report, writer = _workflow_context()
+    thread_id = f"phase5-idempotent-{uuid4()}"
     try:
         first = writer.record_decision(
-            thread_id=approved_thread,
+            thread_id=thread_id,
             task=task,
             report=report,
             approved=True,
             reason="approved integration test",
         )
         replay = writer.record_decision(
-            thread_id=approved_thread,
+            thread_id=thread_id,
             task=task,
             report=report,
             approved=True,
             reason="approved integration test",
         )
-        rejected = writer.record_decision(
-            thread_id=rejected_thread,
-            task=task,
-            report=report,
-            approved=False,
-            reason="rejected integration test",
-        )
-
         assert first["artifact_id"] is not None and first["created"] is True
         assert replay == {**first, "created": False}
-        assert rejected["artifact_id"] is None
+        with psycopg.connect(DATABASE_URL) as connection:
+            count = connection.execute(
+                "SELECT count(*) FROM runtime.mock_artifacts WHERE artifact_id = %s",
+                (first["artifact_id"],),
+            ).fetchone()[0]
+        assert count == 1
+    finally:
+        cleanup([thread_id])
+
+
+def test_conflicting_replay_preserves_original_audit_decision() -> None:
+    task, report, writer = _workflow_context()
+    thread_id = f"phase5-conflict-{uuid4()}"
+    try:
+        first = writer.record_decision(
+            thread_id=thread_id,
+            task=task,
+            report=report,
+            approved=True,
+            reason="original approval",
+        )
         with pytest.raises(ValueError, match="Conflicting replay"):
             writer.record_decision(
-                thread_id=approved_thread,
+                thread_id=thread_id,
                 task=task,
                 report=report,
                 approved=False,
                 reason="changed decision",
             )
+        with psycopg.connect(DATABASE_URL) as connection:
+            decision = connection.execute(
+                "SELECT approved, reason, artifact_id FROM runtime.approval_decisions "
+                "WHERE thread_id = %s",
+                (thread_id,),
+            ).fetchone()
+        assert decision == (True, "original approval", first["artifact_id"])
     finally:
-        cleanup([approved_thread, rejected_thread])
+        cleanup([thread_id])
 
 
 def test_one_follow_up_is_idempotent_and_second_attempt_is_refused() -> None:

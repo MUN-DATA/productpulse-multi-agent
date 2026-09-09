@@ -6,6 +6,20 @@ from fastapi import FastAPI, HTTPException
 
 from app.config import Settings
 from app.models.evidence import EvidenceEnvelope
+from app.opportunity.scoring import (
+    OpportunityAssessment,
+    OpportunityAssessmentRequest,
+    OpportunityCandidateInput,
+    build_opportunity_assessment,
+)
+from app.opportunity.signals import OpportunitySignalBuilder
+from app.release_risk.assessment import (
+    ReleaseRiskAssessment,
+    ReleaseRiskAssessmentRequest,
+    ReleaseRiskInput,
+    assess_release_risk,
+)
+from app.release_risk.signals import ReleaseRiskSignalBuilder
 from app.repositories.base import InvestigationNotFoundError
 from app.repositories.behavior import BehaviorRepository
 from app.repositories.change import ChangeRepository
@@ -23,7 +37,44 @@ def _settings() -> Settings:
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "phase": "1"}
+    return {"status": "ok", "phase": "6"}
+
+
+@app.post(
+    "/v1/opportunities/score",
+    response_model=OpportunityAssessment,
+)
+def score_opportunities(
+    request: OpportunityAssessmentRequest,
+) -> OpportunityAssessment:
+    return build_opportunity_assessment(request.task, request.candidates)
+
+
+@app.get(
+    "/v1/opportunities/{investigation_id}/signals",
+    response_model=List[OpportunityCandidateInput],
+)
+def opportunity_signals(investigation_id: str) -> List[OpportunityCandidateInput]:
+    try:
+        return OpportunitySignalBuilder(_settings()).build(investigation_id)
+    except (InvestigationNotFoundError, LookupError) as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+
+
+@app.post("/v1/releases/assess", response_model=ReleaseRiskAssessment)
+def release_risk_assessment(request: ReleaseRiskAssessmentRequest) -> ReleaseRiskAssessment:
+    return assess_release_risk(request.task, request.release)
+
+
+@app.get(
+    "/v1/releases/{investigation_id}/signals",
+    response_model=ReleaseRiskInput,
+)
+def release_risk_signals(investigation_id: str) -> ReleaseRiskInput:
+    try:
+        return ReleaseRiskSignalBuilder(_settings()).build(investigation_id)
+    except (InvestigationNotFoundError, LookupError) as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
 
 
 def _not_found(error: InvestigationNotFoundError) -> HTTPException:

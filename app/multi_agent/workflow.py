@@ -4,9 +4,10 @@ import hashlib
 import json
 from typing import Any, Dict, Protocol
 
+from pydantic import BaseModel
+
 from app.config import Settings
 from app.db import workflow_write_connection
-from app.models.diagnosis import DiagnosisReport
 from app.models.investigation import InvestigationTask, RequestedAction
 from app.multi_agent.review import FollowUpRequest
 
@@ -28,7 +29,7 @@ class WorkflowWriter(Protocol):
         *,
         thread_id: str,
         task: InvestigationTask,
-        report: DiagnosisReport,
+        report: BaseModel,
         approved: bool,
         reason: str,
     ) -> Dict[str, Any]: ...
@@ -152,7 +153,7 @@ class PostgresWorkflowWriter:
         *,
         thread_id: str,
         task: InvestigationTask,
-        report: DiagnosisReport,
+        report: BaseModel,
         approved: bool,
         reason: str,
     ) -> Dict[str, Any]:
@@ -162,11 +163,13 @@ class PostgresWorkflowWriter:
         canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
         preview_hash = _digest(canonical)
         decision_id = f"approval:{_digest(thread_id)[:24]}"
-        artifact_type = (
-            "mock_issue"
-            if task.requested_action == RequestedAction.draft_issue
-            else "mock_experiment"
-        )
+        artifact_types = {
+            RequestedAction.draft_issue: "mock_issue",
+            RequestedAction.draft_experiment: "mock_experiment",
+            RequestedAction.draft_opportunity: "mock_opportunity",
+            RequestedAction.draft_release_checklist: "mock_release_checklist",
+        }
+        artifact_type = artifact_types[task.requested_action]
         artifact_id = None
         with workflow_write_connection(self._settings) as connection:
             existing = connection.execute(

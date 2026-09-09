@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from app.models.diagnosis import DiagnosisReport, RootCauseHypothesis, ValidationPlan
-from app.models.investigation import InvestigationTask, RequestedAction
+from app.models.investigation import InvestigationTask
+from app.multi_agent.approval_policy import decide_approval
 from app.multi_agent.review import (
     HypothesisRelationship,
     MetricAlignment,
@@ -63,10 +64,10 @@ class ExperimentPlanner:
         has_blocking_gap = any(
             request.blocks_requested_action for request in review.follow_up_requests
         )
-        requires_approval = (
-            task.requested_action != RequestedAction.diagnose_only
-            and not has_blocking_gap
-            and review.action_ready
+        approval = decide_approval(
+            task.requested_action,
+            action_ready=review.action_ready,
+            has_blocking_gap=has_blocking_gap,
         )
         intent = review.validation_intent
         return DiagnosisReport(
@@ -88,5 +89,5 @@ class ExperimentPlanner:
                 stop_conditions=intent.stop_conditions,
                 rollback_conditions=intent.rollback_conditions,
             ),
-            requires_human_approval=requires_approval,
+            requires_human_approval=approval.requires_human_approval,
         )

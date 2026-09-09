@@ -8,7 +8,7 @@ BEGIN
 END
 $database_guard$;
 
-DELETE FROM runtime.investigations
+DELETE FROM evaluation.golden_cases
 WHERE investigation_id = 'investigation:pp-g-003';
 
 DELETE FROM runtime.product_events
@@ -38,7 +38,7 @@ INSERT INTO runtime.investigations (
     '2026-07-01 00:00:00+00', '2026-07-08 00:00:00+00',
     '{"platforms":["android"],"app_versions":["3.8.1"],"regions":null,"devices":null,"user_groups":["new_users"]}'::jsonb,
     'v3.8.1', 'diagnose_only', 'synthetic-v0.1-pp-g-003'
-);
+) ON CONFLICT (investigation_id) DO NOTHING;
 
 INSERT INTO runtime.behavior_observations (
     observation_id, analysis_kind, metric_key,

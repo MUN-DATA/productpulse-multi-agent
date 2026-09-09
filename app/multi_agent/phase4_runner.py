@@ -136,6 +136,9 @@ class MultiAgentRunner:
                 latency_ms=tracker.elapsed_ms(),
             )
         except Exception as error:
+            failed_usage = getattr(error, "usage", None)
+            if isinstance(failed_usage, ModelUsage):
+                tracker.consume_model_usage(failed_usage)
             self._traces.finish_run(
                 actual_run_id,
                 "failed",

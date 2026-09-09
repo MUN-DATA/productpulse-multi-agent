@@ -50,6 +50,7 @@ class MetricAlignment(str, Enum):
 
 
 class ReviewHypothesis(RootCauseHypothesis):
+    supporting_evidence_ids: List[str] = Field(min_length=1)
     relationship_to_primary_anomaly: HypothesisRelationship
     scope_alignment: ScopeAlignment
     metric_alignment: MetricAlignment

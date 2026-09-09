@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from threading import Barrier
 from typing import Dict, List
 
+import pytest
 from langgraph.checkpoint.memory import InMemorySaver
 
 from app.models.evidence import EvidenceEnvelope, EvidenceKind, SourceType
@@ -93,16 +94,20 @@ class FakeTool:
 def agents(
     *,
     barrier: Barrier | None = None,
+    behavior_error: Exception | None = None,
     feedback_error: Exception | None = None,
+    change_error: Exception | None = None,
 ) -> Dict[SourceType, SpecialistAgent]:
     return {
         SourceType.behavior: make_behavior_agent(
-            FakeTool(SourceType.behavior, barrier=barrier)
+            FakeTool(SourceType.behavior, barrier=barrier, error=behavior_error)
         ),
         SourceType.feedback: make_feedback_agent(
             FakeTool(SourceType.feedback, barrier=barrier, error=feedback_error)
         ),
-        SourceType.change: make_change_agent(FakeTool(SourceType.change, barrier=barrier)),
+        SourceType.change: make_change_agent(
+            FakeTool(SourceType.change, barrier=barrier, error=change_error)
+        ),
     }
 
 
@@ -189,6 +194,40 @@ def test_one_branch_failure_preserves_other_evidence() -> None:
             "source_type": "feedback",
             "error_type": "TimeoutError",
             "error_message": "synthetic feedback timeout",
+        }
+    ]
+
+
+@pytest.mark.parametrize(
+    ("failed_source", "agent_name"),
+    [
+        (SourceType.behavior, "behavior_analyst"),
+        (SourceType.feedback, "feedback_analyst"),
+        (SourceType.change, "change_analyst"),
+    ],
+)
+def test_each_source_failure_is_isolated(
+    failed_source: SourceType,
+    agent_name: str,
+) -> None:
+    item = task()
+    error = TimeoutError(f"synthetic {failed_source.value} timeout")
+    kwargs = {f"{failed_source.value}_error": error}
+
+    result = graph_for(item, agents(**kwargs)).invoke(
+        {"investigation_id": item.investigation_id}
+    )
+
+    assert result["status"] == "partial"
+    assert {entry["source_type"] for entry in result["evidence"]} == (
+        {source.value for source in SourceType} - {failed_source.value}
+    )
+    assert result["failures"] == [
+        {
+            "agent_name": agent_name,
+            "source_type": failed_source.value,
+            "error_type": "TimeoutError",
+            "error_message": str(error),
         }
     ]
 

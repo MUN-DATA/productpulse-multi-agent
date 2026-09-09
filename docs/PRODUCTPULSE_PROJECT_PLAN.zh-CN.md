@@ -3,10 +3,11 @@
 ## 1. 文档信息
 
 - 项目：ProductPulse: Multi-Source Product Anomaly Diagnosis and Experiment Planning Multi-Agent Platform
-- 当前阶段：Phase 5——正式评估（In Progress）
+- 当前阶段：Phase 6——扩展业务场景（Verified）；下一阶段 Phase 7（Planned）
 - 基线日期：2026-08-27
 - 数据性质：仅使用明确标注的合成数据
-- 当前事实：Phase 0—4 已通过；项目已连接 Private GitHub；Single-Agent 与 Multi-Agent v0.1 真实结果均已固定；Phase 4 已验证 Reviewer、一次补查、Planner、PostgreSQL HITL 恢复、Mock 幂等写入和节点 Trace
+- 当前事实：Phase 0—5 已通过；项目已连接 Private GitHub；四方案二十 Case 正式结果已固定；
+  Phase 5 结论为 No-Reviewer 作为默认核心候选，Reviewer v0.3 仅保留为实验分支
 
 ## 2. 一句话定位
 
@@ -49,15 +50,15 @@ ProductPulse 位于 BI、埋点、客服、发布和实验系统之上，按需�
 | Coordinator | Verified | 可按需路由 | 代表任务与误匹配回归测试通过 |
 | 三个调查 Agent | Verified（离线编排范围） | 独立契约/权限/上下文可运行 | 来源/快照/最小上下文和失败测试通过 |
 | 并行调查与部分失败 | Verified | 可聚合成功/失败分支 | 并行屏障与注入失败恢复测试通过 |
-| Evidence Reviewer | Verified（首版五 Case 范围） | 可输出支持/反对/缺口/排序 | 真实 Sol 五 Case 与人工复核已保存 |
+| Evidence Reviewer | Verified（实现）/ Deferred（默认启用） | 可输出支持/反对/缺口/排序 | 正式评估未证明独立增益，PP-G-007 出现排序退化 |
 | Experiment Planner | Verified（首版五 Case 范围） | 可输出受约束验证草案 | 五 Case 约束/HITL 通过 |
 | PostgreSQL Checkpoint | Verified | 状态按 thread 保存 | 三个代表 Case 写入、读取、清理及权限测试通过 |
 | HITL/审批恢复 | Verified（合成工程范围） | 能暂停、保存、审批后恢复 | PostgreSQL 跨连接批准/拒绝与重放测试通过 |
 | Mock 写入与审计 | Verified（合成工程范围） | 业务层幂等写入 | 批准/拒绝/相同重放/冲突重放测试通过 |
-| Tracing/成本/延迟 | Verified（Single-Agent 范围） | Run/Step/Attempt 可记录 | 五 Case 真实调用字段与数据库 Trace 已核对 |
-| 正式 Evaluation | In Progress | 四种方案跑固定集 | 报告可复现且含失败案例 |
+| Tracing/成本/延迟 | Verified（四方案范围） | Run/Step/Attempt 可记录 | 80 次正式调用、四种独立身份与成本汇总已核对 |
+| 正式 Evaluation | Verified | 四种方案跑固定集 | 80 次正式运行、盲审、失败分析与 Go/No-Go 报告已保存 |
 | Docker Compose | Planned | 本地容器可启动 | 干净环境复现通过 |
-| 扩展场景一 | Planned | 核心组件复用运行 | 专属 Case 评估通过 |
+| 扩展场景一 | In Progress | 机会任务、确定性评分、API 与 Mock Opportunity 写入已运行 | 专属 Case 评估通过 |
 | 扩展场景二 | Planned | 核心组件复用运行 | 专属 Case 评估通过 |
 | MCP 加分项 | Planned | 1—2 个 Mock 系统接入 | 集成与失败测试通过 |
 
@@ -112,14 +113,48 @@ Phase 3 出口条件：
 
 扩充到 30—50 个固定 Case，对比直接 LLM、单 Agent、完整 Multi-Agent、无 Reviewer 消融；完整报告成功、失败、成本和延迟。
 
-当前已进入本阶段。已冻结公平比较代码契约、输出 Schema 指纹、聚合指标和 Reviewer v0.2
-五 Case Candidate 门禁；Direct LLM 与 No-Reviewer 路径已离线验证，全量 `94 passed`。真实
-Candidate/对照批次、扩展 Case 与正式报告仍待完成，详见
-`docs/PHASE5_FORMAL_EVALUATION.zh-CN.md`。
+本阶段已完成并标记为 `Verified`。20 个诊断质量 Case、10 个工程可靠性 Case、四方案正式
+Runner、独立 Trace、80 次 Sol 正式运行、盲审、成本/延迟对比和 Go/No-Go 报告均已保存，详见
+`docs/PHASE5_FORMAL_EVALUATION.zh-CN.md` 与
+`docs/PHASE5_FORMAL_EVALUATION_REPORT.zh-CN.md`。
+
+2026-09-03 Reviewer v0.2 Candidate 真实批次成本 `$0.277676`：PP-G-004 Top-1 排序目标修复，
+但 PP-G-002 结构化语义校验失败、PP-G-005 必要证据覆盖仅 0.8，全五 Case 确定性为 3/5，
+因此 Candidate 门禁失败并保留原始结果。Phase 5 继续保持 `In Progress`。
+Reviewer v0.3 随后加入通用证据义务和失败响应可观测性，并完成离线验证与付费复验。
+
+Reviewer v0.3 随后完成真实五 Case Candidate：确定性、人工 Top-1/正确克制和 HITL 均为 5/5，
+成本 `$0.489188`，P50 延迟 54,253 ms。PP-G-004 保留一处证据角色误标，且五 Case 均在无新增
+证据情况下执行第二轮 Reviewer。v0.3 作为带已知限制的候选冻结，Phase 5 仍为 `In Progress`。
+
+现已实现并验证 `follow-up-routing-v0.1`：只有真正新增证据才进行第二轮 Reviewer；零新增/重复
+证据按阻塞性直接结束或进入审批。另已建立 30 Case 机器可读目录和双层准入校验，其中 20 个为
+诊断质量、10 个为工程可靠性。PP-G-001—020 共 20 个质量 Case 与 PP-R-001—010 共 10 个
+工程 Case 均已验证；工程 Case 绑定测试证据且不进入诊断质量分母。正式二十 Case 三方案离线
+预检已验证公平字段和数据库快照一致；四方案正式批次总成本 `$3.054724`，低于 `$4.00`
+授权上限。盲审 Top-1 为 Direct `11/20`、Single `20/20`、Multi `19/20`、No-Reviewer
+`20/20`；确定性门槛分别为 `0/20`、`6/20`、`14/20`、`19/20`。Reviewer 未证明独立增益，
+因此 No-Reviewer 被选为下一阶段默认核心候选，Reviewer 降为实验分支。Phase 5 已完成。
 
 ### Phase 6：扩展场景
 
 先需求机会发现，再发布前风险评审；仅复用和扩展已有能力。
+
+当前已完成 Phase 6 入口门禁：`deterministic-approval-v0.1` 修复正式评估暴露的 Issue 草案
+HITL false negative；No-Reviewer 成为代码中的默认核心路径，Reviewer 需显式实验开关。数据库
+已加入三类任务和四类 Mock artifact 约束。
+
+需求机会发现第一条无付费模型纵切面已经完成：确定性机会评分会综合去重需求信号、行为摩擦、
+影响范围和多源覆盖；仅有高声量反馈不能直接形成机会草案。PP-O-001—003 已有独立 PostgreSQL
+Snapshot、事件/反馈/变更 Seed、Repository、Signal Builder、FastAPI、LangGraph、HITL、Mock
+幂等写入和跨连接 Checkpoint 恢复。Evaluator 在与运行时隔离的 Golden 真值上 `3/3` 通过。
+需求机会场景状态为 `Verified（确定性合成环境）`，详见
+`docs/PHASE6_EXPANDED_SCENARIOS.zh-CN.md`。
+
+发布前风险评审也已完成 PP-L-001—003：完整检查单只进入负责人审批，不自动 Go；缺少护栏、
+监控、回滚或分阶段发布会阻断；已有未解决回归即使发布机制完整也会阻断。该场景已通过独立
+PostgreSQL Seed、三类 Evidence ID、FastAPI、LangGraph、HITL、Mock 幂等写入、Checkpoint
+跨连接恢复和隔离 Evaluator 验证。Phase 6 两条扩展场景均已 `Verified（合成环境）`。
 
 ### Phase 7：交付
 

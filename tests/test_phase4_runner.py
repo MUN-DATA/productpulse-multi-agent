@@ -1,8 +1,13 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from decimal import Decimal
+
+import pytest
 
 from app.baseline.budget import RunBudget
+from app.baseline.contracts import ModelUsage
+from app.baseline.openai_client import StructuredOutputValidationError
 from app.multi_agent.phase4_runner import MultiAgentRunner
 from app.observability.trace import InMemoryTraceRepository
 
@@ -67,6 +72,19 @@ class FakeGraph:
         return state
 
 
+class InvalidBillableGraph:
+    def invoke(self, input_state, config):
+        raise StructuredOutputValidationError(
+            "invalid structured output",
+            ModelUsage(
+                input_tokens=100,
+                output_tokens=50,
+                estimated_cost_usd=Decimal("0.002"),
+            ),
+            '{"invalid":true}',
+        )
+
+
 def test_multi_agent_runner_records_model_usage_and_interruption() -> None:
     traces = InMemoryTraceRepository()
     runner = MultiAgentRunner(
@@ -95,3 +113,32 @@ def test_multi_agent_runner_records_model_usage_and_interruption() -> None:
     assert traces.runs[result.run_id]["status"] == "interrupted"
     assert traces.steps[0].step_name == "reviewer_round_1"
     assert traces.steps[0].latency_ms == 12
+
+
+def test_multi_agent_runner_preserves_billable_usage_when_validation_fails() -> None:
+    traces = InMemoryTraceRepository()
+    runner = MultiAgentRunner(
+        graph=InvalidBillableGraph(),
+        traces=traces,
+        model_name="gpt-test-reviewer",
+        prompt_version="multi-agent-reviewer-v0.2",
+        budget=RunBudget(
+            max_steps=4,
+            max_input_tokens=1000,
+            max_output_tokens=1000,
+        ),
+        is_dry_run=True,
+    )
+
+    with pytest.raises(StructuredOutputValidationError):
+        runner.run(
+            "investigation:phase4-test",
+            thread_id="phase4-invalid-output",
+            run_id="multi-agent:invalid-output",
+        )
+
+    run = traces.runs["multi-agent:invalid-output"]
+    assert run["status"] == "failed"
+    assert run["input_tokens"] == 100
+    assert run["output_tokens"] == 50
+    assert run["estimated_cost_usd"] == Decimal("0.002")

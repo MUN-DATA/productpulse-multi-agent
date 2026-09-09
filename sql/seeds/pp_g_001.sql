@@ -8,8 +8,8 @@ BEGIN
 END
 $database_guard$;
 
--- Rebuild only PP-G-001. Stable IDs make this seed repeatable without clearing other cases.
-DELETE FROM runtime.investigations
+-- Preserve historical Agent runs while rebuilding the frozen runtime snapshot.
+DELETE FROM evaluation.golden_cases
 WHERE investigation_id = 'investigation:pp-g-001';
 
 DELETE FROM runtime.product_events
@@ -61,7 +61,7 @@ INSERT INTO runtime.investigations (
     'v3.8',
     'draft_experiment',
     'synthetic-v0.1-pp-g-001'
-);
+) ON CONFLICT (investigation_id) DO NOTHING;
 
 INSERT INTO runtime.behavior_observations (
     observation_id,

@@ -37,8 +37,8 @@ DECLARE
 BEGIN
     SELECT count(*) INTO actual_count
     FROM evaluation.golden_cases;
-    IF actual_count <> 5 THEN
-        RAISE EXCEPTION 'Expected five Golden Cases, found %', actual_count;
+    IF actual_count <> 20 THEN
+        RAISE EXCEPTION 'Expected twenty Golden Cases, found %', actual_count;
     END IF;
 END
 $golden_count$;

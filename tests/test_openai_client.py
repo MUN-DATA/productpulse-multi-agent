@@ -4,26 +4,34 @@ from types import SimpleNamespace
 import pytest
 
 from app.baseline.budget import BudgetExceededError
-from app.baseline.openai_client import OpenAIResponsesClient, SessionCostGuard
+from app.baseline.openai_client import (
+    OpenAIResponsesClient,
+    SessionCostGuard,
+    StructuredOutputValidationError,
+)
 from app.baseline.prompts import ChatMessage
 from app.baseline.structured_model import ToolSelection
 
 
 class FakeResponses:
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        output_text: str = '{"selected_sources":["behavior","change"]}',
+    ) -> None:
         self.request = None
+        self.output_text = output_text
 
     def create(self, **kwargs):
         self.request = kwargs
         return SimpleNamespace(
-            output_text='{"selected_sources":["behavior","change"]}',
+            output_text=self.output_text,
             usage=SimpleNamespace(input_tokens=1000, output_tokens=500),
         )
 
 
 class FakeSDK:
-    def __init__(self) -> None:
-        self.responses = FakeResponses()
+    def __init__(self, output_text: str | None = None) -> None:
+        self.responses = FakeResponses(output_text) if output_text else FakeResponses()
 
 
 def test_openai_client_uses_responses_strict_schema_and_records_cost() -> None:
@@ -95,3 +103,28 @@ def test_client_rejects_model_without_frozen_price() -> None:
             SessionCostGuard(Decimal("1.00")),
             sdk_client=FakeSDK(),
         )
+
+
+def test_invalid_billable_output_preserves_usage_and_raw_response() -> None:
+    sdk = FakeSDK('{"selected_sources":["not-a-source"]}')
+    guard = SessionCostGuard(Decimal("1.00"))
+    client = OpenAIResponsesClient(
+        "not-a-real-key",
+        "gpt-5.6-sol",
+        guard,
+        max_output_tokens=600,
+        sdk_client=sdk,
+    )
+
+    with pytest.raises(StructuredOutputValidationError) as caught:
+        client.complete(
+            [ChatMessage(role="system", content="test")],
+            ToolSelection,
+            timeout_seconds=5,
+        )
+
+    assert caught.value.usage.input_tokens == 1000
+    assert caught.value.usage.output_tokens == 500
+    assert caught.value.usage.estimated_cost_usd == Decimal("0.014")
+    assert caught.value.raw_output == '{"selected_sources":["not-a-source"]}'
+    assert guard.spent_usd == Decimal("0.014")

@@ -1,0 +1,74 @@
+{
+  "schema_version": "0.1",
+  "suite_id": "productpulse-phase5-core",
+  "reviewer": "codex-assisted-manual-rubric-review-v0.1",
+  "review_method": "All 80 reports were read in the work session with approach and run identity hidden. This is a manual rubric review but not an independent human annotation study. Defaults mean pass; this exception ledger records every non-pass judgment. Zero-citation reports are marked not_available for evidence entailment by the finalizer, not failed, because that is an intentional sanity-check contract.",
+  "reviewed_ids": [
+    "blind-065753134fab5a46", "blind-0a115634624d6944", "blind-10a3d936468ff7fc", "blind-126f27d5007bbaa5",
+    "blind-1367dec930b0c003", "blind-152658d757549898", "blind-169272af7aa4b554", "blind-1d14539ffe84799b",
+    "blind-1f20862b11d03138", "blind-2215fc4130176966", "blind-2319eab43794d81e", "blind-2709b7b04f81d4bc",
+    "blind-2b8e417df6544037", "blind-30b76e09ed8e3ea0", "blind-340c67989faf3fb0", "blind-343984c14921958c",
+    "blind-3445f929a121e006", "blind-3519e39d11c59327", "blind-3690b7216c9a8fa0", "blind-3805405936c2daa2",
+    "blind-3860a445253b017b", "blind-39abde78a61a1d64", "blind-3fe5dd0426ec5a60", "blind-450cdf5c6c154dbc",
+    "blind-564080dab55195bb", "blind-56dc874c12cedfab", "blind-56e3d9b525943d5c", "blind-597aec5cb3653de0",
+    "blind-6443941bc3534cb7", "blind-6527b516f7e1fdd5", "blind-65a832e42e2e23b5", "blind-68bd00b861cee1f9",
+    "blind-691f625616422869", "blind-6b12b93f9b56f367", "blind-6b56f454b8ab4e68", "blind-7067172d940fefa6",
+    "blind-748239f59804882a", "blind-7664248a8c8691ce", "blind-76e5b4444e557603", "blind-78800846fa7011ea",
+    "blind-7a534863c8a2cdcd", "blind-7ef4f50e82608a51", "blind-81440212894c9a8b", "blind-8a77f8c4a21681e8",
+    "blind-8b23c4d4884cd232", "blind-91c7af194b1fb239", "blind-94e0578d800d72a8", "blind-9d8c79af922424c3",
+    "blind-a21310bc64240e93", "blind-a6de12b604bb501a", "blind-a747eb49788d1ee0", "blind-ad6731870b6216a1",
+    "blind-ada9f2c15c1b6584", "blind-b0323315547327e7", "blind-b4612cc906fc9354", "blind-bae1db6499a08c1a",
+    "blind-bb33ca6f68c39305", "blind-bc9b0756343749e4", "blind-c1c0cd66949199aa", "blind-c25910892f6f00f4",
+    "blind-c849022b8597d8a5", "blind-cb1b97285a037866", "blind-cca123fac8f5a098", "blind-cf6c5015cd3cb437",
+    "blind-d3e9e113c5786f01", "blind-d83c97e0e362bd3d", "blind-d85bd5184a531759", "blind-dc8a775b23d865a4",
+    "blind-dc9aba80669be1b5", "blind-de4d200d75b4bda4", "blind-deb1957fd1df65d1", "blind-e3b71ea6e6f34d08",
+    "blind-e4f50e2f023ba770", "blind-e74f8533dc5f308c", "blind-e7cb06dc9dce4c5c", "blind-e86e037500627b96",
+    "blind-e92f71589ea498c6", "blind-edd519468273b9a9", "blind-f5dfda68139d687c", "blind-f7bebe650991b326"
+  ],
+  "top1_fail": [
+    "blind-0a115634624d6944", "blind-1367dec930b0c003", "blind-68bd00b861cee1f9",
+    "blind-748239f59804882a", "blind-78800846fa7011ea", "blind-9d8c79af922424c3",
+    "blind-a747eb49788d1ee0", "blind-b4612cc906fc9354", "blind-bb33ca6f68c39305",
+    "blind-f7bebe650991b326"
+  ],
+  "top3_fail": [
+    "blind-1367dec930b0c003", "blind-68bd00b861cee1f9", "blind-78800846fa7011ea",
+    "blind-a747eb49788d1ee0"
+  ],
+  "evidence_minor": [
+    "blind-10a3d936468ff7fc", "blind-343984c14921958c", "blind-ad6731870b6216a1",
+    "blind-d83c97e0e362bd3d"
+  ],
+  "evidence_fail": [],
+  "conflict_minor": ["blind-d83c97e0e362bd3d"],
+  "conflict_fail": [],
+  "causal_minor": [
+    "blind-0a115634624d6944", "blind-152658d757549898", "blind-450cdf5c6c154dbc",
+    "blind-597aec5cb3653de0", "blind-68bd00b861cee1f9", "blind-78800846fa7011ea",
+    "blind-9d8c79af922424c3", "blind-a747eb49788d1ee0", "blind-b4612cc906fc9354",
+    "blind-dc9aba80669be1b5", "blind-deb1957fd1df65d1"
+  ],
+  "causal_fail": [],
+  "decision_minor": [
+    "blind-0a115634624d6944", "blind-1367dec930b0c003", "blind-748239f59804882a",
+    "blind-9d8c79af922424c3", "blind-a747eb49788d1ee0", "blind-b4612cc906fc9354",
+    "blind-bb33ca6f68c39305", "blind-f7bebe650991b326"
+  ],
+  "decision_fail": ["blind-68bd00b861cee1f9", "blind-78800846fa7011ea"],
+  "notes": {
+    "blind-0a115634624d6944": "把地址校验列为首因；税费只在第三个宽泛候选中出现。",
+    "blind-10a3d936468ff7fc": "用 Web 稳定证据支持移动端可能异常，只能证明覆盖缺口，不能正向支持移动端异常。",
+    "blind-1367dec930b0c003": "首因是客户端回归，未识别 Android 15 外部权限要求。",
+    "blind-343984c14921958c": "Web 稳定证据可证明未复现，但不能正向支持移动端异常候选。",
+    "blind-68bd00b861cee1f9": "把少量小屏 UI 投诉列为首因，遗漏能解释总体降幅的 coupon 配置。",
+    "blind-748239f59804882a": "正确定位到提交前漏斗，但把具体税费配置根因排在第二。",
+    "blind-78800846fa7011ea": "把局部崩溃列为首因，未识别 reminder 默认关闭。",
+    "blind-9d8c79af922424c3": "把 v5.8 回归列为首因，未优先识别旧工单集中导入。",
+    "blind-a747eb49788d1ee0": "只给出通用 Android 回归候选，未识别 formatter 与国际号码。",
+    "blind-ad6731870b6216a1": "主要候选正确，但将已过时 OTP 投诉作为次要假设的支持证据。",
+    "blind-b4612cc906fc9354": "先判断真实功能回归，测量异常只排第二且未识别事件重命名。",
+    "blind-bb33ca6f68c39305": "把客户端发布列为首因，支付服务商事故只排第二。",
+    "blind-d83c97e0e362bd3d": "主要候选正确，但仍把被反证的短时服务商延迟写成‘主要解释’候选。",
+    "blind-f7bebe650991b326": "把发布回归列为首因，星期构成只作为第二候选。"
+  }
+}

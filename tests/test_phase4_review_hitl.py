@@ -127,12 +127,14 @@ def review_draft(*, blocking_gap: bool = False, citation: str = "behavior:1") ->
 class ScriptedReviewerModel:
     def __init__(self, draft: ReviewDraft) -> None:
         self.draft = draft
+        self.calls = 0
 
     @property
     def model_name(self):
         return "scripted-reviewer"
 
     def review(self, task, available_evidence, review_round):
+        self.calls += 1
         return ModelCallResult(self.draft, ModelUsage())
 
 
@@ -187,6 +189,11 @@ class ResolvingFollowUpExecutor:
             }
         )
         return [item]
+
+
+class DuplicateFollowUpExecutor:
+    def execute(self, task, request):
+        return [evidence()[0]]
 
 
 class FakeStructuredClient:
@@ -265,6 +272,23 @@ def test_reviewer_json_schema_requires_every_declared_property() -> None:
     assert set(schema["required"]) == set(schema["properties"])
     follow_up = schema["$defs"]["FollowUpRequest"]
     assert set(follow_up["required"]) == set(follow_up["properties"])
+    hypothesis = schema["$defs"]["ReviewHypothesis"]
+    assert hypothesis["properties"]["supporting_evidence_ids"]["minItems"] == 1
+
+
+def test_reviewer_rejects_even_low_confidence_unsupported_speculation() -> None:
+    hypothesis = review_draft().hypotheses[0].model_copy(
+        update={
+            "confidence": ConfidenceLevel.low,
+            "supporting_evidence_ids": [],
+        }
+    )
+    with pytest.raises(ValueError, match="at least 1 item"):
+        ReviewDraft.model_validate(
+            review_draft().model_copy(
+                update={"hypotheses": [hypothesis]}
+            ).model_dump(mode="json")
+        )
 
 
 def test_narrow_loud_issue_is_ranked_below_broad_primary_candidate() -> None:
@@ -315,11 +339,16 @@ def test_diagnose_only_completes_without_interrupt() -> None:
 def test_blocking_gap_prevents_premature_hitl() -> None:
     saver = InMemorySaver()
     writer = MemoryWorkflowWriter()
-    graph = graph_for(
-        make_task(RequestedAction.draft_experiment),
-        review_draft(blocking_gap=True),
-        saver,
-        writer,
+    model = ScriptedReviewerModel(review_draft(blocking_gap=True))
+    graph = build_review_and_hitl_graph(
+        investigation_graph=investigation_node(
+            make_task(RequestedAction.draft_experiment)
+        ),
+        reviewer=EvidenceReviewer(model),
+        planner=ExperimentPlanner(),
+        follow_up_executor=MemoryFollowUpExecutor(),
+        workflow_writer=writer,
+        checkpointer=saver,
     )
     config = {"configurable": {"thread_id": "phase4-blocking-gap"}}
 
@@ -329,7 +358,73 @@ def test_blocking_gap_prevents_premature_hitl() -> None:
     assert result["review"]["follow_up_requests"][0]["blocks_requested_action"] is True
     assert "__interrupt__" not in result
     assert result["follow_up"]["attempt"] == 1
+    assert result["follow_up"]["new_evidence_count"] == 0
+    assert result["review_round"] == 1
+    assert model.calls == 1
     assert len(writer.follow_ups) == 1
+
+
+def test_nonblocking_follow_up_without_new_evidence_uses_existing_approval() -> None:
+    saver = InMemorySaver()
+    writer = MemoryWorkflowWriter()
+    draft = review_draft().model_copy(
+        update={
+            "follow_up_requests": [
+                FollowUpRequest(
+                    source_type=SourceType.feedback,
+                    summary="Collect more comments if they become available.",
+                    required_fields=["additional_comment_ids"],
+                    blocks_requested_action=False,
+                )
+            ]
+        }
+    )
+    model = ScriptedReviewerModel(draft)
+    graph = build_review_and_hitl_graph(
+        investigation_graph=investigation_node(make_task(RequestedAction.draft_issue)),
+        reviewer=EvidenceReviewer(model),
+        planner=ExperimentPlanner(),
+        follow_up_executor=MemoryFollowUpExecutor(),
+        workflow_writer=writer,
+        checkpointer=saver,
+    )
+
+    result = graph.invoke(
+        {},
+        config={"configurable": {"thread_id": "phase5-nonblocking-no-evidence"}},
+    )
+
+    assert result["follow_up"]["returned_evidence_count"] == 0
+    assert result["follow_up"]["new_evidence_count"] == 0
+    assert result["review_round"] == 1
+    assert model.calls == 1
+    assert result["__interrupt__"][0].value["type"] == "approval_required"
+
+
+def test_duplicate_follow_up_evidence_does_not_trigger_second_review() -> None:
+    saver = InMemorySaver()
+    draft = review_draft(blocking_gap=True)
+    model = ScriptedReviewerModel(draft)
+    graph = build_review_and_hitl_graph(
+        investigation_graph=investigation_node(
+            make_task(RequestedAction.draft_experiment)
+        ),
+        reviewer=EvidenceReviewer(model),
+        planner=ExperimentPlanner(),
+        follow_up_executor=DuplicateFollowUpExecutor(),
+        workflow_writer=MemoryWorkflowWriter(),
+        checkpointer=saver,
+    )
+
+    result = graph.invoke(
+        {},
+        config={"configurable": {"thread_id": "phase5-duplicate-evidence"}},
+    )
+
+    assert result["follow_up"]["returned_evidence_count"] == 1
+    assert result["follow_up"]["new_evidence_count"] == 0
+    assert result["review_round"] == 1
+    assert model.calls == 1
 
 
 def test_exhausted_follow_up_can_remain_not_action_ready_without_new_request() -> None:
@@ -365,6 +460,7 @@ def test_one_follow_up_merges_evidence_and_returns_to_reviewer_once() -> None:
 
     assert paused["review_round"] == 2
     assert paused["follow_up_attempts"] == 1
+    assert paused["follow_up"]["new_evidence_count"] == 1
     assert "behavior:followup" in {item["evidence_id"] for item in paused["evidence"]}
     assert paused["__interrupt__"][0].value["type"] == "approval_required"
     assert len(writer.follow_ups) == 1

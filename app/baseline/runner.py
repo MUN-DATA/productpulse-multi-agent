@@ -7,7 +7,7 @@ from typing import List
 from uuid import uuid4
 
 from app.baseline.budget import BudgetExceededError, BudgetTracker, RunBudget
-from app.baseline.contracts import SingleAgentModel
+from app.baseline.contracts import ModelUsage, SingleAgentModel
 from app.baseline.tool_registry import ToolRegistry
 from app.models.diagnosis import DiagnosisReport
 from app.models.evidence import EvidenceEnvelope, SourceType
@@ -185,6 +185,9 @@ class SingleAgentRunner:
                 available_evidence_ids=[item.evidence_id for item in evidence],
             )
         except Exception as error:
+            failed_usage = getattr(error, "usage", None)
+            if isinstance(failed_usage, ModelUsage):
+                tracker.consume_model_usage(failed_usage)
             status = "budget_exceeded" if isinstance(error, BudgetExceededError) else "failed"
             self._traces.finish_run(
                 actual_run_id,

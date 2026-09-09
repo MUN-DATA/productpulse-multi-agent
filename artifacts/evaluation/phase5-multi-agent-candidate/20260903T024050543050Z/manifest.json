@@ -1,0 +1,79 @@
+{
+  "protocol_version": "phase5-core-v0.1",
+  "candidate_gate_only": true,
+  "contract": {
+    "protocol_version": "phase5-core-v0.1",
+    "approach": "multi_agent",
+    "model_name": "gpt-5.6-sol",
+    "reasoning_effort": "low",
+    "tool_contract_version": "evidence-tools-v0.1",
+    "output_schema_sha256": "4f59b9f4abb4d6a3a3a421a48226522b1aa8631f48cbcaff4c91312be5009db7",
+    "case_ids": [
+      "PP-G-001",
+      "PP-G-002",
+      "PP-G-003",
+      "PP-G-004",
+      "PP-G-005"
+    ],
+    "data_snapshot_versions": {
+      "PP-G-001": "synthetic-v0.1-pp-g-001",
+      "PP-G-002": "synthetic-v0.1-pp-g-002",
+      "PP-G-003": "synthetic-v0.1-pp-g-003",
+      "PP-G-004": "synthetic-v0.1-pp-g-004",
+      "PP-G-005": "synthetic-v0.1-pp-g-005"
+    },
+    "run_budget": {
+      "max_steps": 8,
+      "max_input_tokens": 40000,
+      "max_output_tokens": 5000,
+      "max_cost_usd": "1.00",
+      "timeout_seconds": 180.0
+    },
+    "retry": {
+      "max_attempts": 2,
+      "backoff_seconds": 0.5
+    },
+    "tools_enabled": true,
+    "internal_data_enabled": true,
+    "reviewer_enabled": true
+  },
+  "prompt_version": "multi-agent-reviewer-v0.2",
+  "estimated_spent_usd": "0.277676",
+  "manual_review_required": true,
+  "outcomes": [
+    {
+      "case": "PP-G-001",
+      "run_status": "interrupted",
+      "deterministic_passed": true,
+      "semantic_review_status": "pending",
+      "cost_usd": "0.043664"
+    },
+    {
+      "case": "PP-G-002",
+      "deterministic_passed": false,
+      "semantic_review_status": "not_available",
+      "error_type": "ValidationError"
+    },
+    {
+      "case": "PP-G-003",
+      "run_status": "completed",
+      "deterministic_passed": true,
+      "semantic_review_status": "pending",
+      "cost_usd": "0.049792"
+    },
+    {
+      "case": "PP-G-004",
+      "run_status": "interrupted",
+      "deterministic_passed": true,
+      "semantic_review_status": "pending",
+      "cost_usd": "0.043764"
+    },
+    {
+      "case": "PP-G-005",
+      "run_status": "completed",
+      "deterministic_passed": false,
+      "semantic_review_status": "pending",
+      "cost_usd": "0.086864"
+    }
+  ]
+}

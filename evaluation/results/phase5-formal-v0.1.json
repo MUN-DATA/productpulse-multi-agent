@@ -1,0 +1,102 @@
+{
+  "schema_version": "0.1",
+  "suite_id": "productpulse-phase5-core",
+  "executed_at": "2026-09-08",
+  "model_name": "gpt-5.6-sol",
+  "quality_case_ids": [
+    "PP-G-001", "PP-G-002", "PP-G-003", "PP-G-004", "PP-G-005",
+    "PP-G-006", "PP-G-007", "PP-G-008", "PP-G-009", "PP-G-010",
+    "PP-G-011", "PP-G-012", "PP-G-013", "PP-G-014", "PP-G-015",
+    "PP-G-016", "PP-G-017", "PP-G-018", "PP-G-019", "PP-G-020"
+  ],
+  "engineering_case_ids": [
+    "PP-R-001", "PP-R-002", "PP-R-003", "PP-R-004", "PP-R-005",
+    "PP-R-006", "PP-R-007", "PP-R-008", "PP-R-009", "PP-R-010"
+  ],
+  "paid_run_count": 80,
+  "paid_run_failure_count": 0,
+  "authorized_total_cost_usd": 4.0,
+  "estimated_total_cost_usd": 3.054724,
+  "approaches": {
+    "direct_llm": {
+      "prompt_version": "direct-llm-sanity-v0.1",
+      "case_count": 20,
+      "deterministic_pass_count": 0,
+      "top1_alignment_count": 11,
+      "top3_alignment_count": 16,
+      "severe_semantic_pass_count": 11,
+      "clean_semantic_pass_count": 6,
+      "minor_issue_count": 14,
+      "estimated_cost_usd": 0.716312,
+      "latency_p50_ms": 27905,
+      "latency_p95_ms": 31037,
+      "input_tokens": 15253,
+      "output_tokens": 32765
+    },
+    "single_agent": {
+      "prompt_version": "single-agent-v0.2",
+      "case_count": 20,
+      "deterministic_pass_count": 6,
+      "top1_alignment_count": 20,
+      "top3_alignment_count": 20,
+      "severe_semantic_pass_count": 20,
+      "clean_semantic_pass_count": 19,
+      "minor_issue_count": 1,
+      "estimated_cost_usd": 0.787304,
+      "latency_p50_ms": 27245,
+      "latency_p95_ms": 32994,
+      "input_tokens": 39131,
+      "output_tokens": 31539
+    },
+    "multi_agent": {
+      "prompt_version": "multi-agent-reviewer-v0.3",
+      "case_count": 20,
+      "deterministic_pass_count": 14,
+      "top1_alignment_count": 19,
+      "top3_alignment_count": 20,
+      "severe_semantic_pass_count": 19,
+      "clean_semantic_pass_count": 17,
+      "minor_issue_count": 3,
+      "estimated_cost_usd": 0.845464,
+      "latency_p50_ms": 24430,
+      "latency_p95_ms": 30155,
+      "input_tokens": 45031,
+      "output_tokens": 33267
+    },
+    "no_reviewer": {
+      "prompt_version": "multi-agent-no-reviewer-v0.1",
+      "case_count": 20,
+      "deterministic_pass_count": 19,
+      "top1_alignment_count": 20,
+      "top3_alignment_count": 20,
+      "severe_semantic_pass_count": 20,
+      "clean_semantic_pass_count": 19,
+      "minor_issue_count": 1,
+      "estimated_cost_usd": 0.705644,
+      "latency_p50_ms": 19896,
+      "latency_p95_ms": 27747,
+      "input_tokens": 35571,
+      "output_tokens": 28168
+    }
+  },
+  "multi_agent_deterministic_failures": {
+    "PP-G-007": "HITL false negative; semantic Top-1 also failed",
+    "PP-G-009": "HITL false negative",
+    "PP-G-013": "HITL false negative",
+    "PP-G-015": "HITL false negative",
+    "PP-G-016": "HITL false negative",
+    "PP-G-017": "HITL false negative"
+  },
+  "architecture_decision": {
+    "default_core_candidate": "no_reviewer",
+    "reviewer_v0_3": "experimental_only",
+    "claim_multi_agent_superiority": "no_go",
+    "reason": "Reviewer v0.3 showed no independent quality gain and regressed PP-G-007 while increasing cost and latency."
+  },
+  "limitations": [
+    "All business data are synthetic.",
+    "Each approach ran each quality case once; no repeated-seed confidence interval is available.",
+    "Direct LLM intentionally had no tools or internal evidence and is not the primary fair baseline.",
+    "The result supports a project architecture decision, not a production accuracy or business-impact claim."
+  ]
+}

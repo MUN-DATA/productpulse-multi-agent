@@ -15,6 +15,7 @@ from app.evaluation.export import (
 )
 from app.evaluation.golden import GoldenScoringRepository
 from app.evaluation.scoring import score_baseline_report
+from app.evaluation.suite import load_phase5_suite
 from app.models.diagnosis import (
     ConfidenceLevel,
     DiagnosisReport,
@@ -75,7 +76,7 @@ def _report() -> DiagnosisReport:
     )
 
 
-def test_evaluator_reads_all_five_cases_but_not_runtime(settings: Settings) -> None:
+def test_evaluator_reads_all_twenty_cases_but_not_runtime(settings: Settings) -> None:
     spec = GoldenScoringRepository(settings).get_for_investigation(
         "investigation:pp-g-003"
     )
@@ -89,6 +90,23 @@ def test_evaluator_reads_all_five_cases_but_not_runtime(settings: Settings) -> N
     with pytest.raises(psycopg.errors.InsufficientPrivilege):
         with evaluation_connection(settings) as connection:
             connection.execute("SELECT investigation_id FROM runtime.investigations")
+
+
+def test_verified_quality_suite_matches_evaluator_snapshots(settings: Settings) -> None:
+    suite = load_phase5_suite(Path("evaluation/suites/phase5-v0.1.json"))
+    repository = GoldenScoringRepository(settings)
+
+    actual = {
+        item.case_id: repository.get_for_investigation(
+            f"investigation:{item.case_id.lower()}"
+        ).data_snapshot_version
+        for item in suite.verified_quality_cases
+    }
+
+    suite.assert_verified_quality_run(
+        [item.case_id for item in suite.verified_quality_cases],
+        actual,
+    )
 
 
 def test_deterministic_scorer_keeps_semantic_quality_pending(
