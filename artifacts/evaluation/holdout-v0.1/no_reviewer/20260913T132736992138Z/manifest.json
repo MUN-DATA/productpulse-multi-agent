@@ -1,0 +1,194 @@
+{
+  "suite_id": "productpulse-independent-holdout",
+  "suite_version": "0.1",
+  "approach": "no_reviewer",
+  "model": "gpt-5.6-sol",
+  "repetitions_per_case": 3,
+  "authorized_max_cost_usd": "1.00",
+  "initial_spent_usd": "0",
+  "estimated_spent_usd": "0.810948",
+  "configuration_frozen_at": "2026-09-13",
+  "outcomes": [
+    {
+      "case_id": "PP-H-001",
+      "repetition": 1,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.03062"
+    },
+    {
+      "case_id": "PP-H-002",
+      "repetition": 1,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.039828"
+    },
+    {
+      "case_id": "PP-H-003",
+      "repetition": 1,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.028468"
+    },
+    {
+      "case_id": "PP-H-004",
+      "repetition": 1,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.021568"
+    },
+    {
+      "case_id": "PP-H-005",
+      "repetition": 1,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.049032"
+    },
+    {
+      "case_id": "PP-H-006",
+      "repetition": 1,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.0343"
+    },
+    {
+      "case_id": "PP-H-007",
+      "repetition": 1,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.042684"
+    },
+    {
+      "case_id": "PP-H-008",
+      "repetition": 1,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.035876"
+    },
+    {
+      "case_id": "PP-H-001",
+      "repetition": 2,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.02418"
+    },
+    {
+      "case_id": "PP-H-002",
+      "repetition": 2,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.038588"
+    },
+    {
+      "case_id": "PP-H-003",
+      "repetition": 2,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.029368"
+    },
+    {
+      "case_id": "PP-H-004",
+      "repetition": 2,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.027068"
+    },
+    {
+      "case_id": "PP-H-005",
+      "repetition": 2,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.037752"
+    },
+    {
+      "case_id": "PP-H-006",
+      "repetition": 2,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.0306"
+    },
+    {
+      "case_id": "PP-H-007",
+      "repetition": 2,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.039964"
+    },
+    {
+      "case_id": "PP-H-008",
+      "repetition": 2,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.032536"
+    },
+    {
+      "case_id": "PP-H-001",
+      "repetition": 3,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.03226"
+    },
+    {
+      "case_id": "PP-H-002",
+      "repetition": 3,
+      "completed": true,
+      "deterministic_passed": false,
+      "cost_usd": "0.042128"
+    },
+    {
+      "case_id": "PP-H-003",
+      "repetition": 3,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.030448"
+    },
+    {
+      "case_id": "PP-H-004",
+      "repetition": 3,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.020508"
+    },
+    {
+      "case_id": "PP-H-005",
+      "repetition": 3,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.040452"
+    },
+    {
+      "case_id": "PP-H-006",
+      "repetition": 3,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.0279"
+    },
+    {
+      "case_id": "PP-H-007",
+      "repetition": 3,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.040984"
+    },
+    {
+      "case_id": "PP-H-008",
+      "repetition": 3,
+      "completed": true,
+      "deterministic_passed": true,
+      "cost_usd": "0.033836"
+    }
+  ],
+  "summary": {
+    "approach": "no_reviewer",
+    "case_count": 24,
+    "deterministic_pass_rate": 0.9583333333333334,
+    "mean_required_source_coverage": 1.0,
+    "mean_required_evidence_coverage": 1.0,
+    "hitl_accuracy": 0.9583333333333334,
+    "total_cost_usd": "0.810948",
+    "p50_latency_ms": 20425,
+    "p95_latency_ms": 29821,
+    "total_input_tokens": 39252,
+    "total_output_tokens": 32697
+  }
+}

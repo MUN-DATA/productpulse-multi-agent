@@ -9,6 +9,7 @@ from uuid import uuid4
 from app.baseline.budget import BudgetExceededError, BudgetTracker, RunBudget
 from app.baseline.contracts import ModelUsage, SingleAgentModel
 from app.baseline.tool_registry import ToolRegistry
+from app.evidence_roles import assert_no_counter_evidence_support
 from app.models.diagnosis import DiagnosisReport
 from app.models.evidence import EvidenceEnvelope, SourceType
 from app.models.investigation import RequestedAction
@@ -27,6 +28,32 @@ class SingleAgentRunResult:
     estimated_cost_usd: Decimal
     latency_ms: int
     available_evidence_ids: List[str]
+    model_call_count: int
+
+
+class SingleAgentGovernanceError(ValueError):
+    """A model output that was billed and preserved but rejected before publication."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        report: DiagnosisReport,
+        selected_sources: List[SourceType],
+        evidence: List[EvidenceEnvelope],
+        model_call_count: int,
+        input_tokens: int,
+        output_tokens: int,
+        estimated_cost_usd: Decimal,
+    ) -> None:
+        super().__init__(message)
+        self.report = report
+        self.selected_sources = selected_sources
+        self.evidence = evidence
+        self.model_call_count = model_call_count
+        self.input_tokens = input_tokens
+        self.output_tokens = output_tokens
+        self.estimated_cost_usd = estimated_cost_usd
 
 
 class SingleAgentRunner:
@@ -128,12 +155,24 @@ class SingleAgentRunner:
             diagnosis_started = datetime.now(timezone.utc)
             diagnosis = self._model.diagnose(task, evidence)
             tracker.consume_model_usage(diagnosis.usage)
-            self._validate_report(
-                task.investigation_id,
-                task.requested_action,
-                diagnosis.value,
-                evidence,
-            )
+            try:
+                self._validate_report(
+                    task.investigation_id,
+                    task.requested_action,
+                    diagnosis.value,
+                    evidence,
+                )
+            except ValueError as error:
+                raise SingleAgentGovernanceError(
+                    str(error),
+                    report=diagnosis.value,
+                    selected_sources=selected_sources,
+                    evidence=evidence,
+                    model_call_count=selection.attempt_count + diagnosis.attempt_count,
+                    input_tokens=tracker.input_tokens,
+                    output_tokens=tracker.output_tokens,
+                    estimated_cost_usd=tracker.estimated_cost_usd,
+                ) from error
             diagnosis_completed = datetime.now(timezone.utc)
             self._traces.record_step(
                 StepTrace(
@@ -183,6 +222,7 @@ class SingleAgentRunner:
                 estimated_cost_usd=tracker.estimated_cost_usd,
                 latency_ms=tracker.elapsed_ms(),
                 available_evidence_ids=[item.evidence_id for item in evidence],
+                model_call_count=selection.attempt_count + diagnosis.attempt_count,
             )
         except Exception as error:
             failed_usage = getattr(error, "usage", None)
@@ -233,6 +273,7 @@ class SingleAgentRunner:
             raise ValueError(f"Report cited unavailable evidence: {sorted(missing_ids)}")
         if requested_action is RequestedAction.diagnose_only and report.requires_human_approval:
             raise ValueError("diagnose_only cannot require human approval")
+        assert_no_counter_evidence_support(report.hypotheses, evidence)
 
     @staticmethod
     def _duration_ms(started_at: datetime, completed_at: datetime) -> int:

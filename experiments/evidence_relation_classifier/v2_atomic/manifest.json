@@ -1,0 +1,46 @@
+{
+  "pairs": 36,
+  "train_pairs": 24,
+  "dev_pairs": 12,
+  "families": 12,
+  "semantic_structures_overlap": false,
+  "exact_payload_duplicates": 0,
+  "cross_split_lexical_top5": [
+    [
+      0.2857142857142857,
+      "PP-FT2-D-F04-P2",
+      "PP-FT2-D-F11-P2"
+    ],
+    [
+      0.2857142857142857,
+      "PP-FT2-D-F04-P2",
+      "PP-FT2-D-F11-P1"
+    ],
+    [
+      0.2857142857142857,
+      "PP-FT2-D-F04-P1",
+      "PP-FT2-D-F11-P2"
+    ],
+    [
+      0.2857142857142857,
+      "PP-FT2-D-F04-P1",
+      "PP-FT2-D-F11-P1"
+    ],
+    [
+      0.2413793103448276,
+      "PP-FT2-D-F04-P3",
+      "PP-FT2-D-F11-P3"
+    ]
+  ],
+  "semantic_near_duplicate_review": "pending manual review; lexical score is insufficient",
+  "label_review": "pending; automated checks cannot verify semantic truth",
+  "limitations": "Structures are author-assigned; shared broad reasoning skills remain. No claim of independent blind evaluation or production coverage.",
+  "files_sha256": {
+    "golden/dev.jsonl": "c7e284f1758181222b1a03abca1fa4f655b49e614e843c107c8c0a001cbf6a97",
+    "golden/train.jsonl": "574d07b64d291dcea30a579fdf9c7e5822917ba9e883c2bb9cb14a2cb2f703c6",
+    "review_packet.json": "3365ca4d971f8d0ddd9ecbcd20d3ae609d87e95eab1fd03ff58b8c7ec31058a5",
+    "runtime/dev.jsonl": "3e8dac31214d62b83d5fc060929fd27a2f9f6fa6024309bbd89ecb21939b4321",
+    "runtime/train.jsonl": "fc5594cfbf80cffb0680e3e566c79040d3f81b82ed8197f951760635924b0f4c"
+  },
+  "builder_sha256": "9bac57c552c2da5d2f083f11464c7f57edf0ce34cbee05230be8f541bef927f5"
+}

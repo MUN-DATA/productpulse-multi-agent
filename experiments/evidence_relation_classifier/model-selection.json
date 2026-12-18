@@ -1,0 +1,45 @@
+{
+  "candidate_status": "development_gate_failed",
+  "base_model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "license": "Apache-2.0",
+  "parameter_scale": "0.6B",
+  "training_method": "4-bit QLoRA SFT with MLX-LM",
+  "quantized_training": true,
+  "selection_reason": "The predeclared fallback was activated after the 1.7B smoke measurement required 117.9 seconds for one optimizer step, implying about 4.7 hours for 144 steps before evaluation. The same-family 0.6B model keeps the experiment repeatable on an M4 16GB laptop. A measured MLX 4-bit QLoRA pilot reduced peak memory and microbatch time relative to BF16, so it was selected for development training.",
+  "hardware": {
+    "chip": "Apple M4",
+    "unified_memory_gb": 16,
+    "backend": "MLX Metal",
+    "batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "effective_batch_size": 16,
+    "max_length": 512
+  },
+  "rejected_pilot": {
+    "base_model": "Qwen/Qwen3-1.7B",
+    "revision": "8d4744f9e13072f4920c326350fa81eedb74eae9",
+    "measured_optimizer_step_seconds": 117.9,
+    "estimated_three_epoch_steps": 144,
+    "estimated_training_hours_before_eval": 4.7,
+    "decision": "too_slow_for_repeatable_local_experiment"
+  },
+  "local_download": {
+    "status": "complete",
+    "cache_path": ".model-cache/qwen3-0.6b",
+    "cached_size_gib_approx": 1.4,
+    "complete_weight_shards": 1,
+    "incomplete_weight_shards": 0,
+    "resume_supported": true
+  },
+  "development_result": {
+    "selected_checkpoint": "epoch3",
+    "macro_f1": 0.8576107113607114,
+    "structured_output_valid_rate": 1.0,
+    "contradict_recall": 0.5625,
+    "scope_gap_recall": 0.9375,
+    "promotion_gate_passed": false,
+    "pp_ft_t_model_runs": 0,
+    "runtime_integration": "deferred"
+  }
+}

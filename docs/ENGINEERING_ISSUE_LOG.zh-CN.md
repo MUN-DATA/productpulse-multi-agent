@@ -191,9 +191,12 @@ PP-G-005 必要证据覆盖恢复为 100%。
   iOS/Android”。该证据只证明 Web 未复现和移动端存在数据缺口，不能证明移动端真的异常。
 - 影响：Top-1 和决策仍正确，记为轻微 evidence entailment 问题；再次说明“Evidence ID 存在”
   不等于“证据角色正确”。
-- 处理：正式结果保留；未来确定性检查应区分 `support`、`contradict` 与 `scope_gap`，不把缺口证据
-  当作正向支持。
-- 状态：`Observed / Deferred`。
+- 处理：正式结果保留；新增通用证据角色门禁。默认 No-Reviewer 路径将误放在 support 的
+  `counter_evidence` 移出正向引用：同范围信号归入 `contradict`，明确不相交范围归入 `scope_gap`，
+  并在 Graph State 记录修正；Single Agent 与实验 Reviewer 路径遇到同类违约时 fail closed。原输出
+  Schema 和冻结结果不改写。
+- 状态：`Implemented / Offline Verified`；同类问题在独立留出 PP-H-004 的复现已转成不含留出真值
+  的开发回归测试，原 PP-H 结果保持冻结；全量回归 `220 passed`。
 
 ## PP-ISSUE-017：多分支 Feedback Seed 的时间字面量被 PostgreSQL 推断为 text
 
@@ -244,7 +247,127 @@ PP-G-005 必要证据覆盖恢复为 100%。
 - 处理：把已脱敏、已纳入 Git 的冻结 `artifacts` 复制进镜像；`.dockerignore` 继续排除 local/tmp。
 - 状态：`Verified`；重建仅 API 镜像后容器内全量测试 `190 passed`。
 
+## PP-ISSUE-022：并发审批可越过“先查后写”的幂等检查
+
+- 发现阶段：Phase 7 后可靠性增强，审批故障窗口核查。
+- 现象：原实现先按 `thread_id` 查询审批，再插入决策。两个并发请求可能同时查询到空结果；其中
+  一个成功提交后，另一个依赖唯一约束失败。数据不会产生两条决策，但相同审批无法稳定返回幂等
+  成功，冲突审批也只暴露底层数据库异常。
+- 影响：串行重放测试全部通过仍不足以证明并发行为；客户端可能把可安全重放的请求误判为系统故障，
+  审计层也无法给出明确的冲突语义。
+- 处理：在审批事务内按 `thread_id` 获取 PostgreSQL transaction-scoped advisory lock，再执行现有
+  查询、冲突比较、Mock 写入和审批写入。不同 thread 不互相阻塞；同一 thread 的相同请求返回一个
+  `created=true` 和一个 `created=false`，冲突请求只保留一个决定并以领域错误拒绝另一个。
+- 状态：`Verified（本地 PostgreSQL 故障注入范围）`；并发相同/冲突审批、跨进程恢复、提交后响应
+  丢失及提交后 Checkpoint 前退出均通过，项目全量测试 `195 passed`。不据此宣称分布式
+  exactly-once 或生产 SLA。
+
+## PP-ISSUE-023：留出 Runner 未在模型调用前验证数据库 Snapshot
+
+- 发现阶段：PP-H 独立留出集首次付费执行。
+- 现象：`.env` 指向本机 5432 的同名 `productpulse_dev`，新留出 Seed 位于 Docker 55432；Runner
+  通过数据库名称保护后才在逐 Case 加载时发现 Investigation 缺失。
+- 影响：24 个预定 Single Agent 运行均在模型调用前失败，费用为 `$0`。失败记录完整保留在
+  `artifacts/evaluation/local/holdout-v0.1/single_agent/20260913T131523749255Z/`，不进入质量结果。
+- 处理：付费 Client 创建前逐项验证 Runtime Investigation、Evaluator Golden Case 和 Manifest
+  Snapshot 三方一致；任一缺失或版本不符时整批 fail-fast，不再生成逐 Case 假运行。
+- 状态：`Verified（确定性与 PostgreSQL 预检范围）`；修复后在 55432 专属数据库完成预检，真实
+  付费复跑使用显式 `DATABASE_URL` 覆盖，不修改 `.env`。
+
+## PP-ISSUE-024：实验草案 HITL 仍被模型 action_ready 间接控制
+
+- 发现阶段：PP-H 独立留出集 No-Reviewer 三次重复评估。
+- 现象：PP-H-002 第三次运行完整获取行为、反馈与变更证据，也生成了具体 2×2 因子实验，却输出
+  `requires_human_approval=false`；同 Case 前两次为 true。
+- 影响：No-Reviewer 确定性门槛由 24/24 降为 23/24。诊断和实验文本正确并不能弥补治理路径错误：
+  若不进入 Interrupt，产品经理无法审批草案。
+- 根因判断：`draft_issue` 已有更强的确定性审批兜底，但 `draft_experiment` 仍会受模型生成的
+  `action_ready` 影响，因此相同输入存在 HITL false negative。
+- 处理：保留原始失败，不在 PP-H-001—008 上调参。`deterministic-approval-v0.2` 现将实验草案的
+  结构完整性与明确阻断缺口分开：No-Reviewer 的完整、无阻断草案必须进入审批，模型
+  `action_ready` 仅为建议；Reviewer 补查耗尽后仍未就绪的草案继续阻断。
+- 状态：`Implemented / Offline Verified`；新的通用开发回归覆盖 false readiness、明确阻断缺口和
+  不完整草案，全量回归 `220 passed`。未执行付费复验，当前留出结果保持冻结。
+
+## PP-ISSUE-025：Seed 与 Python 的小数舍入顺序不一致
+
+- 发现阶段：PP-H2 第一阶段 216-run Mock 首次执行。
+- 现象：SQL 校验的行数与事件数均正确，但 `BehaviorTool` 在 PP-H2-001/002 复算时报告存储指标与
+  确定性计算不一致；差异只有 `1e-8`。
+- 根因：Seed 从未舍入的两个比率直接计算绝对/相对 delta；Python `compare_rates` 先分别量化两个
+  rate 到 8 位，再计算 delta。分母不能整除时，两种顺序产生末位差异。
+- 处理：SQL 改为与 Python 相同的两阶段舍入，再重建 65,904 条事件与 72 个规格；保留首次 Mock
+  失败日志，不把“插入成功”当作工具可用证明。
+- 状态：`Verified`；72 个行为规格全部通过事件级复算，PP-H2 SQL 与数据库集成门禁通过。
+
+## PP-ISSUE-026：工作流 Case-run 被误称为模型调用
+
+- 发现阶段：PP-H2 重复评估预算设计。
+- 现象：旧 PP-H v0.1 预检字段 `planned_model_calls=48` 实际计算的是 8 Case × 2 方案 × 3 次，
+  没有反映 Single Agent 每次包含“选工具 + 诊断”两次模型调用。
+- 影响：历史实际 Token 与成本仍准确，但预检字段会低估 Provider 请求次数，无法解释重试上限和
+  多 Agent 专业节点调用量。
+- 处理：旧 PP-H 资产保持只读；PP-H2 分别报告 216 个 workflow case-run、324 次无重试基础模型
+  调用、648 次 retry-bounded Provider attempt 上限、324 次专业 Agent 调用和 648 次工具调用。
+- 状态：`Verified（PP-H2 预检与 Mock 范围）`；正式批次将以实际 attempt 计数覆盖估算。
+
+## PP-ISSUE-027：SDK 隐式重试未纳入 Provider attempt 上限
+
+- 发现阶段：PP-H2正式评测前可信度审查，未产生付费调用。
+- 处理：SDK重试关闭；Manifest构造唯一应用层重试；真实SDK+本地Mock HTTP验证503仅两次请求。
+  无usage请求记为费用未知，并按预留额占用预算，不再假设免费。
+- 状态：`Verified（离线 / PostgreSQL）`；未知账单和远端取消仍需披露，不能保证绝对Provider账单封顶。
+
+## PP-ISSUE-028：治理前输出混入修正结果，readiness 被误当审批判断
+
+- 处理：原始Provider文本、完整原始结构、未经治理的pre投影及最终报告分别保留；Packet支持三阶段。
+  No-Reviewer的advisory action_ready不再映射为模型HITL决定，raw/pre HITL及完整门禁为N/A。
+- 状态：`Verified（离线 / PostgreSQL）`；没有改变Prompt或业务审批规则，没有新Sol质量成绩。
+
+## PP-ISSUE-029：工程失败排除在质量分母之外且此前调用 usage 丢失
+
+- 处理：所有结果统一RunRecord，计划分母固定每方案108；追加式fsync请求账本先于输出校验，
+  保留选工具成功后诊断失败、空输出、非法引用及后续数据库/Trace失败之前的调用。
+  账本持久化失败立即停止批次；三次失败不计为稳定完成。
+- 状态：`Verified（离线 / PostgreSQL）`；原始失败、已知费用与未知usage预留分别保留。
+
+## PP-ISSUE-030：冻结执行依赖不完整且单次费用额度等于方案额度
+
+- 处理：冻结106项资产、Python及完整依赖版本；单次统一$0.50，与方案/总批次预留分离；
+  Client重试、Provider超时/输出限制和工作流deadline/Token/步数从Manifest绑定。
+- 状态：`Verified（离线 / PostgreSQL）`；方案必须串行，衔接预算使用batch_budget_accounted_usd。
+
+## PP-ISSUE-031：同一 Evidence ID 多次角色引用被静默覆盖
+
+- 处理：角色保存为逐引用列表，保留先错误support后正确contradict的两次引用；scope-gap审计
+  不覆盖另一假设的角色。语义相关性仍单独复核，不修改Golden真值。
+- 状态：`Verified（离线 / PostgreSQL）`；全部五项修复后全量251项通过，216次新零费用结构Mock
+  另存readiness-repaired，旧Mock及PP-H历史结果不覆盖。
+
 ## 记录规则
+
+### PP-ISSUE-035：微调候选对上游排除关系的表达泛化不稳定
+
+- 状态：`Verified`（问题定位，未修复）。clean-base候选Hard Dev上游反证1/12正确；
+  固定权重、范围和时间，只换成训练句式后12/12正确；正向对照保持12/12。
+- 96次开发诊断显示假设表达交互：单一命题并未改善原反证，不能预设两阶段分类更优。
+- 数据四类各256条，但1024条仅使用20种训练表述模板；家族数量不能当语言结构多样性。
+- 训练侧多样关系配对修复为`Planned`，本轮未训练、未改真值、未进入冻结测试。
+- 详细证据与限制：`docs/FINE_TUNING_ROOT_CAUSE.zh-CN.md`。
+
+### 2026-11-20 微调审计补充
+
+- **PP-ISSUE-032：合成 limitations 暴露标签捷径。** `Verified`（问题复现）：训练集文本查表可在
+  Dev 达到 192/192；固定 v2 的移除字段消融让 Dev F1 从 0.9845 降至 0.8503。
+  Hard Dev contradict Recall 保持 0.50。训练侧去提示修复 `Planned`，没有宣称已解决模型质量。
+- **PP-ISSUE-033：类别平衡回放不等于家族覆盖。** `Verified`（审计）：256 条回放仅覆盖
+  22/64 家族；D4/D5 共 256 条增强的原 D2 来源已用 sidecar 恢复。家族均衡重训 `Planned`。
+- **PP-ISSUE-034：当前全量验证存在环境/冻结阻断。** 158 passed / 112 failed；本机 PostgreSQL
+  5432 拒绝连接，另有 PP-H2 frozen execution dependency 缺失。未重冻旧资产，未改数据库服务；
+  恢复全量验证 `Deferred`。微调专项 19 passed，不代替全量通过。
+
+详细命令、真实 adapter 检查、576 次运行及限制见
+`docs/FINE_TUNING_AUDIT_EXPERIMENT.zh-CN.md`。
 
 以后发现以下问题时必须在当轮主动告知用户，并追加本文件：
 
@@ -254,3 +377,22 @@ PP-G-005 必要证据覆盖恢复为 100%。
 - 需要改变已冻结的 Prompt、Schema、规则或数据版本；
 - 修复可能过拟合单个 Golden Case；
 - 工程故障影响真实评估的有效性。
+
+### 2026-11-23 本地训练超时
+
+- **PP-ISSUE-035：时限未覆盖末尾验证，单次末尾保存导致无可用权重。** 问题Verified：
+  v3-repeats首seed日志到174步，最终验证期间触发1800秒TimeoutExpired；adapter目录仅配置。
+  原save_every=180，MLX在最终更新之前验证，未保存权重；该失败不是分类质量失败。
+- 修复Implemented，完整运行验证In Progress：新增独立超时修复入口与目录，训练上限3600秒，
+  每30步保存权重，正式推理必须校验完整180步权重；数据/Prompt/训练更新数不变。
+  原失败保留，中间权重不冒充完整优化器断点，不自动选择checkpoint或重试。
+- 87项相关测试通过，含配置差异、残缺权重拒绝及超时后不得推理；新批次已启动。
+  尚未宣称两seed或冻结测试成功，详见FINE_TUNING_V3_STABILITY_HOLDOUT.zh-CN.md。
+
+
+## 2026-12-18 GitHub 同步前回归
+
+- 本地微调与结构化审阅专项 167 passed；完整本地回归 414 passed、15 failed。
+- 13 项失败来自本机缺少 PP-H/PP-H2 专用数据或迁移，2 项来自 PP-H2 冻结清单预检拒绝当前代码依赖。原冻结资产和结果保留，真实 PP-H2 评估仍待执行门禁通过。
+- 干净文件副本中的 10 项微调测试依赖本地忽略的历史训练目录。CI 明确排除这十项测试，本地拥有相应资产时仍可通过完整命令运行。冻结的三个实验脚本仅在 CI 免除 E501 行长限制，源码哈希保持。
+- 此次同步为当前开发状态备份。CI 全量绿色状态尚未证实。

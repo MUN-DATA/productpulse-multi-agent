@@ -1,0 +1,198 @@
+{
+  "run_id": "holdout-v0.1:no_reviewer:pp-h-002:r1:20260913T132752194265Z",
+  "approach": "no_reviewer",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-no-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-002",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 1,
+  "input_tokens": 1822,
+  "output_tokens": 1627,
+  "estimated_cost_usd": "0.039828",
+  "latency_ms": 20425,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-002",
+    "anomaly_summary": "2026-10-01至2026-10-08，web端排序配置暴露组点击率由对照期的0.80降至0.45，相对下降43.75%；同期缓存配置单独暴露组点击率保持0.80。该模式更支持优先检验排序配置影响，但现有观察性证据不能确认因果。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "web"
+        ]
+      },
+      {
+        "name": "observed_user_groups",
+        "values": [
+          "rank_exposed"
+        ]
+      },
+      {
+        "name": "requested_experiment_population",
+        "values": [
+          "flag_exposed"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "排序权重变更可能导致推荐点击率下降。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:rank:102",
+          "change:config-rank:102",
+          "feedback:theme:102"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "排序暴露是否随机",
+          "rank_exposed与请求的flag_exposed人群是否一致",
+          "两组流量的用户构成和同期变更是否可比",
+          "下降是否集中于特定页面位置、设备或地区"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "缓存TTL变更可能导致推荐点击率下降。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "change:config-cache:102"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:cache:102"
+        ],
+        "information_gaps": [
+          "缓存命中率、响应延迟和内容新鲜度的变化",
+          "cache_only与flag_exposed是否具有可比性",
+          "缓存变更与排序变更是否存在交互效应"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "排序与缓存配置之间可能存在交互效应，只有同时启用时才引发或放大点击率下降。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "change:config-rank:102",
+          "change:config-cache:102"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少同时暴露于两项变更的人群指标",
+          "缺少四种配置组合的随机对照数据"
+        ]
+      }
+    ],
+    "known_facts": [
+      "web端rank_exposed组点击率为0.45，对照值为0.80，相对下降43.75%（behavior:rank:102）。",
+      "web端cache_only组点击率在观察期和对照期均为0.80（behavior:cache:102）。",
+      "2026-10-01对rank_exposed人群修改了排序权重（change:config-rank:102）。",
+      "2026-10-01对独立cache_only人群修改了缓存TTL（change:config-cache:102）。",
+      "存在一条与排序主题相关的web用户反馈，但该反馈为自选择报告（feedback:theme:102）。"
+    ],
+    "unknowns": [
+      "flag_exposed是否包含rank_exposed、cache_only或二者交集",
+      "当前flag_exposed用户实际接收的排序和缓存配置组合",
+      "实验所需样本量、基线流量和最小可检测效应",
+      "两项配置是否会改变曝光量、推荐内容供给或埋点口径",
+      "缓存配置对延迟、错误率、命中率和内容新鲜度的影响",
+      "实验随机化单元以及用户跨组污染风险"
+    ],
+    "validation_plan": {
+      "recommended_action": "在web端符合条件的flag_exposed流量中开展2×2随机因子实验：A组旧排序+旧缓存（纯对照），B组新排序+旧缓存（排序主效应），C组旧排序+新缓存（缓存主效应），D组新排序+新缓存（交互效应）。按稳定用户ID随机并保持粘性分桶，分层平衡既有点击率与关键流量特征。先进行小流量A/A与配置审计，确认flag_exposed资格、埋点和四种组合可独立控制；随后逐级放量。比较B-A估计排序主效应、C-A估计缓存主效应，并通过D-B-C+A检验交互效应。实验时长和样本量应根据0.80基线、预设最小可检测效应、显著性与检验功效事先计算，避免观察后提前停止。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "web"
+          ]
+        },
+        {
+          "name": "user_group",
+          "values": [
+            "flag_exposed"
+          ]
+        },
+        {
+          "name": "experiment_arms",
+          "values": [
+            "旧排序+旧缓存",
+            "新排序+旧缓存",
+            "旧排序+新缓存",
+            "新排序+新缓存"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "recommendation_ctr（按用户随机化口径计算）",
+        "推荐点击用户率",
+        "排序主效应、缓存主效应及排序×缓存交互效应的置信区间"
+      ],
+      "guardrail_metrics": [
+        "推荐曝光量及有曝光用户比例",
+        "页面加载与推荐接口延迟",
+        "缓存命中率",
+        "错误率与超时率",
+        "内容新鲜度或重复推荐率",
+        "会话退出率",
+        "各实验组样本比例失衡与跨组污染率"
+      ],
+      "risks": [
+        "flag_exposed与历史观察人群定义不一致，可能降低外推有效性",
+        "缓存可能造成跨实验组内容或响应污染",
+        "排序变更可能改变曝光构成，使CTR变化难以单独解释",
+        "基线CTR较高，埋点重复、分母变化或机器人流量可能造成偏差",
+        "四组设计会分摊流量并延长达到统计功效的时间"
+      ],
+      "stop_conditions": [
+        "任一处理组错误率、超时率或延迟超过预先批准的安全阈值",
+        "发现随机化失败、样本比例显著失衡或配置串组",
+        "推荐曝光或关键业务指标出现预设的严重负向变化",
+        "埋点完整性或CTR分母定义异常，导致组间不可比"
+      ],
+      "rollback_conditions": [
+        "若新排序相关组相对对应旧排序组达到预设负向CTR阈值且置信区间排除零，则关闭新排序配置",
+        "若新缓存相关组触发性能、稳定性或CTR负向阈值，则恢复旧缓存配置",
+        "若仅新排序+新缓存组合显著恶化，则禁止两项配置同时启用并恢复至少其中一项",
+        "若无法保证四组配置隔离或用户粘性分桶，则终止实验并恢复旧排序+旧缓存"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-002",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-002",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

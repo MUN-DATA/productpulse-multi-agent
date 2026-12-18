@@ -1,0 +1,194 @@
+{
+  "suite_id": "productpulse-independent-holdout",
+  "suite_version": "0.1",
+  "approach": "single_agent",
+  "model": "gpt-5.6-sol",
+  "repetitions_per_case": 3,
+  "authorized_max_cost_usd": "1.00",
+  "initial_spent_usd": "0",
+  "estimated_spent_usd": "0",
+  "configuration_frozen_at": "2026-09-13",
+  "outcomes": [
+    {
+      "case_id": "PP-H-001",
+      "repetition": 1,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-001"
+    },
+    {
+      "case_id": "PP-H-002",
+      "repetition": 1,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-002"
+    },
+    {
+      "case_id": "PP-H-003",
+      "repetition": 1,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-003"
+    },
+    {
+      "case_id": "PP-H-004",
+      "repetition": 1,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-004"
+    },
+    {
+      "case_id": "PP-H-005",
+      "repetition": 1,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-005"
+    },
+    {
+      "case_id": "PP-H-006",
+      "repetition": 1,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-006"
+    },
+    {
+      "case_id": "PP-H-007",
+      "repetition": 1,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-007"
+    },
+    {
+      "case_id": "PP-H-008",
+      "repetition": 1,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-008"
+    },
+    {
+      "case_id": "PP-H-001",
+      "repetition": 2,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-001"
+    },
+    {
+      "case_id": "PP-H-002",
+      "repetition": 2,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-002"
+    },
+    {
+      "case_id": "PP-H-003",
+      "repetition": 2,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-003"
+    },
+    {
+      "case_id": "PP-H-004",
+      "repetition": 2,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-004"
+    },
+    {
+      "case_id": "PP-H-005",
+      "repetition": 2,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-005"
+    },
+    {
+      "case_id": "PP-H-006",
+      "repetition": 2,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-006"
+    },
+    {
+      "case_id": "PP-H-007",
+      "repetition": 2,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-007"
+    },
+    {
+      "case_id": "PP-H-008",
+      "repetition": 2,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-008"
+    },
+    {
+      "case_id": "PP-H-001",
+      "repetition": 3,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-001"
+    },
+    {
+      "case_id": "PP-H-002",
+      "repetition": 3,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-002"
+    },
+    {
+      "case_id": "PP-H-003",
+      "repetition": 3,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-003"
+    },
+    {
+      "case_id": "PP-H-004",
+      "repetition": 3,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-004"
+    },
+    {
+      "case_id": "PP-H-005",
+      "repetition": 3,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-005"
+    },
+    {
+      "case_id": "PP-H-006",
+      "repetition": 3,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-006"
+    },
+    {
+      "case_id": "PP-H-007",
+      "repetition": 3,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-007"
+    },
+    {
+      "case_id": "PP-H-008",
+      "repetition": 3,
+      "completed": false,
+      "error_type": "InvestigationNotFoundError",
+      "error_message": "investigation:pp-h-008"
+    }
+  ],
+  "summary": {
+    "approach": "single_agent",
+    "case_count": 0,
+    "deterministic_pass_rate": 0.0,
+    "mean_required_source_coverage": 0.0,
+    "mean_required_evidence_coverage": 0.0,
+    "hitl_accuracy": 0.0,
+    "total_cost_usd": "0",
+    "p50_latency_ms": 0,
+    "p95_latency_ms": 0,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0
+  }
+}

@@ -46,10 +46,33 @@ def test_ready_experiment_requires_approval() -> None:
     decision = decide_approval(
         RequestedAction.draft_experiment,
         action_ready=True,
+        draft_complete=True,
     )
 
     assert decision.requires_human_approval is True
     assert decision.reason_code == "mock_experiment_requires_owner_approval"
+
+
+def test_complete_experiment_ignores_advisory_action_ready_false() -> None:
+    decision = decide_approval(
+        RequestedAction.draft_experiment,
+        action_ready=False,
+        draft_complete=True,
+    )
+
+    assert decision.requires_human_approval is True
+    assert decision.reason_code == "mock_experiment_requires_owner_approval"
+
+
+def test_incomplete_experiment_does_not_enter_approval() -> None:
+    decision = decide_approval(
+        RequestedAction.draft_experiment,
+        action_ready=True,
+        draft_complete=False,
+    )
+
+    assert decision.requires_human_approval is False
+    assert decision.reason_code == "experiment_draft_incomplete"
 
 
 @pytest.mark.parametrize(

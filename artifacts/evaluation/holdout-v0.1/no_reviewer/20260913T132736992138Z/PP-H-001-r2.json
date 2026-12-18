@@ -1,0 +1,161 @@
+{
+  "run_id": "holdout-v0.1:no_reviewer:pp-h-001:r2:20260913T132959909387Z",
+  "approach": "no_reviewer",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-no-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-001",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 1,
+  "input_tokens": 1630,
+  "output_tokens": 883,
+  "estimated_cost_usd": "0.02418",
+  "latency_ms": 11328,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-001",
+    "anomaly_summary": "请求范围内（iOS v21）未观察到登录成功率异常：2026-10-01至2026-10-08登录成功率为0.90，对比期同为0.90。登录失败反馈和显著下降均来自iOS v19，不能归因于v21发布。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "ios"
+        ]
+      },
+      {
+        "name": "app_version",
+        "values": [
+          "19"
+        ]
+      },
+      {
+        "name": "region",
+        "values": [
+          "US（仅用户反馈）"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "旧版本iOS v19可能存在独立的登录问题，而非v21发布导致请求范围内指标下降。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "behavior:legacy:101",
+          "feedback:theme:101",
+          "behavior:current:101"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "v19登录失败按设备、系统版本、地区和错误码的分布",
+          "v19下降开始时间及其与更早变更的关系",
+          "单条用户反馈是否代表更广泛问题"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "v21登录发布可能导致iOS v21登录异常。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "change:release:101"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:current:101"
+        ],
+        "information_gaps": [
+          "v21分设备、iOS版本、地区及用户群的登录成功率",
+          "发布前后更细粒度时间序列",
+          "失败错误码和客户端日志"
+        ]
+      }
+    ],
+    "known_facts": [
+      "iOS v21在2026-10-01至2026-10-08的登录成功率为0.90，与对比值0.90一致（behavior:current:101）。",
+      "iOS v19同期登录成功率为0.50，对比值为0.90，相对下降约44.44%；但v19不属于请求的v21范围（behavior:legacy:101）。",
+      "一条美国地区的iOS v19用户反馈涉及登录问题，不属于v21范围（feedback:theme:101）。",
+      "iOS v21登录版本于2026-10-01按100%曝光发布；时间相邻不能证明因果关系（change:release:101）。"
+    ],
+    "unknowns": [
+      "v21聚合指标是否掩盖特定设备、iOS版本、地区或用户群异常",
+      "v19登录下降的根本原因和实际影响规模",
+      "旧版本用户占比及是否仍受支持",
+      "用户反馈中的具体失败类型、错误码与重现步骤"
+    ],
+    "validation_plan": {
+      "recommended_action": "维持v21现状，不因现有旧版本反馈回滚；将后续核查范围切换至iOS v19，按错误码、设备、系统版本和地区分层分析，并持续监控v21分群指标。",
+      "target_scope": [
+        {
+          "name": "primary_investigation",
+          "values": [
+            "ios v19"
+          ]
+        },
+        {
+          "name": "guardrail_monitoring",
+          "values": [
+            "ios v21"
+          ]
+        },
+        {
+          "name": "time_window",
+          "values": [
+            "2026-09-24至2026-10-08"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "v19登录成功率及相对基线变化",
+        "v19登录失败次数与失败用户数",
+        "v19登录失败错误码分布"
+      ],
+      "guardrail_metrics": [
+        "v21整体及分群登录成功率",
+        "v21登录失败率",
+        "v21登录相关反馈量"
+      ],
+      "risks": [
+        "v21总体稳定可能掩盖小规模分群异常",
+        "v19单条反馈不足以说明问题普遍性",
+        "直接处置v21可能无法改善v19用户问题"
+      ],
+      "stop_conditions": [
+        "确认v19数据不足或流量过低，无法形成可靠判断",
+        "发现反馈实际版本标注错误，且无法重新归属"
+      ],
+      "rollback_conditions": [
+        "若v21分群登录成功率相对基线出现显著且持续下降，则暂停相关发布或启动回滚评估",
+        "若新增证据将登录失败明确限定到v21发布引入的变更，则升级处置"
+      ]
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-001",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-001",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

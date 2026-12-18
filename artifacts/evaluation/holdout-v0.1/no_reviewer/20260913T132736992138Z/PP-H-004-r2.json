@@ -1,0 +1,175 @@
+{
+  "run_id": "holdout-v0.1:no_reviewer:pp-h-004:r2:20260913T133050858814Z",
+  "approach": "no_reviewer",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-no-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-004",
+  "selected_sources": [
+    "behavior"
+  ],
+  "used_steps": 1,
+  "input_tokens": 997,
+  "output_tokens": 1154,
+  "estimated_cost_usd": "0.027068",
+  "latency_ms": 18356,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-004",
+    "anomaly_summary": "外部告警称移动端注册下降，但现有快照仅包含 Web 数据。Web 注册完成率在观察期与对比期均为 0.78，未见变化；由于缺少 iOS 和 Android 事件，无法验证移动端异常，也无法判断根因或因果关系。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "ios（待验证）",
+          "android（待验证）"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-10-01T00:00:00Z 至 2026-10-08T00:00:00Z"
+        ]
+      },
+      {
+        "name": "comparison_window",
+        "values": [
+          "2026-09-24T00:00:00Z 至 2026-10-01T00:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "移动端注册完成率可能确有下降，但当前证据无法验证其幅度、时间点或具体平台。",
+        "confidence": "low",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少 iOS 注册尝试与成功事件。",
+          "缺少 Android 注册尝试与成功事件。",
+          "缺少移动端按版本、渠道、地区和注册步骤的分段数据。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "外部告警可能源于移动端数据采集、上报延迟或指标口径问题，而非真实用户行为下降。",
+        "confidence": "low",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少移动端事件完整性、延迟和埋点版本信息。",
+          "缺少告警使用的指标定义、阈值及原始时间序列。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "若异常仅发生在移动端，则可能是移动端特有流程、版本或服务依赖发生变化；Web 数据未显示同步下降。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "behavior:web:104"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少移动端发布记录和版本分布。",
+          "缺少注册漏斗各步骤及错误码。",
+          "缺少移动端依赖服务的可用性与性能数据。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "现有快照仅包含 Web 行为数据，不包含 iOS 或 Android 事件。（behavior:web:104）",
+      "Web 注册完成率在观察期为 0.78，对比期也为 0.78，相对变化为 0。（behavior:web:104）",
+      "Web 数据不能直接证实或否定移动端注册下降。"
+    ],
+    "unknowns": [
+      "iOS 和 Android 注册完成率是否实际下降。",
+      "若下降，异常从何时开始、幅度多大、持续多久。",
+      "异常是否集中在特定系统版本、应用版本、渠道、地区或注册步骤。",
+      "移动端事件是否存在漏报、延迟、重复或指标口径变化。",
+      "告警计算所用的数据源、阈值和指标定义是否与本调查一致。",
+      "观察期附近是否存在移动端发布、配置变更或依赖服务异常。"
+    ],
+    "validation_plan": {
+      "recommended_action": "保持只读诊断，不执行产品或流量变更。首先补齐并核验 iOS、Android 的注册尝试与成功事件，按与 Web 一致的指标口径复算观察期和对比期完成率；随后检查事件完整性与上报延迟，并按平台、应用版本、系统版本、渠道、地区和漏斗步骤分段定位。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "ios",
+            "android"
+          ]
+        },
+        {
+          "name": "time_range",
+          "values": [
+            "2026-09-24T00:00:00Z 至 2026-10-08T00:00:00Z"
+          ]
+        },
+        {
+          "name": "breakdowns",
+          "values": [
+            "应用版本",
+            "系统版本",
+            "渠道",
+            "地区",
+            "注册漏斗步骤"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "iOS 注册完成率",
+        "Android 注册完成率",
+        "注册尝试数",
+        "注册成功数",
+        "各注册步骤转化率",
+        "事件上报完整率与延迟"
+      ],
+      "guardrail_metrics": [
+        "Web 注册完成率",
+        "整体注册量",
+        "注册错误率",
+        "注册接口成功率与延迟"
+      ],
+      "risks": [
+        "在缺少移动端数据时误判真实异常或错误归因。",
+        "指标口径不一致可能产生虚假平台差异。",
+        "低样本分段可能放大随机波动。"
+      ],
+      "stop_conditions": [
+        "无法获得与告警窗口对应的移动端尝试和成功事件。",
+        "移动端指标定义无法与对比期保持一致。",
+        "发现严重数据缺失或上报延迟，导致行为指标不可解释。"
+      ],
+      "rollback_conditions": [
+        "本计划仅包含只读验证，不涉及需要回滚的产品、配置或流量变更。"
+      ]
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-004",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-004",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

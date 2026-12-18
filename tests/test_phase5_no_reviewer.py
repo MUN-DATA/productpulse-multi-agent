@@ -40,7 +40,9 @@ def make_task(action: RequestedAction) -> InvestigationTask:
     )
 
 
-def make_evidence() -> list[EvidenceEnvelope]:
+def make_evidence(
+    *, evidence_kind: EvidenceKind = EvidenceKind.aggregate
+) -> list[EvidenceEnvelope]:
     now = datetime(2026, 8, 3, tzinfo=UTC)
     return [
         EvidenceEnvelope(
@@ -52,14 +54,19 @@ def make_evidence() -> list[EvidenceEnvelope]:
             collected_at=now,
             scope={"platforms": ["android"]},
             summary="Synthetic checkout conversion declined.",
-            evidence_kind=EvidenceKind.aggregate,
+            evidence_kind=evidence_kind,
             provenance={"data_snapshot_version": "snapshot-v1"},
             limitations=[],
         )
     ]
 
 
-def make_synthesis(*, citation: str = "behavior:1") -> NoReviewerSynthesis:
+def make_synthesis(
+    *,
+    citation: str = "behavior:1",
+    action_ready: bool = True,
+    blocking_evidence_gaps: list[str] | None = None,
+) -> NoReviewerSynthesis:
     scope = [ScopeDimension(name="platform", values=["android"])]
     return NoReviewerSynthesis(
         anomaly_summary="Synthetic checkout anomaly.",
@@ -85,7 +92,8 @@ def make_synthesis(*, citation: str = "behavior:1") -> NoReviewerSynthesis:
             stop_conditions=["Conversion declines further"],
             rollback_conditions=["Payment failures increase"],
         ),
-        action_ready=True,
+        blocking_evidence_gaps=blocking_evidence_gaps or [],
+        action_ready=action_ready,
     )
 
 
@@ -189,3 +197,121 @@ def test_no_reviewer_actionable_draft_interrupts_without_review_node() -> None:
     assert result["report"]["requires_human_approval"] is True
     assert result["__interrupt__"][0].value["type"] == "approval_required"
     assert "review" not in result
+
+
+def test_complete_experiment_draft_interrupts_when_model_readiness_is_false() -> None:
+    task = make_task(RequestedAction.draft_experiment)
+    graph = build_no_reviewer_graph(
+        investigation_graph=investigation_node(task),
+        synthesizer=NoReviewerSynthesizer(
+            ScriptedNoReviewerModel(make_synthesis(action_ready=False))
+        ),
+        checkpointer=InMemorySaver(),
+    )
+
+    result = graph.invoke(
+        {},
+        config={"configurable": {"thread_id": "dev-experiment-hitl-regression"}},
+    )
+
+    assert result["report"]["requires_human_approval"] is True
+    assert result["__interrupt__"][0].value["type"] == "approval_required"
+    assert result["raw_synthesis"]["action_ready"] is False
+    assert result["approval_policy_audit"] == {
+        "policy_version": "deterministic-approval-v0.2",
+        "reason_code": "mock_experiment_requires_owner_approval",
+        "requires_human_approval": True,
+    }
+
+
+def test_explicit_blocking_gap_prevents_experiment_approval() -> None:
+    task = make_task(RequestedAction.draft_experiment)
+    graph = build_no_reviewer_graph(
+        investigation_graph=investigation_node(task),
+        synthesizer=NoReviewerSynthesizer(
+            ScriptedNoReviewerModel(
+                make_synthesis(blocking_evidence_gaps=["Exposure logging unavailable"])
+            )
+        ),
+        checkpointer=InMemorySaver(),
+    )
+
+    result = graph.invoke(
+        {},
+        config={"configurable": {"thread_id": "dev-experiment-blocked"}},
+    )
+
+    assert result["report"]["requires_human_approval"] is False
+    assert "__interrupt__" not in result
+
+
+def test_counter_evidence_is_reclassified_from_support_to_scope_gap() -> None:
+    task = make_task(RequestedAction.diagnose_only)
+
+    def counter_investigation(_state):
+        counter_evidence = make_evidence(
+            evidence_kind=EvidenceKind.counter_evidence
+        )[0].model_copy(update={"scope": {"platform": "web"}})
+        return {
+            "task": task.model_dump(mode="json"),
+            "routed_sources": ["behavior"],
+            "evidence": [counter_evidence.model_dump(mode="json")],
+            "status": "completed",
+        }
+
+    graph = build_no_reviewer_graph(
+        investigation_graph=counter_investigation,
+        synthesizer=NoReviewerSynthesizer(
+            ScriptedNoReviewerModel(make_synthesis())
+        ),
+        checkpointer=InMemorySaver(),
+    )
+
+    result = graph.invoke(
+        {},
+        config={"configurable": {"thread_id": "dev-scope-gap-regression"}},
+    )
+
+    assert result["report"]["hypotheses"][0]["supporting_evidence_ids"] == []
+    assert result["evidence_role_audit"] == [
+        {
+            "hypothesis_id": "H1",
+            "evidence_id": "behavior:1",
+            "original_role": "support",
+            "corrected_role": "scope_gap",
+            "reason_code": "counter_evidence_cannot_be_positive_support",
+        }
+    ]
+
+
+def test_same_scope_counter_evidence_is_reclassified_as_contradiction() -> None:
+    task = make_task(RequestedAction.diagnose_only)
+
+    def counter_investigation(_state):
+        return {
+            "task": task.model_dump(mode="json"),
+            "routed_sources": ["behavior"],
+            "evidence": [
+                item.model_dump(mode="json")
+                for item in make_evidence(evidence_kind=EvidenceKind.counter_evidence)
+            ],
+            "status": "completed",
+        }
+
+    graph = build_no_reviewer_graph(
+        investigation_graph=counter_investigation,
+        synthesizer=NoReviewerSynthesizer(
+            ScriptedNoReviewerModel(make_synthesis())
+        ),
+        checkpointer=InMemorySaver(),
+    )
+
+    result = graph.invoke(
+        {},
+        config={"configurable": {"thread_id": "dev-contradiction-regression"}},
+    )
+
+    hypothesis = result["report"]["hypotheses"][0]
+    assert hypothesis["supporting_evidence_ids"] == []
+    assert hypothesis["contradicting_evidence_ids"] == ["behavior:1"]
+    assert result["evidence_role_audit"][0]["corrected_role"] == "contradict"

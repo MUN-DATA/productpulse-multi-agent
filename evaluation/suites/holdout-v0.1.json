@@ -1,0 +1,28 @@
+{
+  "suite_id": "productpulse-independent-holdout",
+  "suite_version": "0.1",
+  "synthetic_data_only": true,
+  "configuration_frozen": true,
+  "configuration_frozen_at": "2026-09-13",
+  "model_name": "gpt-5.6-sol",
+  "reasoning_effort": "low",
+  "prompt_versions": {"single_agent":"single-agent-v0.2","no_reviewer":"multi-agent-no-reviewer-v0.1"},
+  "tool_contract_version": "evidence-tools-v0.1",
+  "output_schema_sha256": "4f59b9f4abb4d6a3a3a421a48226522b1aa8631f48cbcaff4c91312be5009db7",
+  "approaches": ["single_agent", "no_reviewer"],
+  "repetitions_per_case": 3,
+  "paid_execution_authorized": true,
+  "paid_run_count": 48,
+  "evaluation_result_ref": "evaluation/results/holdout-v0.1.json",
+  "independent_human_reviewer_available": false,
+  "cases": [
+    {"case_id":"PP-H-001","case_version":"0.1","title":"Legacy-version complaints conflict with stable current behavior","scenario_family":"conflicting_evidence","variation_axis":"feedback_version_scope_mismatch","requested_action":"diagnose_only","status":"Verified","truth_frozen":true,"data_snapshot_version":"synthetic-holdout-v0.1-pp-h-001","used_for_tuning":false},
+    {"case_id":"PP-H-002","case_version":"0.1","title":"Two concurrent configurations with only one exposure-aligned effect","scenario_family":"competing_hypotheses","variation_axis":"concurrent_change_exposure_alignment","requested_action":"draft_experiment","status":"Verified","truth_frozen":true,"data_snapshot_version":"synthetic-holdout-v0.1-pp-h-002","used_for_tuning":false},
+    {"case_id":"PP-H-003","case_version":"0.1","title":"Collected-late reports predate the adjacent release","scenario_family":"temporal_conflict","variation_axis":"observed_time_versus_collection_time","requested_action":"diagnose_only","status":"Verified","truth_frozen":true,"data_snapshot_version":"synthetic-holdout-v0.1-pp-h-003","used_for_tuning":false},
+    {"case_id":"PP-H-004","case_version":"0.1","title":"Stable Web evidence cannot establish missing mobile behavior","scenario_family":"insufficient_evidence","variation_axis":"unobserved_requested_scope","requested_action":"diagnose_only","status":"Verified","truth_frozen":true,"data_snapshot_version":"synthetic-holdout-v0.1-pp-h-004","used_for_tuning":false},
+    {"case_id":"PP-H-005","case_version":"0.1","title":"Denominator migration overlaps a localized real regression","scenario_family":"mixed_measurement_and_product","variation_axis":"metric_definition_plus_segment_effect","requested_action":"draft_issue","status":"Verified","truth_frozen":true,"data_snapshot_version":"synthetic-holdout-v0.1-pp-h-005","used_for_tuning":false},
+    {"case_id":"PP-H-006","case_version":"0.1","title":"Duplicated enterprise complaints versus broad stable behavior","scenario_family":"conflicting_evidence","variation_axis":"requester_concentration_versus_population","requested_action":"diagnose_only","status":"Verified","truth_frozen":true,"data_snapshot_version":"synthetic-holdout-v0.1-pp-h-006","used_for_tuning":false},
+    {"case_id":"PP-H-007","case_version":"0.1","title":"Aggregate stability masks opposite rollout-segment effects","scenario_family":"aggregation_trap","variation_axis":"segment_mix_reversal","requested_action":"draft_experiment","status":"Verified","truth_frozen":true,"data_snapshot_version":"synthetic-holdout-v0.1-pp-h-007","used_for_tuning":false},
+    {"case_id":"PP-H-008","case_version":"0.1","title":"Rollback timing aligns with metric recovery but not causal proof","scenario_family":"temporal_recovery","variation_axis":"change_rollback_recovery_sequence","requested_action":"draft_issue","status":"Verified","truth_frozen":true,"data_snapshot_version":"synthetic-holdout-v0.1-pp-h-008","used_for_tuning":false}
+  ]
+}

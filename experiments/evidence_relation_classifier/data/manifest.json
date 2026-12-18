@@ -1,0 +1,75 @@
+{
+  "counts": {
+    "dev": {
+      "families": 16,
+      "labels": {
+        "contradict": 48,
+        "irrelevant": 48,
+        "scope_gap": 48,
+        "support": 48
+      },
+      "samples": 192
+    },
+    "integration": {
+      "families": 12,
+      "labels": {
+        "contradict": 36,
+        "irrelevant": 36,
+        "scope_gap": 36,
+        "support": 36
+      },
+      "samples": 144
+    },
+    "test": {
+      "families": 24,
+      "labels": {
+        "contradict": 72,
+        "irrelevant": 72,
+        "scope_gap": 72,
+        "support": 72
+      },
+      "samples": 288
+    },
+    "train": {
+      "families": 64,
+      "labels": {
+        "contradict": 192,
+        "irrelevant": 192,
+        "scope_gap": 192,
+        "support": 192
+      },
+      "samples": 768
+    }
+  },
+  "dataset_status": "frozen",
+  "experiment_id": "productpulse-evidence-relation-classifier-v0.1",
+  "files": {
+    "dev": "dev.jsonl",
+    "integration": "integration.jsonl",
+    "test": "test.jsonl",
+    "train": "train.jsonl"
+  },
+  "files_sha256": {
+    "dev.jsonl": "f7c9799e0708b34d416f8e2cc0522ea0600001b6c7d58e75fc466fff541abc9f",
+    "integration.jsonl": "df090a50ad97f98e963e415cd7f30a72169cd975d46370182399187d839ca6cf",
+    "test.jsonl": "47766b56098929b3af9dcb9d7f858e203e95d220f64b8efd0544f001ff1492b5",
+    "train.jsonl": "00180172ed07b8ad62129483359a74a825aa72d92c26f14c41482696a8ec28e1"
+  },
+  "frozen_on": "2026-11-16",
+  "frozen_test_policy": "PP-FT-T is evaluation-only and must not be used for prompting, tuning, remediation, threshold selection, or training.",
+  "generator_files_sha256": {
+    "productpulse_ft/dataset_builder.py": "59b02fe8a168b658fbcaffa66d118328f5f47d54313aa99cb3565329e06296d7",
+    "productpulse_ft/schema.py": "29ce83acaf2cacc562134a68b711e25c5f71a365127be33bdb2c1856ebaae327"
+  },
+  "integration_policy": "PP-FT-I is reserved for optional runtime integration tests after classifier promotion.",
+  "label_order": [
+    "support",
+    "contradict",
+    "scope_gap",
+    "irrelevant"
+  ],
+  "pp_h2_assets_read": false,
+  "schema_version": "1.0",
+  "split_unit": "scenario_family_id",
+  "synthetic_data": true
+}

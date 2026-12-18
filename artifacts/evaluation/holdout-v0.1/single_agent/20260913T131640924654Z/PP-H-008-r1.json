@@ -1,0 +1,190 @@
+{
+  "run_id": "holdout-v0.1:single_agent:pp-h-008:r1:20260913T131952825016Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-008",
+  "selected_sources": [
+    "behavior",
+    "change"
+  ],
+  "used_steps": 4,
+  "input_tokens": 2025,
+  "output_tokens": 1489,
+  "estimated_cost_usd": "0.03788",
+  "latency_ms": 26529,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-008",
+    "anomaly_summary": "Android v4.2 发布后的回滚前群体中，上传成功率为 0.48，低于比较期的 0.91（相对下降约 47.3%）；回滚后为 0.90，接近比较值 0.91。该时序模式支持上传客户端变更与异常相关，但发布和回滚均不是随机对照，不能确认因果关系，也不能排除同期变化或回滚前后群体差异。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "android"
+        ]
+      },
+      {
+        "name": "app_version",
+        "values": [
+          "4.2"
+        ]
+      },
+      {
+        "name": "time_window",
+        "values": [
+          "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+        ]
+      },
+      {
+        "name": "population",
+        "values": [
+          "before_rollback"
+        ]
+      },
+      {
+        "name": "module",
+        "values": [
+          "upload client/component"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "v4.2 上传客户端变更可能导致 Android 上传成功率下降；发布后下降且组件回滚后恢复的时间顺序与该假设一致，但不足以确认因果。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:release:108",
+          "behavior:early:108",
+          "change:rollback:108",
+          "behavior:late:108"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少按日期或发布前后更细粒度的指标序列，无法验证变化是否紧邻发布和回滚。",
+          "缺少失败原因、错误码、网络状态、设备型号及 Android 版本分层。",
+          "缺少未暴露于 v4.2 的同期 Android 对照组。",
+          "缺少回滚前后样本量、用户构成及统计不确定性。",
+          "没有证据确认上传结果是否严格二元互补，因此不能由成功率直接量化失败率增幅。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "同期服务端、网络环境或用户构成变化也可能造成回滚前成功率下降，并在回滚后恰好缓解；现有聚合证据无法将这些替代解释与客户端变更区分开。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "behavior:early:108",
+          "behavior:late:108"
+        ],
+        "contradicting_evidence_ids": [
+          "change:release:108",
+          "change:rollback:108"
+        ],
+        "information_gaps": [
+          "缺少服务端发布、事故和依赖可用性记录。",
+          "缺少地区、运营商、网络类型和设备分层。",
+          "缺少回滚之外同期变化的审计记录。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "2026-10-01，v4.2 上传客户端面向 Android 以 100% 暴露规则发布。[change:release:108]",
+      "观察窗口内，标记为回滚前的 Android 群体上传成功率为 0.48，比较值为 0.91，相对变化为 -0.47252747。[behavior:early:108]",
+      "2026-10-04，v4.2 上传组件被回滚。[change:rollback:108]",
+      "观察窗口内，标记为回滚后的 Android 群体上传成功率为 0.90，比较值为 0.91，相对变化为 -0.01098901。[behavior:late:108]",
+      "行为指标使用相同的 upload success/attempt 定义版本 v0.1，但覆盖的是不同的回滚前后用户群体。"
+    ],
+    "unknowns": [
+      "各指标的分子、分母计数及置信区间。",
+      "异常首次出现和恢复的精确时间。",
+      "回滚前后群体是否可比，以及是否存在用户重复或选择偏差。",
+      "受影响请求的具体错误类型与失败阶段。",
+      "其他平台、版本和地区是否出现同类异常。",
+      "服务端或基础设施是否有同期变化。",
+      "v4.2 上传客户端中可能关联异常的具体代码差异。"
+    ],
+    "validation_plan": {
+      "recommended_action": "创建待审批的问题草案：标题“Android v4.2 发布后上传成功率下降，组件回滚后恢复”；范围限定为 Android v4.2 上传客户端。正文应记录 0.48 对比 0.91、回滚后 0.90 的观察结果，并明确标注“时序关联，不代表已确认因果”。后续先审查 v4.2 上传组件代码差异、错误码和请求日志；如需重新发布，采用小流量受控灰度并设置自动回滚，不直接全量重放。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "android"
+          ]
+        },
+        {
+          "name": "app_version",
+          "values": [
+            "4.2"
+          ]
+        },
+        {
+          "name": "module",
+          "values": [
+            "upload client/component"
+          ]
+        },
+        {
+          "name": "initial_validation_population",
+          "values": [
+            "small controlled canary"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "upload_success_rate（使用与现有证据一致的 metric_definition_version v0.1）",
+        "按错误码划分的上传失败请求率",
+        "上传尝试数与成功数"
+      ],
+      "guardrail_metrics": [
+        "上传延迟",
+        "客户端崩溃率",
+        "重试次数与流量开销",
+        "服务端上传错误率"
+      ],
+      "risks": [
+        "重新暴露疑似变更可能再次降低上传成功率。",
+        "回滚前后群体不可比可能导致错误归因。",
+        "聚合成功率可能掩盖特定设备、网络或地区问题。"
+      ],
+      "stop_conditions": [
+        "灰度组上传成功率相对并行对照出现预设的统计显著下降。",
+        "出现新的高严重度上传错误码或客户端崩溃回归。",
+        "日志或指标定义不足以区分客户端与服务端影响。"
+      ],
+      "rollback_conditions": [
+        "灰度组上传成功率接近已观察到的 0.48 或明显偏离并行对照。",
+        "任一关键护栏指标超过团队预先批准的阈值。",
+        "确认存在数据丢失、不可恢复上传失败或用户内容完整性风险。"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-008",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-008",
+    "required_source_coverage": 0.6666666666666666,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 0.8,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

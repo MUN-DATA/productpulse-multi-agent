@@ -1,0 +1,194 @@
+{
+  "run_id": "holdout-v0.1:single_agent:pp-h-003:r3:20260913T132441953469Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-003",
+  "selected_sources": [
+    "feedback",
+    "change"
+  ],
+  "used_steps": 4,
+  "input_tokens": 1554,
+  "output_tokens": 1419,
+  "estimated_cost_usd": "0.034596",
+  "latency_ms": 22579,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-003",
+    "anomaly_summary": "现有证据不足以认定 v9.1 发布回归。唯一反馈对应的实际发生时间为 2026-09-26，早于 v9.1 在 2026-10-01 的发布，且反馈范围标注为 Android v9.0；“发布后集中采集”与“发布后发生”并不等价。当前也没有 delivery_issue_rate 的分时、分版本指标证据可验证异常是否存在。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "android"
+        ]
+      },
+      {
+        "name": "app_version_under_investigation",
+        "values": [
+          "9.1"
+        ]
+      },
+      {
+        "name": "metric",
+        "values": [
+          "delivery_issue_rate"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+        ]
+      },
+      {
+        "name": "comparison_window",
+        "values": [
+          "2026-09-24T00:00:00Z/2026-10-01T00:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "集中采集到的投诉可能主要反映延迟收集或延迟入库，而非 v9.1 发布后新增的配送问题。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "feedback:theme:103",
+          "change:release:103"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "仅有 1 条合成反馈，无法判断集中采集现象的总体时间分布。",
+          "缺少投诉发生时间、提交时间和入库时间的批量分布。",
+          "缺少 v9.1 发布前后 delivery_issue_rate 指标数据。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "v9.1 可能导致配送问题率上升，但当前证据不能支持该假设；现有唯一反馈在时间和版本上均不对齐，并构成反证。",
+        "confidence": "low",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [
+          "feedback:theme:103",
+          "change:release:103"
+        ],
+        "information_gaps": [
+          "缺少 Android v9.1 在观察窗口内的 delivery_issue_rate、样本量和基线对比。",
+          "缺少按版本、地区、设备和用户群拆分的指标。",
+          "缺少配送相关模块在 v9.1 中的具体变更记录。",
+          "缺少发布后实际发生且确认来自 v9.1 的投诉记录。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "该投诉可能属于 v9.0 或与客户端版本无关的既有配送问题。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "feedback:theme:103"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "单条反馈没有具体故障表现或配送链路归因信息。",
+          "没有 v9.0 与 v9.1 同期对照数据，无法区分版本因素与后台、物流或地区因素。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "唯一反馈记录的事件发生于 2026-09-26T09:00:00Z，范围为美国 Android v9.0，主题为 delivery；该记录于 2026-10-03 收集。",
+      "v9.1 Android 版本于 2026-10-01T00:00:00Z 以 100% 曝光规则发布。",
+      "反馈事件时间早于 v9.1 发布时间约五天，且反馈标注版本不是 v9.1。",
+      "所提供证据不包含 delivery_issue_rate 的观测值、基线值、样本量或显著性信息。"
+    ],
+    "unknowns": [
+      "观察窗口内是否确实发生 delivery_issue_rate 异常，以及异常幅度和持续时间。",
+      "发布后收集的其他投诉实际发生于何时、使用哪个应用版本。",
+      "v9.1 是否包含配送相关客户端或服务端变更。",
+      "v9.1 与 v9.0 在相同时间、地区和用户群中的配送问题率差异。",
+      "后台服务、物流供应商、地区或运营变化是否与投诉有关。"
+    ],
+    "validation_plan": {
+      "recommended_action": "保持只读诊断：按事件发生时间而非采集时间重建投诉序列，并获取 Android v9.1 与同期 v9.0 的 delivery_issue_rate、分母和置信区间；同时核对 v9.1 配送相关变更。若发布后 v9.1 相对同期对照出现明确且持续的增量，再提升发布回归假设的可信度。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "android"
+          ]
+        },
+        {
+          "name": "app_versions",
+          "values": [
+            "9.0",
+            "9.1"
+          ]
+        },
+        {
+          "name": "time_range",
+          "values": [
+            "2026-09-24T00:00:00Z/2026-10-08T00:00:00Z"
+          ]
+        },
+        {
+          "name": "dimensions",
+          "values": [
+            "event_time",
+            "collection_time",
+            "region",
+            "device",
+            "user_group"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "delivery_issue_rate by event time and app version",
+        "delivery complaint count and eligible-delivery denominator",
+        "v9.1 minus concurrent v9.0 rate difference with uncertainty interval"
+      ],
+      "guardrail_metrics": [
+        "delivery completion rate",
+        "order cancellation rate",
+        "support-contact rate",
+        "complaint ingestion delay"
+      ],
+      "risks": [
+        "版本采用可能与用户或地区特征相关，直接比较 v9.1 和 v9.0 会产生选择偏差。",
+        "低投诉量可能导致比率剧烈波动。",
+        "按采集时间分析会把历史事件错误归因到发布后。"
+      ],
+      "stop_conditions": [
+        "无法取得按实际发生时间和应用版本关联的数据。",
+        "delivery_issue_rate 缺少有效分母或版本字段质量不足，无法可靠比较。"
+      ],
+      "rollback_conditions": []
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-003",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-003",
+    "required_source_coverage": 0.6666666666666666,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 0.6666666666666666,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

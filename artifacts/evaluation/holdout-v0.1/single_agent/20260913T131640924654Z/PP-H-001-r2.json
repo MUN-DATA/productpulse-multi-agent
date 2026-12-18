@@ -1,0 +1,164 @@
+{
+  "run_id": "holdout-v0.1:single_agent:pp-h-001:r2:20260913T132019381611Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-001",
+  "selected_sources": [
+    "behavior",
+    "feedback"
+  ],
+  "used_steps": 4,
+  "input_tokens": 1812,
+  "output_tokens": 1084,
+  "estimated_cost_usd": "0.028928",
+  "latency_ms": 18614,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-001",
+    "anomaly_summary": "在请求范围 iOS v21 内，2026-10-01 至 2026-10-08 的登录成功率为 0.90，与对照期 0.90 持平，未显示当前版本异常。登录失败反馈及成功率下降均来自 iOS v19，不能归因于 v21 发布。",
+    "affected_scope": [
+      {
+        "name": "app_version",
+        "values": [
+          "19"
+        ]
+      },
+      {
+        "name": "platform",
+        "values": [
+          "ios"
+        ]
+      },
+      {
+        "name": "region",
+        "values": [
+          "US（仅反馈记录）"
+        ]
+      },
+      {
+        "name": "time",
+        "values": [
+          "行为指标：2026-10-01T00:00:00Z 至 2026-10-08T00:00:00Z",
+          "反馈：2026-10-02T09:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "登录问题可能局限于 iOS v19 等旧版本，而非请求核查的 iOS v21。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:legacy:101",
+          "feedback:theme:101",
+          "behavior:current:101"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "仅有一条 v19 用户反馈，无法判断影响面或具体失败机制。",
+          "缺少 v19 与 v21 的样本量、用户构成和登录错误码。",
+          "没有其他旧版本或地区的数据，无法确定问题是否仅限 v19 或美国。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "iOS v21 可能不存在总体登录成功率回退；现有旧版本反馈与当前版本指标属于不同人群。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:current:101",
+          "feedback:theme:101"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少 v21 样本量、置信区间及设备、地区、用户群分层，稳定的总体指标可能掩盖局部异常。",
+          "未提供 v21 用户反馈或错误日志。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "iOS v21 登录成功率在观察期为 0.90，对照期为 0.90，相对变化为 0。",
+      "iOS v19 登录成功率在观察期为 0.50，对照期为 0.90，相对变化约为 -44.44%。",
+      "现有登录主题反馈来自 iOS v19、美国，记录时间为 2026-10-02。",
+      "v19 行为数据和反馈均在请求的 v21 范围之外。"
+    ],
+    "unknowns": [
+      "各版本登录尝试量及统计不确定性。",
+      "v19 登录失败的错误类型、认证路径、设备和用户群分布。",
+      "v21 是否存在被总体成功率掩盖的地区、设备、账户类型或登录方式异常。",
+      "v19 下降是否始于 v21 发布时点，以及两者是否存在任何共同后端变更。",
+      "对照期的精确分版本明细及反馈基线。"
+    ],
+    "validation_plan": {
+      "recommended_action": "保持只读核查：按 app_version 分离监控，并补查 v19 与 v21 的登录尝试量、错误码、登录方式、设备和地区分层；在获得共同后端变更或时间序列证据前，不将旧版本问题归因于 v21 发布。",
+      "target_scope": [
+        {
+          "name": "app_version",
+          "values": [
+            "19",
+            "21"
+          ]
+        },
+        {
+          "name": "platform",
+          "values": [
+            "ios"
+          ]
+        },
+        {
+          "name": "time",
+          "values": [
+            "2026-09-24T00:00:00Z 至 2026-10-08T00:00:00Z"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "按版本划分的 login_success_rate",
+        "登录失败次数及错误码分布",
+        "登录尝试量"
+      ],
+      "guardrail_metrics": [
+        "v21 总体及分层 login_success_rate",
+        "认证服务错误率与延迟",
+        "其他 iOS 版本 login_success_rate"
+      ],
+      "risks": [
+        "总体指标可能掩盖小规模分群异常。",
+        "v19 样本量未知，观察到的降幅可能不稳定。",
+        "跨版本共用后端时，按客户端版本切分仍可能无法区分根因。"
+      ],
+      "stop_conditions": [
+        "确认 v21 各关键分层均无有意义回退，且反馈仅来自旧版本。",
+        "数据不足以进行可靠的版本或错误类型比较。"
+      ],
+      "rollback_conditions": []
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-001",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-001",
+    "required_source_coverage": 0.6666666666666666,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 0.6666666666666666,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

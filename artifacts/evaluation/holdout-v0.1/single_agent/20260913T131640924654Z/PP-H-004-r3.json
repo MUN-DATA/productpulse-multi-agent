@@ -1,0 +1,181 @@
+{
+  "run_id": "holdout-v0.1:single_agent:pp-h-004:r3:20260913T132504565145Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-004",
+  "selected_sources": [
+    "feedback",
+    "change"
+  ],
+  "used_steps": 4,
+  "input_tokens": 1139,
+  "output_tokens": 1330,
+  "estimated_cost_usd": "0.031156",
+  "latency_ms": 23189,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-004",
+    "anomaly_summary": "外部告警称移动端注册下降，但未提供任何证据；当前输入也不包含所称 Web 行为数据。无法验证异常是否存在、量化变化，或判断原因。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "ios",
+          "android"
+        ]
+      },
+      {
+        "name": "metric",
+        "values": [
+          "signup_completion_rate"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+        ]
+      },
+      {
+        "name": "comparison_window",
+        "values": [
+          "2026-09-24T00:00:00Z/2026-10-01T00:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "移动端注册完成率可能确有下降，但当前无移动端指标证据，无法确认异常或区分真实变化与告警误报。",
+        "confidence": "low",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "iOS 与 Android 在观察期和对比期的 signup_completion_rate、分母、分子及统计不确定性",
+          "外部告警的来源、阈值、时间范围、平台划分和原始数据"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "若 Web 注册完成率同期下降，跨平台共同依赖（如注册后端或身份验证服务）可能相关；但当前没有 Web 或后端证据支持该推断。",
+        "confidence": "low",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "Web 同期 signup_completion_rate 及漏斗步骤数据",
+          "注册 API、身份验证、验证码和第三方服务的错误率与延迟",
+          "同期发布、配置和实验变更"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "移动端特有因素（如应用版本、操作系统、商店渠道或客户端埋点）可能造成真实下降或测量偏差，但现有证据无法区分这些替代解释。",
+        "confidence": "low",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "按 iOS/Android、应用版本、OS 版本、地区和渠道细分的漏斗数据",
+          "移动端埋点完整性、事件模式和数据管道健康状态",
+          "移动端版本发布与配置变更记录"
+        ]
+      }
+    ],
+    "known_facts": [
+      "任务指定指标为 signup_completion_rate。",
+      "观察期为 2026-10-01T00:00:00Z 至 2026-10-08T00:00:00Z，对比期为 2026-09-24T00:00:00Z 至 2026-10-01T00:00:00Z。",
+      "请求范围包含 web、ios 和 android。",
+      "请求为只读诊断（diagnose_only）。",
+      "证据列表为空，因此没有可引用的 evidence_id。"
+    ],
+    "unknowns": [
+      "移动端注册完成率是否实际下降以及降幅、基线和显著性",
+      "所谓现有 Web 行为数据的具体内容；本次输入未附带该数据",
+      "异常影响的是 iOS、Android 还是二者，以及具体版本、地区、渠道和用户群",
+      "注册漏斗中发生变化的具体步骤",
+      "是否存在同期发布、实验、配置、依赖服务故障或数据质量问题",
+      "Web 表现能否代表移动端；目前缺少人口、平台、模块和指标口径对齐证据"
+    ],
+    "validation_plan": {
+      "recommended_action": "保持只读；补充并核对移动端与 Web 在同一指标口径、时间窗口和注册漏斗下的数据，先验证告警，再按平台、版本、OS、地区和渠道定位变化，并检查埋点及后端健康状况。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "web",
+            "ios",
+            "android"
+          ]
+        },
+        {
+          "name": "time_window",
+          "values": [
+            "2026-09-24T00:00:00Z/2026-10-08T00:00:00Z"
+          ]
+        },
+        {
+          "name": "breakdown",
+          "values": [
+            "app_version",
+            "os_version",
+            "region",
+            "acquisition_channel",
+            "signup_funnel_step"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "signup_completion_rate",
+        "signup_started_count",
+        "signup_completed_count",
+        "step-level funnel conversion rate"
+      ],
+      "guardrail_metrics": [
+        "event ingestion volume and completeness",
+        "registration API error rate",
+        "registration API latency",
+        "authentication/verification failure rate",
+        "sample size and confidence intervals"
+      ],
+      "risks": [
+        "仅用 Web 数据外推移动端会产生平台错配结论",
+        "口径、时区、归因窗口或埋点变化可能制造伪异常",
+        "聚合指标可能掩盖特定版本或渠道问题",
+        "样本量不足可能导致随机波动被误判为异常"
+      ],
+      "stop_conditions": [
+        "若无法取得 iOS 和 Android 的同口径指标、分子与分母，则停止根因判断并维持证据不足结论",
+        "若告警时间窗或指标定义无法与任务窗口对齐，则不比较变化",
+        "若发现数据管道或埋点不完整，则暂停产品行为归因"
+      ],
+      "rollback_conditions": []
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-004",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-004",
+    "required_source_coverage": 0.0,
+    "unexpected_source_rate": 1.0,
+    "required_evidence_coverage": 0.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

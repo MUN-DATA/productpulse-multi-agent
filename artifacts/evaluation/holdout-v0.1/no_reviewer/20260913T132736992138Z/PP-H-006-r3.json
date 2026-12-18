@@ -1,0 +1,189 @@
+{
+  "run_id": "holdout-v0.1:no_reviewer:pp-h-006:r3:20260913T133438752189Z",
+  "approach": "no_reviewer",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-no-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-006",
+  "selected_sources": [
+    "behavior",
+    "feedback"
+  ],
+  "used_steps": 1,
+  "input_tokens": 1450,
+  "output_tokens": 1105,
+  "estimated_cost_usd": "0.0279",
+  "latency_ms": 19189,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-006",
+    "anomaly_summary": "总体企业 Web 导出成功率保持在 96%，但 tenant_a 的导出成功率从对照期的 95% 降至观察期的 20%（相对下降约 78.9%）。现有证据表明影响可能集中于单一企业租户，而非企业用户整体；重复客服工单不能用于推断受影响用户规模。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "web"
+        ]
+      },
+      {
+        "name": "user_group",
+        "values": [
+          "tenant_a"
+        ]
+      },
+      {
+        "name": "region",
+        "values": [
+          "US（仅用户反馈记录）"
+        ]
+      },
+      {
+        "name": "time_window",
+        "values": [
+          "2026-10-01T00:00:00Z至2026-10-08T00:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "存在 tenant_a 特定的导出异常，未显著影响企业 Web 总体指标。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "behavior:tenant:106",
+          "behavior:overall:106"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少 tenant_a 内受影响用户数、导出尝试量和失败错误分布。",
+          "缺少其他租户的分租户指标，无法完全排除更多小范围异常。",
+          "缺少配置、数据特征及服务依赖信息，不能确认根因。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "大量客服工单主要由同一请求者针对同一事件重复提交，因此工单数量夸大了独立用户影响范围。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "feedback:theme:106"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少去重后的完整工单数量及唯一请求者统计。",
+          "无法确认该请求者是否代表 tenant_a 内更多未报障用户。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "异常可能局限于美国区域。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "feedback:theme:106"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "区域信息仅来自反馈记录，行为指标未按区域拆分。",
+          "缺少 tenant_a 在其他区域的导出成功率。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "企业 Web 总体导出成功率在观察期和对照期均为 96%。",
+      "tenant_a 的导出成功率由对照期 95% 降至观察期 20%。",
+      "反馈主题为导出，记录平台为 Web、区域为美国。",
+      "反馈证据说明大量工单来自同一请求者和同一事件的重复提交。",
+      "现有行为证据明确指出一个租户受影响，而广泛人群保持稳定。"
+    ],
+    "unknowns": [
+      "tenant_a 的失败导出次数、独立受影响用户数及业务影响程度。",
+      "异常开始的精确时间及观察期内的趋势。",
+      "具体失败类型、错误码、请求特征和后端服务状态。",
+      "tenant_a 是否存在独有配置、权限、数据规模或导出格式。",
+      "其他企业租户是否存在被总体指标掩盖的较小异常。",
+      "美国是否是真实影响边界，还是仅为报障者所在地。"
+    ],
+    "validation_plan": {
+      "recommended_action": "按租户、区域和错误类型拆分导出尝试与成功率，优先核查 tenant_a，并对客服工单按请求者和事件去重；当前仅诊断，不进行产品或配置变更。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "web"
+          ]
+        },
+        {
+          "name": "user_group",
+          "values": [
+            "tenant_a",
+            "其他enterprise租户"
+          ]
+        },
+        {
+          "name": "region",
+          "values": [
+            "US",
+            "其他可用区域"
+          ]
+        },
+        {
+          "name": "time_window",
+          "values": [
+            "2026-09-24T00:00:00Z至2026-10-08T00:00:00Z"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "tenant_a 导出成功率及失败次数",
+        "tenant_a 独立受影响用户数",
+        "按租户拆分的导出成功率",
+        "按错误码或失败阶段拆分的失败率",
+        "去重后的独立反馈事件数"
+      ],
+      "guardrail_metrics": [
+        "企业 Web 总体导出成功率",
+        "其他企业租户的导出成功率",
+        "导出尝试量与完成时延"
+      ],
+      "risks": [
+        "聚合指标可能掩盖其他低流量租户异常。",
+        "重复工单可能导致影响范围被高估。",
+        "仅凭反馈区域可能错误限定地域范围。",
+        "在根因未知时实施变更可能影响当前稳定的广泛用户群。"
+      ],
+      "stop_conditions": [
+        "若行为数据无法可靠关联租户、用户或错误类型，则停止范围细化并先修复可观测性。",
+        "若工单无法按请求者和事件去重，则不以工单数量估算受影响用户数。"
+      ],
+      "rollback_conditions": [
+        "本次建议为只读诊断，不涉及需回滚的变更。",
+        "若后续验证性变更导致企业总体或其他租户导出成功率下降，应立即回滚。"
+      ]
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-006",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-006",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

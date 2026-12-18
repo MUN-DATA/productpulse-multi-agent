@@ -1,0 +1,112 @@
+{
+  "results": {
+    "mlx-data/train": {
+      "count": 768,
+      "prefix_mismatch": 768,
+      "truncated": 0,
+      "missing_complete_label": 0,
+      "training_prefix_errors": 0,
+      "inference_prefill_not_training_prefix": 0,
+      "max_tokens": 469
+    },
+    "mlx-data/valid": {
+      "count": 192,
+      "prefix_mismatch": 192,
+      "truncated": 0,
+      "missing_complete_label": 0,
+      "training_prefix_errors": 0,
+      "inference_prefill_not_training_prefix": 0,
+      "max_tokens": 466
+    },
+    "mlx-data-v2/train": {
+      "count": 1024,
+      "prefix_mismatch": 1024,
+      "truncated": 0,
+      "missing_complete_label": 0,
+      "training_prefix_errors": 0,
+      "inference_prefill_not_training_prefix": 0,
+      "max_tokens": 395
+    },
+    "mlx-data-v2/valid": {
+      "count": 288,
+      "prefix_mismatch": 288,
+      "truncated": 0,
+      "missing_complete_label": 0,
+      "training_prefix_errors": 0,
+      "inference_prefill_not_training_prefix": 0,
+      "max_tokens": 392
+    },
+    "mlx-data-v3/train": {
+      "count": 512,
+      "prefix_mismatch": 512,
+      "truncated": 0,
+      "missing_complete_label": 0,
+      "training_prefix_errors": 0,
+      "inference_prefill_not_training_prefix": 0,
+      "max_tokens": 395
+    },
+    "mlx-data-v3/valid": {
+      "count": 288,
+      "prefix_mismatch": 288,
+      "truncated": 0,
+      "missing_complete_label": 0,
+      "training_prefix_errors": 0,
+      "inference_prefill_not_training_prefix": 0,
+      "max_tokens": 392
+    },
+    "mlx-data-v4/train": {
+      "count": 384,
+      "prefix_mismatch": 384,
+      "truncated": 0,
+      "missing_complete_label": 0,
+      "training_prefix_errors": 0,
+      "inference_prefill_not_training_prefix": 0,
+      "max_tokens": 396
+    },
+    "mlx-data-v4/valid": {
+      "count": 192,
+      "prefix_mismatch": 192,
+      "truncated": 0,
+      "missing_complete_label": 0,
+      "training_prefix_errors": 0,
+      "inference_prefill_not_training_prefix": 0,
+      "max_tokens": 392
+    },
+    "mlx-data-v5/train": {
+      "count": 384,
+      "prefix_mismatch": 384,
+      "truncated": 0,
+      "missing_complete_label": 0,
+      "training_prefix_errors": 0,
+      "inference_prefill_not_training_prefix": 0,
+      "max_tokens": 399
+    },
+    "mlx-data-v5/valid": {
+      "count": 192,
+      "prefix_mismatch": 192,
+      "truncated": 0,
+      "missing_complete_label": 0,
+      "training_prefix_errors": 0,
+      "inference_prefill_not_training_prefix": 0,
+      "max_tokens": 392
+    }
+  },
+  "files_sha256": {
+    "experiments/evidence_relation_classifier/outputs/mlx-data/train.jsonl": "eb27265631f0afe5b91ad2e77871480ceae5dcba5a5eaa402a5db2559f975ce5",
+    "experiments/evidence_relation_classifier/outputs/mlx-data-v4/train.jsonl": "27f37f707d2521dc49d7ae87cbf0ad5759c0db91cc1af4265e71f28238b5ed4e",
+    "experiments/evidence_relation_classifier/outputs/mlx-data-v3/train.jsonl": "d193a58e90e252306558350f1633c14fae2d9e5fa060e23420b2ddf8bc36b4e9",
+    "experiments/evidence_relation_classifier/outputs/mlx-data-v2/train.jsonl": "28bd3c80ee5e133c9ec976f979ec51e816e69682d82df6449a39b66db43c5d8b",
+    "experiments/evidence_relation_classifier/outputs/mlx-data-v5/train.jsonl": "1abe5e894f06dddcff25480b9aa062d4f5a855e5ab6d9f26beeec0ef41169aae",
+    "experiments/evidence_relation_classifier/outputs/mlx-data/valid.jsonl": "21ef56780d2c264aa37b1015b75e2f95140867489d91ed94fb192c139903b0a0",
+    "experiments/evidence_relation_classifier/outputs/mlx-data-v4/valid.jsonl": "2b566535cda882b26300c224682e05d86004ad79d46f3fbc7b44924dc8f7e72d",
+    "experiments/evidence_relation_classifier/outputs/mlx-data-v3/valid.jsonl": "4bdff28409f0836851d6326a2053aa13adb1b18052830e5a3cf768cb793169b4",
+    "experiments/evidence_relation_classifier/outputs/mlx-data-v2/valid.jsonl": "4bdff28409f0836851d6326a2053aa13adb1b18052830e5a3cf768cb793169b4",
+    "experiments/evidence_relation_classifier/outputs/mlx-data-v5/valid.jsonl": "2b566535cda882b26300c224682e05d86004ad79d46f3fbc7b44924dc8f7e72d",
+    "experiments/evidence_relation_classifier/productpulse_ft/audit_tokens.py": "cfe864aa1f7ac6b67a263ea9839d1e7c5d5d616396a05a87a17304fb3a4a1c66",
+    ".model-cache/qwen3-1.7b-mlx-4bit/tokenizer_config.json": "5aa5069e1b0c0d623ce38e0df387e506b843e5c4d612a36d2e79e46a400e6450",
+    ".venv-ft/lib/python3.13/site-packages/mlx_lm/tuner/datasets.py": "2615729b2f25dd3ac9c2a7e88c0f541dbb68b52919f5672581b8104659180fe3",
+    ".venv-ft/lib/python3.13/site-packages/mlx_lm/tuner/trainer.py": "19e36d0ad5c5111a2c277f5d116fcb02eb52da9d05a37cdabf68270ffd5755a0"
+  },
+  "records": 4224,
+  "scope": "current exports only; not retrospective proof of historical training inputs"
+}

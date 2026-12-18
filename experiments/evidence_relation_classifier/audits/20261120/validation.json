@@ -1,0 +1,14 @@
+{
+  "targeted_command": ".venv/bin/pytest -q tests/test_ft_run_record.py tests/test_ft_credibility_audit.py tests/test_evidence_relation_classifier_experiment.py",
+  "targeted_passed": 19,
+  "full_command": ".venv/bin/pytest --tb=short",
+  "full_passed": 158,
+  "full_failed": 112,
+  "full_failure_categories": [
+    "PostgreSQL 127.0.0.1:5432 connection refused, including dependent process recovery tests",
+    "PP-H2 executable dependency missing from frozen hashes"
+  ],
+  "sandbox_first_attempt": "PostgreSQL connection prohibited; retried outside sandbox",
+  "full_log": "/tmp/productpulse-20261120-pytest.log",
+  "frozen_holdout_assets_changed": false
+}

@@ -1,0 +1,1023 @@
+{
+  "scope": "runtime schema metadata and PP-G-001 only; synthetic",
+  "model_calls": 0,
+  "connection": {
+    "database": "productpulse_dev",
+    "role": "productpulse_runtime_reader",
+    "read_only": "on"
+  },
+  "runtime_columns": [
+    {
+      "table_name": "agent_runs",
+      "column_name": "run_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "investigation_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "approach",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "status",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "model_name",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "prompt_version",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "max_steps",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "max_input_tokens",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "max_output_tokens",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "max_cost_usd",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "used_steps",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "input_tokens",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "output_tokens",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "estimated_cost_usd",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "started_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "completed_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "latency_ms",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "selected_sources",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "output",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "error_type",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "error_message",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "is_dry_run",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "step_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "run_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "step_index",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "step_kind",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "step_name",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "status",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "started_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "completed_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "latency_ms",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "input_summary",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "output_summary",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "input_tokens",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "output_tokens",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "estimated_cost_usd",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "error_type",
+      "data_type": "text"
+    },
+    {
+      "table_name": "agent_steps",
+      "column_name": "error_message",
+      "data_type": "text"
+    },
+    {
+      "table_name": "approval_decisions",
+      "column_name": "decision_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "approval_decisions",
+      "column_name": "thread_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "approval_decisions",
+      "column_name": "investigation_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "approval_decisions",
+      "column_name": "requested_action",
+      "data_type": "text"
+    },
+    {
+      "table_name": "approval_decisions",
+      "column_name": "approved",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "approval_decisions",
+      "column_name": "reason",
+      "data_type": "text"
+    },
+    {
+      "table_name": "approval_decisions",
+      "column_name": "preview_hash",
+      "data_type": "text"
+    },
+    {
+      "table_name": "approval_decisions",
+      "column_name": "artifact_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "approval_decisions",
+      "column_name": "decided_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "spec_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "data_snapshot_version",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "analysis_kind",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "metric_key",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "numerator_event",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "denominator_event",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "funnel_from",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "funnel_to",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "observed_filters",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "comparison_filters",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "output_scope",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "limitations",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "is_synthetic",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "behavior_analysis_specs",
+      "column_name": "comparison_numerator_event",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "observation_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "analysis_kind",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "metric_key",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "observed_start",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "observed_end",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "comparison_start",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "comparison_end",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "numerator",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "denominator",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "comparison_numerator",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "comparison_denominator",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "metric_value",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "comparison_value",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "delta_absolute",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "delta_relative",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "funnel_from",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "funnel_to",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "segment",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "data_snapshot_version",
+      "data_type": "text"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "limitations",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "is_synthetic",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "behavior_observations",
+      "column_name": "collected_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "change_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "change_type",
+      "data_type": "text"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "module",
+      "data_type": "text"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "deployed_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "effective_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "platforms",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "app_versions",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "regions",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "exposure_rule",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "rollback_available",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "summary",
+      "data_type": "text"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "data_snapshot_version",
+      "data_type": "text"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "limitations",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "is_synthetic",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "change_records",
+      "column_name": "collected_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "evidence",
+      "column_name": "evidence_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "evidence",
+      "column_name": "investigation_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "evidence",
+      "column_name": "source_type",
+      "data_type": "text"
+    },
+    {
+      "table_name": "evidence",
+      "column_name": "source_record_ids",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "evidence",
+      "column_name": "observed_start",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "evidence",
+      "column_name": "observed_end",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "evidence",
+      "column_name": "collected_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "evidence",
+      "column_name": "scope",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "evidence",
+      "column_name": "summary",
+      "data_type": "text"
+    },
+    {
+      "table_name": "evidence",
+      "column_name": "evidence_kind",
+      "data_type": "text"
+    },
+    {
+      "table_name": "evidence",
+      "column_name": "provenance",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "evidence",
+      "column_name": "limitations",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "evidence",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "feedback_items",
+      "column_name": "feedback_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "feedback_items",
+      "column_name": "observed_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "feedback_items",
+      "column_name": "collected_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "feedback_items",
+      "column_name": "app_version",
+      "data_type": "text"
+    },
+    {
+      "table_name": "feedback_items",
+      "column_name": "platform",
+      "data_type": "text"
+    },
+    {
+      "table_name": "feedback_items",
+      "column_name": "region",
+      "data_type": "text"
+    },
+    {
+      "table_name": "feedback_items",
+      "column_name": "feedback_text",
+      "data_type": "text"
+    },
+    {
+      "table_name": "feedback_items",
+      "column_name": "topic",
+      "data_type": "text"
+    },
+    {
+      "table_name": "feedback_items",
+      "column_name": "dedup_group",
+      "data_type": "text"
+    },
+    {
+      "table_name": "feedback_items",
+      "column_name": "data_snapshot_version",
+      "data_type": "text"
+    },
+    {
+      "table_name": "feedback_items",
+      "column_name": "limitations",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "feedback_items",
+      "column_name": "is_synthetic",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "feedback_items",
+      "column_name": "requester_key",
+      "data_type": "text"
+    },
+    {
+      "table_name": "follow_up_requests",
+      "column_name": "follow_up_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "follow_up_requests",
+      "column_name": "investigation_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "follow_up_requests",
+      "column_name": "gap_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "follow_up_requests",
+      "column_name": "source_type",
+      "data_type": "text"
+    },
+    {
+      "table_name": "follow_up_requests",
+      "column_name": "request_summary",
+      "data_type": "text"
+    },
+    {
+      "table_name": "follow_up_requests",
+      "column_name": "request_parameters",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "follow_up_requests",
+      "column_name": "status",
+      "data_type": "text"
+    },
+    {
+      "table_name": "follow_up_requests",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "follow_up_requests",
+      "column_name": "completed_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "information_gaps",
+      "column_name": "gap_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "information_gaps",
+      "column_name": "investigation_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "information_gaps",
+      "column_name": "description",
+      "data_type": "text"
+    },
+    {
+      "table_name": "information_gaps",
+      "column_name": "required_source_type",
+      "data_type": "text"
+    },
+    {
+      "table_name": "information_gaps",
+      "column_name": "required_fields",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "information_gaps",
+      "column_name": "blocks_requested_action",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "information_gaps",
+      "column_name": "status",
+      "data_type": "text"
+    },
+    {
+      "table_name": "information_gaps",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "information_gaps",
+      "column_name": "resolved_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "investigation_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "query",
+      "data_type": "text"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "metric_key",
+      "data_type": "text"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "observation_start",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "observation_end",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "comparison_start",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "comparison_end",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "requested_scope",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "release_hint",
+      "data_type": "text"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "requested_action",
+      "data_type": "text"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "data_snapshot_version",
+      "data_type": "text"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "is_synthetic",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "investigations",
+      "column_name": "task_kind",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mock_artifacts",
+      "column_name": "artifact_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mock_artifacts",
+      "column_name": "idempotency_key",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mock_artifacts",
+      "column_name": "investigation_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mock_artifacts",
+      "column_name": "artifact_type",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mock_artifacts",
+      "column_name": "payload",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "mock_artifacts",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "opportunity_candidates",
+      "column_name": "candidate_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "opportunity_candidates",
+      "column_name": "investigation_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "opportunity_candidates",
+      "column_name": "title",
+      "data_type": "text"
+    },
+    {
+      "table_name": "opportunity_candidates",
+      "column_name": "problem_statement",
+      "data_type": "text"
+    },
+    {
+      "table_name": "opportunity_candidates",
+      "column_name": "feedback_evidence_ids",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "opportunity_candidates",
+      "column_name": "primary_behavior_evidence_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "opportunity_candidates",
+      "column_name": "behavior_evidence_ids",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "opportunity_candidates",
+      "column_name": "change_evidence_ids",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "opportunity_candidates",
+      "column_name": "evidence_gaps",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "opportunity_candidates",
+      "column_name": "eligible_sessions_if_no_behavior",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "opportunity_candidates",
+      "column_name": "data_snapshot_version",
+      "data_type": "text"
+    },
+    {
+      "table_name": "opportunity_candidates",
+      "column_name": "is_synthetic",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "product_events",
+      "column_name": "event_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "product_events",
+      "column_name": "user_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "product_events",
+      "column_name": "session_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "product_events",
+      "column_name": "event_name",
+      "data_type": "text"
+    },
+    {
+      "table_name": "product_events",
+      "column_name": "occurred_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "product_events",
+      "column_name": "app_version",
+      "data_type": "text"
+    },
+    {
+      "table_name": "product_events",
+      "column_name": "platform",
+      "data_type": "text"
+    },
+    {
+      "table_name": "product_events",
+      "column_name": "region",
+      "data_type": "text"
+    },
+    {
+      "table_name": "product_events",
+      "column_name": "os_version",
+      "data_type": "text"
+    },
+    {
+      "table_name": "product_events",
+      "column_name": "user_group",
+      "data_type": "text"
+    },
+    {
+      "table_name": "product_events",
+      "column_name": "properties",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "product_events",
+      "column_name": "data_snapshot_version",
+      "data_type": "text"
+    },
+    {
+      "table_name": "product_events",
+      "column_name": "is_synthetic",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "release_risk_inputs",
+      "column_name": "release_candidate_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "release_risk_inputs",
+      "column_name": "investigation_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "release_risk_inputs",
+      "column_name": "target_metrics",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "release_risk_inputs",
+      "column_name": "guardrail_metrics",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "release_risk_inputs",
+      "column_name": "monitoring_signals",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "release_risk_inputs",
+      "column_name": "rollback_conditions",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "release_risk_inputs",
+      "column_name": "rollout_percentage",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "release_risk_inputs",
+      "column_name": "unresolved_blocking_risks",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "release_risk_inputs",
+      "column_name": "behavior_evidence_ids",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "release_risk_inputs",
+      "column_name": "feedback_evidence_ids",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "release_risk_inputs",
+      "column_name": "change_evidence_ids",
+      "data_type": "ARRAY"
+    },
+    {
+      "table_name": "release_risk_inputs",
+      "column_name": "data_snapshot_version",
+      "data_type": "text"
+    },
+    {
+      "table_name": "release_risk_inputs",
+      "column_name": "is_synthetic",
+      "data_type": "boolean"
+    }
+  ],
+  "feedback_items": {
+    "records": 5,
+    "all_synthetic": true
+  },
+  "change_records": {
+    "records": 2,
+    "all_synthetic": true
+  },
+  "product_events": {
+    "records": 81970,
+    "all_synthetic": true
+  }
+}

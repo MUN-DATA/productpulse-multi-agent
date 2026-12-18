@@ -17,6 +17,7 @@ htmlcov/
 
 # Virtual environments and builds
 .venv/
+.venv-ft/
 venv/
 env/
 build/
@@ -30,6 +31,8 @@ models/cache/
 data/model_cache/
 *.onnx
 *.safetensors
+experiments/evidence_relation_classifier/outputs/
+experiments/evidence_relation_classifier/adapters/
 
 # Local evaluation outputs and temporary artifacts
 data/evaluation/tmp/
@@ -44,3 +47,12 @@ eval-results.local.*
 .idea/
 .vscode/
 *.swp
+
+# Personal job application materials and generated local documents
+/artifacts/resume/
+/output/
+/tmp/
+/docs/RESUME_APPLICATION.zh-CN.md
+/docs/RESUME_DRAFT.zh-CN.md
+/scripts/build_ai_platform_resume.py
+/tools/build_zuoyebang_resume.py

@@ -1,0 +1,30 @@
+{
+  "dataset": "synthetic PP-G-001 development case",
+  "model_calls": 0,
+  "result": {
+    "observation": {
+      "investigation_id": "investigation:pp-g-001",
+      "binding": {
+        "source_id": "productpulse:runtime:change_records",
+        "record_id": "change:flag:001",
+        "snapshot": "synthetic-v0.1-pp-g-001",
+        "payload_sha256": "dac390abc7e0d24d746b7ef2269b68a1e5103629c7a5a6b9b00401e3ba7bc803"
+      },
+      "observed_at": "2026-11-24T07:49:25.658859Z",
+      "database_role": "productpulse_runtime_reader",
+      "canonicalization": "postgres-jsonb-text-utf8-v1",
+      "external_source_authenticated": null,
+      "source_authoritative": null
+    },
+    "preflight": {
+      "receipt_id": null,
+      "authenticated": null,
+      "authoritative": null,
+      "eligible_for_verification": false,
+      "reasons": [
+        "missing_receipt"
+      ],
+      "changes_approval": false
+    }
+  }
+}

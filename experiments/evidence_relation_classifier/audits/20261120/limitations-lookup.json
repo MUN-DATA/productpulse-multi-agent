@@ -1,0 +1,8 @@
+{
+  "method": "train-only lookup of exact limitations string, evaluated on development only",
+  "dev_pairs": 192,
+  "known": 192,
+  "correct": 192,
+  "accuracy": 1.0,
+  "interpretation": "a dataset shortcut is available; this does not prove the model uses only that shortcut"
+}

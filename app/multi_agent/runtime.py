@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Callable
 
 from app.config import Settings
 from app.models.evidence import SourceType
@@ -27,25 +27,50 @@ class NoAdditionalEvidenceFollowUpExecutor:
         return []
 
 
+class _ObservedTool:
+    def __init__(self, tool, source: SourceType, observer) -> None:
+        self.tool, self.source, self.observer = tool, source, observer
+
+    def investigate(self, investigation_id):
+        self.observer({"kind": "tool", "status": "started", "source": self.source.value})
+        evidence = self.tool.investigate(investigation_id)
+        self.observer(
+            {
+                "kind": "tool",
+                "status": "completed",
+                "source": self.source.value,
+                "evidence_ids": [item.evidence_id for item in evidence],
+            }
+        )
+        return evidence
+
+
 def build_default_investigation_graph(
     settings: Settings,
     *,
     checkpointer: Any | None = None,
+    event_observer: Callable[[dict], None] | None = None,
 ):
     """Wire the Phase 3 graph with least-privilege, source-specific tools."""
 
+    def observed(tool, source):
+        return _ObservedTool(tool, source, event_observer) if event_observer else tool
+
     agents = {
         SourceType.behavior: make_behavior_agent(
-            BehaviorTool(BehaviorRepository(settings))
+            observed(BehaviorTool(BehaviorRepository(settings)), SourceType.behavior)
         ),
         SourceType.feedback: make_feedback_agent(
-            FeedbackTool(FeedbackRepository(settings))
+            observed(FeedbackTool(FeedbackRepository(settings)), SourceType.feedback)
         ),
-        SourceType.change: make_change_agent(ChangeTool(ChangeRepository(settings))),
+        SourceType.change: make_change_agent(
+            observed(ChangeTool(ChangeRepository(settings)), SourceType.change)
+        ),
     }
     return build_investigation_graph(
         repository=InvestigationRepository(settings),
         coordinator=CoordinatorPolicy(),
         agents=agents,
         checkpointer=checkpointer,
+        event_observer=event_observer,
     )

@@ -1,0 +1,133 @@
+{
+  "status": "development_gate_failed",
+  "base_model": "Qwen/Qwen3-0.6B",
+  "base_model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "method": "MLX-LM 4-bit QLoRA",
+  "dataset": "PP-FT-D/dev",
+  "test_model_runs": 0,
+  "results": {
+    "few_shot_v1": {
+      "macro_f1": 0.24879679144385025,
+      "structured_output_valid_rate": 1.0,
+      "contradict_recall": 0.0,
+      "scope_gap_recall": 0.0
+    },
+    "epoch1": {
+      "macro_f1": 0.2886710239651416,
+      "structured_output_valid_rate": 1.0,
+      "contradict_recall": 0.0,
+      "scope_gap_recall": 0.0
+    },
+    "epoch2": {
+      "macro_f1": 0.7382067090035384,
+      "structured_output_valid_rate": 1.0,
+      "contradict_recall": 0.4166666666666667,
+      "scope_gap_recall": 0.6666666666666666
+    },
+    "epoch3": {
+      "macro_f1": 0.8576107113607114,
+      "structured_output_valid_rate": 1.0,
+      "contradict_recall": 0.5625,
+      "scope_gap_recall": 0.9375
+    },
+    "rejected_boundary_remediation": {
+      "macro_f1": 0.7607142857142857,
+      "structured_output_valid_rate": 1.0,
+      "contradict_recall": 1.0,
+      "scope_gap_recall": 0.75,
+      "irrelevant_recall": 0.3333333333333333
+    }
+  },
+  "paired_hardcase_v0_2": {
+    "status": "development_gate_failed",
+    "base_train_samples": 768,
+    "hard_train_samples": 256,
+    "base_dev_samples": 192,
+    "hard_dev_samples": 96,
+    "pp_ft_t_read": false,
+    "pp_h2_read": false,
+    "results": {
+      "epoch1": {
+        "base_dev_macro_f1": 0.33842494714587734,
+        "base_dev_contradict_recall": 0.6666666666666666,
+        "base_dev_scope_gap_recall": 0.0,
+        "hard_dev_macro_f1": 0.20298422217462697,
+        "hard_dev_contradict_recall": 0.7916666666666666,
+        "hard_dev_scope_gap_recall": 0.0
+      },
+      "epoch2": {
+        "base_dev_macro_f1": 0.42764490125585175,
+        "base_dev_contradict_recall": 0.10416666666666667,
+        "base_dev_scope_gap_recall": 0.20833333333333334,
+        "hard_dev_macro_f1": 0.29917328434277585,
+        "hard_dev_contradict_recall": 0.5,
+        "hard_dev_scope_gap_recall": 0.0
+      },
+      "epoch3": {
+        "base_dev_macro_f1": 0.3644008839417253,
+        "base_dev_contradict_recall": 0.0,
+        "base_dev_scope_gap_recall": 0.3333333333333333,
+        "hard_dev_macro_f1": 0.4583333333333333,
+        "hard_dev_contradict_recall": 0.5,
+        "hard_dev_scope_gap_recall": 0.0,
+        "final_train_loss": 0.005,
+        "final_combined_dev_loss": 0.17
+      }
+    },
+    "selected_checkpoint": null,
+    "decision": "Reject all v0.2 checkpoints; do not run PP-FT-T or integrate into Runtime."
+  },
+  "qwen3_1_7b_development": {
+    "status": "development_gate_failed",
+    "method": "MLX-LM 4-bit QLoRA, rank 8",
+    "peak_memory_gb": 11.452,
+    "pp_ft_t_model_runs": 0,
+    "pp_h2_assets_read": false,
+    "results": {
+      "few_shot_base_dev": {
+        "macro_f1": 0.6171271203160414,
+        "contradict_recall": 0.0,
+        "scope_gap_recall": 0.9791666666666666
+      },
+      "v1_curriculum": {
+        "base_dev_macro_f1": 0.8730078767955471,
+        "base_dev_contradict_recall": 0.875,
+        "base_dev_scope_gap_recall": 1.0,
+        "hard_dev_macro_f1": 0.7152664120749227,
+        "hard_dev_contradict_recall": 0.5,
+        "hard_dev_scope_gap_recall": 1.0
+      },
+      "rejected_boundary_prompt": {
+        "hard_dev_macro_f1": 0.44142785319255906,
+        "hard_dev_contradict_recall": 0.3333333333333333,
+        "hard_dev_scope_gap_recall": 1.0,
+        "hard_dev_irrelevant_recall": 0.0
+      },
+      "v2_narrow_remediation": {
+        "base_dev_macro_f1": 0.9844735145407038,
+        "base_dev_contradict_recall": 1.0,
+        "base_dev_scope_gap_recall": 1.0,
+        "hard_dev_macro_f1": 0.7488656987295825,
+        "hard_dev_contradict_recall": 0.5,
+        "hard_dev_scope_gap_recall": 1.0
+      },
+      "v3_final_remediation": {
+        "base_dev_macro_f1": 0.9158623984710941,
+        "base_dev_contradict_recall": 0.7916666666666666,
+        "base_dev_scope_gap_recall": 1.0,
+        "hard_dev_macro_f1": 0.8128092667566351,
+        "hard_dev_contradict_recall": 0.7916666666666666,
+        "hard_dev_scope_gap_recall": 1.0
+      }
+    },
+    "selected_checkpoint": null,
+    "decision": "Stop development tuning; redesign as a hierarchical task on a new development set."
+  },
+  "promotion_gate": {
+    "contradict_recall_min": 0.85,
+    "scope_gap_recall_min": 0.85,
+    "structured_output_valid_rate_min": 0.99,
+    "passed": false
+  },
+  "decision": "Do not run adapted-model PP-FT-T or integrate into Runtime."
+}

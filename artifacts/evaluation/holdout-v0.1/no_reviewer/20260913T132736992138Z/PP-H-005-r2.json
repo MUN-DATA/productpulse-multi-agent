@@ -1,0 +1,206 @@
+{
+  "run_id": "holdout-v0.1:no_reviewer:pp-h-005:r2:20260913T133109249486Z",
+  "approach": "no_reviewer",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-no-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-005",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 1,
+  "input_tokens": 2058,
+  "output_tokens": 1476,
+  "estimated_cost_usd": "0.037752",
+  "latency_ms": 25337,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-005",
+    "anomaly_summary": "2026-10-01至2026-10-08，法国 Web 端存在两个需要区分的问题：按固定口径计算的地址确认成功率从0.82降至0.55（相对下降32.93%），表明并非只有测量口径变化；同时，已报告的结账完成率从0.75降至0.52，但其跨周期分子定义发生变化，降幅不可直接用于衡量真实产品影响。法国地址验证文案变更与下降同期发生，但现有证据仅支持关联，不能确认因果。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "web"
+        ]
+      },
+      {
+        "name": "region",
+        "values": [
+          "FR"
+        ]
+      },
+      {
+        "name": "observation_period",
+        "values": [
+          "2026-10-01T00:00:00Z至2026-10-08T00:00:00Z"
+        ]
+      },
+      {
+        "name": "funnel_area",
+        "values": [
+          "address confirmation",
+          "checkout completion"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1-product-copy",
+        "statement": "法国 Web 端地址验证文案变更可能降低了地址确认成功率，并进一步影响结账漏斗；目前仅为时间和范围上的关联，需通过受控回滚验证。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:fixed:105",
+          "feedback:theme:105",
+          "change:copy:105",
+          "behavior:nonfr:105"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少文案变更前后按曝光用户划分的地址确认数据",
+          "缺少失败原因、验证错误码及地址字段级数据",
+          "缺少受控回滚或实验结果",
+          "缺少样本量、统计显著性和流量构成信息"
+        ]
+      },
+      {
+        "hypothesis_id": "H2-measurement-migration",
+        "statement": "同期指标口径迁移可能造成已报告结账完成率跨周期不可比，并解释其中一部分表观变化，但不能解释固定口径下法国地址确认率的下降。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "behavior:reported:105",
+          "change:metric:105"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:fixed:105"
+        ],
+        "information_gaps": [
+          "缺少新旧指标定义的完整差异说明",
+          "缺少同一周期内新旧口径并行计算结果",
+          "缺少口径迁移对报告值影响的定量拆分"
+        ]
+      },
+      {
+        "hypothesis_id": "H3-fr-localized-product-issue",
+        "statement": "异常更可能包含法国 Web 端本地化的真实产品问题，而非全局结账系统退化，因为德国固定口径指标保持稳定且法国出现地址主题反馈；具体产品根因仍未确定。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:fixed:105",
+          "behavior:nonfr:105",
+          "feedback:theme:105"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "仅提供德国作为非法国对照，缺少其他地区数据",
+          "缺少浏览器、设备、流量来源及用户群切片",
+          "缺少前后端错误率、延迟和第三方地址服务状态"
+        ]
+      }
+    ],
+    "known_facts": [
+      "法国 Web 端固定口径地址确认成功率由0.82降至0.55，相对下降32.93%。",
+      "德国 Web 端对应固定口径指标维持0.82，无变化。",
+      "法国 Web 端已报告结账完成率由0.75降至0.52，但跨周期分子定义发生变化。",
+      "法国地址验证文案于2026-10-01发生变更，适用范围为fr-FR Web。",
+      "结账指标定义迁移与异常观察窗口起点同期发生。",
+      "存在一条法国 Web 地址主题用户反馈，但该反馈不能判定指标口径或根因。"
+    ],
+    "unknowns": [
+      "法国固定口径下降的样本量、置信区间与统计显著性",
+      "文案变更的实际曝光率及其与失败用户的对应关系",
+      "指标迁移对已报告结账完成率下降的具体贡献",
+      "地址确认下降是否传导至固定口径结账完成率",
+      "是否存在同时发生的代码、服务、浏览器或第三方依赖变化",
+      "回滚文案能否恢复地址确认率"
+    ],
+    "validation_plan": {
+      "recommended_action": "创建一个问题草案，并明确拆分为“测量口径问题”和“潜在产品问题”两个工作流：先对新旧结账指标进行同窗并行回算；同时仅在法国 Web 端对地址验证文案执行小流量受控回滚或A/B验证，不应基于现有证据直接认定文案变更为根因。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "web"
+          ]
+        },
+        {
+          "name": "region",
+          "values": [
+            "FR"
+          ]
+        },
+        {
+          "name": "locale",
+          "values": [
+            "fr-FR"
+          ]
+        },
+        {
+          "name": "control_scope",
+          "values": [
+            "FR未回滚流量",
+            "DE Web基线"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "固定口径地址确认成功率",
+        "固定口径结账完成率",
+        "新旧结账指标同窗差值",
+        "地址验证失败率及错误类型分布"
+      ],
+      "guardrail_metrics": [
+        "结账尝试量",
+        "地址确认步骤放弃率",
+        "页面错误率",
+        "页面延迟",
+        "其他地区固定口径地址确认成功率",
+        "客服或用户地址主题反馈量"
+      ],
+      "risks": [
+        "回滚文案可能重新引入原文案对应的合规、准确性或用户体验问题",
+        "流量分配或用户构成变化可能混淆回滚结果",
+        "继续使用跨周期不一致口径可能夸大或掩盖产品影响",
+        "单一德国对照可能不足以排除区域外共同因素"
+      ],
+      "stop_conditions": [
+        "实验或回滚期间出现显著错误率、延迟或结账失败恶化",
+        "发现文案回滚存在合规或地址准确性风险",
+        "样本量或曝光记录不足以支持可解释比较",
+        "新旧指标管道无法实现同窗一致分母和事件映射"
+      ],
+      "rollback_conditions": [
+        "回滚组固定口径地址确认成功率未改善或进一步恶化",
+        "固定口径结账完成率或关键护栏指标显著恶化",
+        "确认异常主要来自其他产品或基础设施因素，而非文案变更"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-005",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-005",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

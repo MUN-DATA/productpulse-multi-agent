@@ -1,0 +1,194 @@
+{
+  "run_id": "holdout-v0.1:single_agent:pp-h-006:r2:20260913T132221836520Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-006",
+  "selected_sources": [
+    "behavior",
+    "feedback"
+  ],
+  "used_steps": 4,
+  "input_tokens": 1822,
+  "output_tokens": 1457,
+  "estimated_cost_usd": "0.036428",
+  "latency_ms": 22997,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-006",
+    "anomaly_summary": "2026-10-01至2026-10-08期间，web端企业用户总体导出成功率保持在96%，但tenant_a的导出成功率由对比期的95%降至20%。现有证据支持影响集中于单一租户，而非企业客户整体；重复客服工单不能视为多个独立客户受影响。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "web"
+        ]
+      },
+      {
+        "name": "user_group_or_tenant",
+        "values": [
+          "tenant_a"
+        ]
+      },
+      {
+        "name": "metric",
+        "values": [
+          "export_success_rate"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "可能存在仅影响tenant_a的租户级导出故障或配置问题；该假设与租户成功率显著下降及企业总体指标稳定相符，但现有证据无法区分配置、数据特征、权限或后端处理等替代原因。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:tenant:106",
+          "behavior:overall:106"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少tenant_a的导出尝试数、失败数和置信区间。",
+          "缺少失败错误码、日志、导出类型、数据规模及用户权限信息。",
+          "缺少其他租户的分布数据，无法排除更多小范围租户异常。",
+          "没有发布或配置变更信息可用于时间对齐。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "大量工单可能主要是同一请求者针对同一事件的重复提交，因此工单量夸大了受影响用户或客户的广度。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "feedback:theme:106"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少唯一请求者、唯一事件和唯一受影响用户的去重明细。",
+          "反馈证据仅覆盖约一分钟，不能代表完整观察期。",
+          "缺少工单与tenant_a失败导出尝试之间的直接关联。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "企业用户整体发生广泛导出退化的可能性较低，因为观察期总体成功率与对比期均为96%；但聚合稳定可能掩盖租户级问题。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:overall:106"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:tenant:106"
+        ],
+        "information_gaps": [
+          "缺少总体及各租户的流量权重。",
+          "缺少企业租户级成功率分位数和异常租户数量。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "web端enterprise总体导出成功率在观察期和对比期均为0.96，相对变化为0。[behavior:overall:106]",
+      "tenant_a导出成功率在观察期为0.20，对比期为0.95，相对下降约78.95%。[behavior:tenant:106]",
+      "反馈数据包含导出主题记录，并标注为同一请求者、同一事件的重复反馈；该证据不支持将工单数量解释为多个独立客户受影响。[feedback:theme:106]",
+      "总体行为证据明确提示聚合稳定仍可能隐藏单租户问题。[behavior:overall:106]"
+    ],
+    "unknowns": [
+      "tenant_a是否属于总体enterprise口径中的同一统计人口。",
+      "tenant_a观察期与对比期的导出尝试量及统计显著性。",
+      "失败是否集中于特定报表、文件格式、数据规模、权限、地区或时间段。",
+      "除tenant_a之外是否还有其他租户发生类似下降。",
+      "重复工单的准确数量与去重后的独立受影响用户数。",
+      "异常起始时间及其与发布、配置或依赖变更的关系。"
+    ],
+    "validation_plan": {
+      "recommended_action": "执行只读验证：按租户、小时、导出类型、错误码和文件规模分解观察期与对比期的成功率及尝试量；对反馈按请求者和事件去重，并将工单与失败尝试关联。当前不实施产品或配置变更。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "web"
+          ]
+        },
+        {
+          "name": "population",
+          "values": [
+            "enterprise",
+            "tenant_a",
+            "other enterprise tenants"
+          ]
+        },
+        {
+          "name": "time_windows",
+          "values": [
+            "2026-09-24T00:00:00Z/2026-10-01T00:00:00Z",
+            "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+          ]
+        },
+        {
+          "name": "dimensions",
+          "values": [
+            "tenant",
+            "hour",
+            "export_type",
+            "error_code",
+            "file_size",
+            "requester",
+            "incident"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "tenant-level export_success_rate",
+        "export attempts and failures by tenant",
+        "number of affected tenants",
+        "deduplicated affected users and incidents"
+      ],
+      "guardrail_metrics": [
+        "overall enterprise export_success_rate",
+        "export latency",
+        "export attempt volume"
+      ],
+      "risks": [
+        "低流量租户可能产生不稳定的成功率估计。",
+        "聚合指标可能继续掩盖租户级异常。",
+        "工单与遥测缺少共同标识时可能无法可靠关联。"
+      ],
+      "stop_conditions": [
+        "若缺少分母、错误码或租户关联字段，停止根因归因并保留为证据不足。",
+        "若tenant_a样本量不足以支持稳定比较，不提升假设置信度。"
+      ],
+      "rollback_conditions": []
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-006",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-006",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

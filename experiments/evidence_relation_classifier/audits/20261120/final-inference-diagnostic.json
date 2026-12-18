@@ -1,0 +1,874 @@
+{
+  "actual_calls": 183,
+  "arms": {
+    "base/flat": {
+      "calls": 40,
+      "pooled": {
+        "abstained_count": 0,
+        "confusion_matrix": {
+          "contradict": {
+            "contradict": 0,
+            "irrelevant": 5,
+            "scope_gap": 4,
+            "support": 1
+          },
+          "irrelevant": {
+            "contradict": 0,
+            "irrelevant": 3,
+            "scope_gap": 7,
+            "support": 0
+          },
+          "scope_gap": {
+            "contradict": 0,
+            "irrelevant": 0,
+            "scope_gap": 10,
+            "support": 0
+          },
+          "support": {
+            "contradict": 0,
+            "irrelevant": 2,
+            "scope_gap": 4,
+            "support": 4
+          }
+        },
+        "coverage": 1.0,
+        "covered_accuracy": 0.425,
+        "covered_count": 40,
+        "invalid_count": 0,
+        "latency_ms": {
+          "count": 40,
+          "p50": 774.7922705020756,
+          "p95": 790.497496171156
+        },
+        "macro_f1": 0.3511904761904762,
+        "missing_prediction_count": 0,
+        "per_class": {
+          "contradict": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 10
+          },
+          "irrelevant": {
+            "f1": 0.3,
+            "precision": 0.3,
+            "recall": 0.3,
+            "support": 10
+          },
+          "scope_gap": {
+            "f1": 0.5714285714285715,
+            "precision": 0.4,
+            "recall": 1.0,
+            "support": 10
+          },
+          "support": {
+            "f1": 0.5333333333333333,
+            "precision": 0.8,
+            "recall": 0.4,
+            "support": 10
+          }
+        },
+        "sample_count": 40,
+        "structured_output_valid_rate": 1.0
+      },
+      "screen_pass": false,
+      "splits": {
+        "dev": {
+          "abstained_count": 0,
+          "confusion_matrix": {
+            "contradict": {
+              "contradict": 0,
+              "irrelevant": 5,
+              "scope_gap": 1,
+              "support": 0
+            },
+            "irrelevant": {
+              "contradict": 0,
+              "irrelevant": 1,
+              "scope_gap": 5,
+              "support": 0
+            },
+            "scope_gap": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 6,
+              "support": 0
+            },
+            "support": {
+              "contradict": 0,
+              "irrelevant": 1,
+              "scope_gap": 2,
+              "support": 3
+            }
+          },
+          "coverage": 1.0,
+          "covered_accuracy": 0.4166666666666667,
+          "covered_count": 24,
+          "invalid_count": 0,
+          "latency_ms": {
+            "count": 24,
+            "p50": 777.6795000536367,
+            "p95": 802.1547625830863
+          },
+          "macro_f1": 0.3551282051282051,
+          "missing_prediction_count": 0,
+          "per_class": {
+            "contradict": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6
+            },
+            "irrelevant": {
+              "f1": 0.15384615384615383,
+              "precision": 0.14285714285714285,
+              "recall": 0.16666666666666666,
+              "support": 6
+            },
+            "scope_gap": {
+              "f1": 0.6,
+              "precision": 0.42857142857142855,
+              "recall": 1.0,
+              "support": 6
+            },
+            "support": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "support": 6
+            }
+          },
+          "sample_count": 24,
+          "structured_output_valid_rate": 1.0
+        },
+        "hard_dev": {
+          "abstained_count": 0,
+          "confusion_matrix": {
+            "contradict": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 3,
+              "support": 1
+            },
+            "irrelevant": {
+              "contradict": 0,
+              "irrelevant": 2,
+              "scope_gap": 2,
+              "support": 0
+            },
+            "scope_gap": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 4,
+              "support": 0
+            },
+            "support": {
+              "contradict": 0,
+              "irrelevant": 1,
+              "scope_gap": 2,
+              "support": 1
+            }
+          },
+          "coverage": 1.0,
+          "covered_accuracy": 0.4375,
+          "covered_count": 16,
+          "invalid_count": 0,
+          "latency_ms": {
+            "count": 16,
+            "p50": 769.9817499960773,
+            "p95": 781.7888851859607
+          },
+          "macro_f1": 0.3595238095238095,
+          "missing_prediction_count": 0,
+          "per_class": {
+            "contradict": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "irrelevant": {
+              "f1": 0.5714285714285715,
+              "precision": 0.6666666666666666,
+              "recall": 0.5,
+              "support": 4
+            },
+            "scope_gap": {
+              "f1": 0.5333333333333333,
+              "precision": 0.36363636363636365,
+              "recall": 1.0,
+              "support": 4
+            },
+            "support": {
+              "f1": 0.3333333333333333,
+              "precision": 0.5,
+              "recall": 0.25,
+              "support": 4
+            }
+          },
+          "sample_count": 16,
+          "structured_output_valid_rate": 1.0
+        }
+      }
+    },
+    "base/staged": {
+      "calls": 63,
+      "pooled": {
+        "abstained_count": 4,
+        "confusion_matrix": {
+          "contradict": {
+            "contradict": 5,
+            "irrelevant": 0,
+            "scope_gap": 0,
+            "support": 4
+          },
+          "irrelevant": {
+            "contradict": 0,
+            "irrelevant": 2,
+            "scope_gap": 5,
+            "support": 3
+          },
+          "scope_gap": {
+            "contradict": 0,
+            "irrelevant": 0,
+            "scope_gap": 7,
+            "support": 0
+          },
+          "support": {
+            "contradict": 1,
+            "irrelevant": 0,
+            "scope_gap": 0,
+            "support": 9
+          }
+        },
+        "coverage": 0.9,
+        "covered_accuracy": 0.6388888888888888,
+        "covered_count": 36,
+        "invalid_count": 0,
+        "latency_ms": {
+          "count": 40,
+          "p50": 1505.964708456304,
+          "p95": 1586.5783229004592
+        },
+        "macro_f1": 0.5717511655011656,
+        "missing_prediction_count": 0,
+        "per_class": {
+          "contradict": {
+            "f1": 0.625,
+            "precision": 0.8333333333333334,
+            "recall": 0.5,
+            "support": 10
+          },
+          "irrelevant": {
+            "f1": 0.33333333333333337,
+            "precision": 1.0,
+            "recall": 0.2,
+            "support": 10
+          },
+          "scope_gap": {
+            "f1": 0.6363636363636365,
+            "precision": 0.5833333333333334,
+            "recall": 0.7,
+            "support": 10
+          },
+          "support": {
+            "f1": 0.6923076923076923,
+            "precision": 0.5625,
+            "recall": 0.9,
+            "support": 10
+          }
+        },
+        "sample_count": 40,
+        "structured_output_valid_rate": 0.9
+      },
+      "screen_pass": false,
+      "splits": {
+        "dev": {
+          "abstained_count": 3,
+          "confusion_matrix": {
+            "contradict": {
+              "contradict": 2,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 3
+            },
+            "irrelevant": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 3,
+              "support": 3
+            },
+            "scope_gap": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 4,
+              "support": 0
+            },
+            "support": {
+              "contradict": 1,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 5
+            }
+          },
+          "coverage": 0.875,
+          "covered_accuracy": 0.5238095238095238,
+          "covered_count": 21,
+          "invalid_count": 0,
+          "latency_ms": {
+            "count": 24,
+            "p50": 1510.0772084551863,
+            "p95": 1593.2127704843879
+          },
+          "macro_f1": 0.4120160884866767,
+          "missing_prediction_count": 0,
+          "per_class": {
+            "contradict": {
+              "f1": 0.4444444444444444,
+              "precision": 0.6666666666666666,
+              "recall": 0.3333333333333333,
+              "support": 6
+            },
+            "irrelevant": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6
+            },
+            "scope_gap": {
+              "f1": 0.6153846153846153,
+              "precision": 0.5714285714285714,
+              "recall": 0.6666666666666666,
+              "support": 6
+            },
+            "support": {
+              "f1": 0.5882352941176471,
+              "precision": 0.45454545454545453,
+              "recall": 0.8333333333333334,
+              "support": 6
+            }
+          },
+          "sample_count": 24,
+          "structured_output_valid_rate": 0.875
+        },
+        "hard_dev": {
+          "abstained_count": 1,
+          "confusion_matrix": {
+            "contradict": {
+              "contradict": 3,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 1
+            },
+            "irrelevant": {
+              "contradict": 0,
+              "irrelevant": 2,
+              "scope_gap": 2,
+              "support": 0
+            },
+            "scope_gap": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 3,
+              "support": 0
+            },
+            "support": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 4
+            }
+          },
+          "coverage": 0.9375,
+          "covered_accuracy": 0.8,
+          "covered_count": 15,
+          "invalid_count": 0,
+          "latency_ms": {
+            "count": 16,
+            "p50": 1260.4695415357128,
+            "p95": 1560.7019062153995
+          },
+          "macro_f1": 0.7698412698412698,
+          "missing_prediction_count": 0,
+          "per_class": {
+            "contradict": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "support": 4
+            },
+            "irrelevant": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "support": 4
+            },
+            "scope_gap": {
+              "f1": 0.6666666666666665,
+              "precision": 0.6,
+              "recall": 0.75,
+              "support": 4
+            },
+            "support": {
+              "f1": 0.888888888888889,
+              "precision": 0.8,
+              "recall": 1.0,
+              "support": 4
+            }
+          },
+          "sample_count": 16,
+          "structured_output_valid_rate": 0.9375
+        }
+      }
+    },
+    "lora/flat": {
+      "calls": 40,
+      "pooled": {
+        "abstained_count": 0,
+        "confusion_matrix": {
+          "contradict": {
+            "contradict": 10,
+            "irrelevant": 0,
+            "scope_gap": 0,
+            "support": 0
+          },
+          "irrelevant": {
+            "contradict": 0,
+            "irrelevant": 6,
+            "scope_gap": 4,
+            "support": 0
+          },
+          "scope_gap": {
+            "contradict": 0,
+            "irrelevant": 0,
+            "scope_gap": 10,
+            "support": 0
+          },
+          "support": {
+            "contradict": 4,
+            "irrelevant": 0,
+            "scope_gap": 0,
+            "support": 6
+          }
+        },
+        "coverage": 1.0,
+        "covered_accuracy": 0.8,
+        "covered_count": 40,
+        "invalid_count": 0,
+        "latency_ms": {
+          "count": 40,
+          "p50": 920.6036875257269,
+          "p95": 972.3569042282178
+        },
+        "macro_f1": 0.7916666666666665,
+        "missing_prediction_count": 0,
+        "per_class": {
+          "contradict": {
+            "f1": 0.8333333333333333,
+            "precision": 0.7142857142857143,
+            "recall": 1.0,
+            "support": 10
+          },
+          "irrelevant": {
+            "f1": 0.7499999999999999,
+            "precision": 1.0,
+            "recall": 0.6,
+            "support": 10
+          },
+          "scope_gap": {
+            "f1": 0.8333333333333333,
+            "precision": 0.7142857142857143,
+            "recall": 1.0,
+            "support": 10
+          },
+          "support": {
+            "f1": 0.7499999999999999,
+            "precision": 1.0,
+            "recall": 0.6,
+            "support": 10
+          }
+        },
+        "sample_count": 40,
+        "structured_output_valid_rate": 1.0
+      },
+      "screen_pass": false,
+      "splits": {
+        "dev": {
+          "abstained_count": 0,
+          "confusion_matrix": {
+            "contradict": {
+              "contradict": 6,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 0
+            },
+            "irrelevant": {
+              "contradict": 0,
+              "irrelevant": 4,
+              "scope_gap": 2,
+              "support": 0
+            },
+            "scope_gap": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 6,
+              "support": 0
+            },
+            "support": {
+              "contradict": 2,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 4
+            }
+          },
+          "coverage": 1.0,
+          "covered_accuracy": 0.8333333333333334,
+          "covered_count": 24,
+          "invalid_count": 0,
+          "latency_ms": {
+            "count": 24,
+            "p50": 919.316916493699,
+            "p95": 980.1113705383614
+          },
+          "macro_f1": 0.8285714285714285,
+          "missing_prediction_count": 0,
+          "per_class": {
+            "contradict": {
+              "f1": 0.8571428571428571,
+              "precision": 0.75,
+              "recall": 1.0,
+              "support": 6
+            },
+            "irrelevant": {
+              "f1": 0.8,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "support": 6
+            },
+            "scope_gap": {
+              "f1": 0.8571428571428571,
+              "precision": 0.75,
+              "recall": 1.0,
+              "support": 6
+            },
+            "support": {
+              "f1": 0.8,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "support": 6
+            }
+          },
+          "sample_count": 24,
+          "structured_output_valid_rate": 1.0
+        },
+        "hard_dev": {
+          "abstained_count": 0,
+          "confusion_matrix": {
+            "contradict": {
+              "contradict": 4,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 0
+            },
+            "irrelevant": {
+              "contradict": 0,
+              "irrelevant": 2,
+              "scope_gap": 2,
+              "support": 0
+            },
+            "scope_gap": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 4,
+              "support": 0
+            },
+            "support": {
+              "contradict": 2,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 2
+            }
+          },
+          "coverage": 1.0,
+          "covered_accuracy": 0.75,
+          "covered_count": 16,
+          "invalid_count": 0,
+          "latency_ms": {
+            "count": 16,
+            "p50": 922.6202294230461,
+            "p95": 956.6088957653847
+          },
+          "macro_f1": 0.7333333333333334,
+          "missing_prediction_count": 0,
+          "per_class": {
+            "contradict": {
+              "f1": 0.8,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "support": 4
+            },
+            "irrelevant": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "support": 4
+            },
+            "scope_gap": {
+              "f1": 0.8,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "support": 4
+            },
+            "support": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "support": 4
+            }
+          },
+          "sample_count": 16,
+          "structured_output_valid_rate": 1.0
+        }
+      }
+    },
+    "lora/staged": {
+      "calls": 40,
+      "pooled": {
+        "abstained_count": 39,
+        "confusion_matrix": {
+          "contradict": {
+            "contradict": 0,
+            "irrelevant": 0,
+            "scope_gap": 1,
+            "support": 0
+          },
+          "irrelevant": {
+            "contradict": 0,
+            "irrelevant": 0,
+            "scope_gap": 0,
+            "support": 0
+          },
+          "scope_gap": {
+            "contradict": 0,
+            "irrelevant": 0,
+            "scope_gap": 0,
+            "support": 0
+          },
+          "support": {
+            "contradict": 0,
+            "irrelevant": 0,
+            "scope_gap": 0,
+            "support": 0
+          }
+        },
+        "coverage": 0.025,
+        "covered_accuracy": 0.0,
+        "covered_count": 1,
+        "invalid_count": 0,
+        "latency_ms": {
+          "count": 40,
+          "p50": 1454.2142919963226,
+          "p95": 1623.3504228817765
+        },
+        "macro_f1": 0.0,
+        "missing_prediction_count": 0,
+        "per_class": {
+          "contradict": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 10
+          },
+          "irrelevant": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 10
+          },
+          "scope_gap": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 10
+          },
+          "support": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 10
+          }
+        },
+        "sample_count": 40,
+        "structured_output_valid_rate": 0.025
+      },
+      "screen_pass": false,
+      "splits": {
+        "dev": {
+          "abstained_count": 24,
+          "confusion_matrix": {
+            "contradict": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 0
+            },
+            "irrelevant": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 0
+            },
+            "scope_gap": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 0
+            },
+            "support": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 0
+            }
+          },
+          "coverage": 0.0,
+          "covered_accuracy": 0.0,
+          "covered_count": 0,
+          "invalid_count": 0,
+          "latency_ms": {
+            "count": 24,
+            "p50": 1361.5954790147953,
+            "p95": 1485.2629811619408
+          },
+          "macro_f1": 0.0,
+          "missing_prediction_count": 0,
+          "per_class": {
+            "contradict": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6
+            },
+            "irrelevant": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6
+            },
+            "scope_gap": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6
+            },
+            "support": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6
+            }
+          },
+          "sample_count": 24,
+          "structured_output_valid_rate": 0.0
+        },
+        "hard_dev": {
+          "abstained_count": 15,
+          "confusion_matrix": {
+            "contradict": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 1,
+              "support": 0
+            },
+            "irrelevant": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 0
+            },
+            "scope_gap": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 0
+            },
+            "support": {
+              "contradict": 0,
+              "irrelevant": 0,
+              "scope_gap": 0,
+              "support": 0
+            }
+          },
+          "coverage": 0.0625,
+          "covered_accuracy": 0.0,
+          "covered_count": 1,
+          "invalid_count": 0,
+          "latency_ms": {
+            "count": 16,
+            "p50": 1545.4187290160917,
+            "p95": 1644.1992184554692
+          },
+          "macro_f1": 0.0,
+          "missing_prediction_count": 0,
+          "per_class": {
+            "contradict": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "irrelevant": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "scope_gap": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "support": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            }
+          },
+          "sample_count": 16,
+          "structured_output_valid_rate": 0.0625
+        }
+      }
+    }
+  },
+  "decision": "defer_tuning",
+  "paid_api_calls": 0,
+  "plan_sha256": "ed7f8d6b7deffaebe0d231f1ab39f97451cf2628bdae2064ea47f8ca6df254e2",
+  "test_promoted": false,
+  "evidence_hashes": {
+    "outputs/final-inference-diagnostic-20261120/plan.json": "ed7f8d6b7deffaebe0d231f1ab39f97451cf2628bdae2064ea47f8ca6df254e2",
+    "outputs/final-inference-diagnostic-20261120/report.json": "e529d4468ec26ca5859b3a316ae649f1fb9665b3783cbd5538a7b16033fc117e",
+    "outputs/final-inference-diagnostic-20261120/lora-flat.jsonl": "5f700d30b7a138cc5217026ca3e88118163a578e43f870fe96793e7038e6bb77",
+    "outputs/final-inference-diagnostic-20261120/lora-staged.jsonl": "981fdce483e125ab4a199ef570d7bc5791f2be71b9976c15874196035a7458d6",
+    "outputs/final-inference-diagnostic-20261120/base-flat.jsonl": "ebeb41c8a80078ec60907add42404c23a36602134bee99cbbfca0f501735e9e9",
+    "outputs/final-inference-diagnostic-20261120/base-staged.jsonl": "9c89dfb3e33db5cc6e22b8c54cae88b479d89a31a46570b4913b84fe1897af10",
+    "outputs/final-inference-diagnostic-20261120/calls.jsonl": "b589dda939699793bbbc2dda77da905a657dae2f9484c3685da9e29f51a2e03e",
+    "outputs/final-inference-diagnostic-20261120/lora-flat.jsonl.run/completed.json": "6e39b9460640532939fa7659e1c35ed27c1d263fd706871529018317e59d7b2c",
+    "outputs/final-inference-diagnostic-20261120/lora-flat.jsonl.run/manifest.json": "3a9c329d84b8b8968b721d2e07af2a10113795ecbc114168dbec5990817a6716",
+    "outputs/final-inference-diagnostic-20261120/lora-staged.jsonl.run/completed.json": "23db3e2879c17ac823844c32f13baeb19ad466876025dc6c59a2eb05cdf56031",
+    "outputs/final-inference-diagnostic-20261120/lora-staged.jsonl.run/manifest.json": "036f85aa364d06df4c080d40aa892c489f0ff9b327d61d0226197cce793a7f58",
+    "outputs/final-inference-diagnostic-20261120/base-flat.jsonl.run/completed.json": "8f9b1c81c94837fb654bcb3f31e4cd66f2d168a0bc2f10ce14777843793c0c5c",
+    "outputs/final-inference-diagnostic-20261120/base-flat.jsonl.run/manifest.json": "d5f825a1ff42af80de530c0f66a4bbf30bc4f25a714dd14c3a011deea4825d7e",
+    "outputs/final-inference-diagnostic-20261120/calls.jsonl.run/completed.json": "584b72e7cb0657450d907081dbbbb743254751d2a3c5e48a80daa44e5626e1a2",
+    "outputs/final-inference-diagnostic-20261120/calls.jsonl.run/manifest.json": "91694c9bd340d25ab53751120e565085de92ae078e945bbfd52fcfb2b824e7c3",
+    "outputs/final-inference-diagnostic-20261120/base-staged.jsonl.run/completed.json": "977cb390c68d957b0c752f1e5b104c2dd521673bed6193596f6db5c2796df0e3",
+    "outputs/final-inference-diagnostic-20261120/base-staged.jsonl.run/manifest.json": "c205ab4918e9f3a3fd27189eacbe271bdc14ab570f473925eaf8bbe9120d604c"
+  },
+  "interpretation": {
+    "decision": "Deferred: further tuning and runtime classifier integration",
+    "routing_failure": "LoRA staged emitted invalid route output for 39/40 cases; zero F1 is not a pure semantic score",
+    "scope": "40 reused development pairs from 4 families, not independent holdout",
+    "next": "retain training/audit artifacts and move to portfolio delivery; no automatic extra training"
+  }
+}

@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 from app.models.investigation import RequestedAction
 
-APPROVAL_POLICY_VERSION = "deterministic-approval-v0.1"
+APPROVAL_POLICY_VERSION = "deterministic-approval-v0.2"
 
 
 @dataclass(frozen=True)
@@ -19,6 +19,7 @@ def decide_approval(
     *,
     action_ready: bool,
     has_blocking_gap: bool = False,
+    draft_complete: bool = False,
 ) -> ApprovalPolicyDecision:
     """Keep approval authority in deterministic code, never in model output.
 
@@ -41,6 +42,29 @@ def decide_approval(
         return ApprovalPolicyDecision(True, "mock_release_checklist_requires_owner_approval")
     if has_blocking_gap:
         return ApprovalPolicyDecision(False, "blocking_evidence_gap")
-    if not action_ready:
-        return ApprovalPolicyDecision(False, "experiment_draft_not_ready")
+    if not draft_complete:
+        return ApprovalPolicyDecision(False, "experiment_draft_incomplete")
     return ApprovalPolicyDecision(True, "mock_experiment_requires_owner_approval")
+
+
+def experiment_draft_is_complete(
+    *,
+    target_scope: list[object],
+    primary_metrics: list[str],
+    guardrail_metrics: list[str],
+    risks: list[str],
+    stop_conditions: list[str],
+    rollback_conditions: list[str],
+) -> bool:
+    """Check reviewable experiment structure without trusting model readiness."""
+
+    return all(
+        (
+            target_scope,
+            primary_metrics,
+            guardrail_metrics,
+            risks,
+            stop_conditions,
+            rollback_conditions,
+        )
+    )

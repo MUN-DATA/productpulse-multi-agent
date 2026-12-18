@@ -172,6 +172,15 @@ class PostgresWorkflowWriter:
         artifact_type = artifact_types[task.requested_action]
         artifact_id = None
         with workflow_write_connection(self._settings) as connection:
+            # Serialize decisions for one workflow thread before checking whether a
+            # decision already exists. Without this lock, two concurrent requests
+            # can both observe an empty row and race on the unique constraint. The
+            # lock is transaction-scoped and does not block decisions for other
+            # threads.
+            connection.execute(
+                "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
+                (thread_id,),
+            )
             existing = connection.execute(
                 """
                 SELECT approved, reason, preview_hash, artifact_id

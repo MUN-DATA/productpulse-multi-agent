@@ -1,0 +1,214 @@
+{
+  "run_id": "holdout-v0.1:single_agent:pp-h-005:r1:20260913T131825127650Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-005",
+  "selected_sources": [
+    "behavior",
+    "change"
+  ],
+  "used_steps": 4,
+  "input_tokens": 2244,
+  "output_tokens": 1781,
+  "estimated_cost_usd": "0.044596",
+  "latency_ms": 33005,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-005",
+    "anomaly_summary": "2026-10-01至2026-10-08，法国 Web 端结账完成率出现下降。报告口径指标从0.75降至0.52（相对下降30.67%），但跨期 numerator 定义发生变化，不能直接解释为纯产品退化。与此同时，固定口径的法国地址确认成功率从0.82降至0.55（相对下降32.93%），表明除测量变化外还存在局部产品问题的可能性。同期法国法语地址验证文案发生变更；目前仅能提出关联性假设，不能确认因果。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "web"
+        ]
+      },
+      {
+        "name": "region",
+        "values": [
+          "FR"
+        ]
+      },
+      {
+        "name": "observation_period",
+        "values": [
+          "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+        ]
+      },
+      {
+        "name": "comparison_period",
+        "values": [
+          "2026-09-24T00:00:00Z/2026-10-01T00:00:00Z"
+        ]
+      },
+      {
+        "name": "module",
+        "values": [
+          "checkout",
+          "address validation"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1-product-copy",
+        "statement": "法国法语地址验证文案变更可能降低了用户完成地址确认的成功率，并进一步影响结账完成；时间、平台、地区和模块范围均与固定口径下降对齐，但尚无回滚或受控实验，因此不能确认因果。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:fixed:105",
+          "change:copy:105",
+          "behavior:nonfr:105"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少文案变更的曝光量、地址确认步骤级漏斗及错误类型。",
+          "缺少新旧文案随机对照或回滚后的恢复数据。",
+          "缺少法国 Web 内未曝光用户或其他法语地区的对照数据。",
+          "未提供固定口径地址确认率与最终结账完成率之间的用户级衔接数据。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2-measurement-migration",
+        "statement": "结账指标口径迁移可能造成报告口径完成率的部分不可比或表观下降，但无法解释固定定义下法国地址确认率的同步下降，因此至多是并存的测量问题，而不是完整解释。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:reported:105",
+          "change:metric:105"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:fixed:105",
+          "behavior:nonfr:105"
+        ],
+        "information_gaps": [
+          "变更记录称 denominator 定义迁移，而指标证据限制称 numerator 定义跨期变化；需核对实际配置和版本差异。",
+          "缺少使用同一 numerator、denominator 和过滤条件重算两个周期的结账完成率。",
+          "缺少口径迁移对指标数值影响的桥接分析。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3-fr-localized-other-cause",
+        "statement": "法国 Web 的其他本地化因素也可能导致地址确认下降；德国稳定支持问题具有地域局部性，但现有证据不能区分文案变更与验证规则、地址服务、流量结构等替代解释。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "behavior:fixed:105",
+          "behavior:nonfr:105"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少地址验证 API 错误率、延迟和规则发布记录。",
+          "缺少设备、浏览器、流量来源、新老用户及地址类型分层。",
+          "只有德国作为非法国反证，无法确定其他地区是否稳定。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "法国 Web 固定口径地址确认成功率在观察期为0.55、比较期为0.82，相对下降32.93%。（behavior:fixed:105）",
+      "德国 Web 相同时间范围的非法国固定口径指标维持0.82，相对变化为0。（behavior:nonfr:105）",
+      "法国 Web 报告口径结账完成率在观察期为0.52、比较期为0.75，相对下降30.67%，但证据注明 numerator 定义跨期变化。（behavior:reported:105）",
+      "法国法语地址验证文案于2026-10-01发生变更，范围为法国 Web。（change:copy:105）",
+      "法国 Web 同期存在结账指标口径迁移记录；该记录自身不足以解释固定口径的局部下降。（change:metric:105）"
+    ],
+    "unknowns": [
+      "固定口径的最终结账完成率是否也下降，以及下降幅度。",
+      "指标迁移实际改变的是 numerator、denominator，还是两者及其过滤规则。",
+      "地址验证文案变更是否覆盖全部法国 Web 用户，以及实际曝光率。",
+      "文案变更前后地址验证错误、放弃、重试和客服反馈是否变化。",
+      "同期是否存在未提供的代码、规则、供应商或流量结构变化。",
+      "样本量、置信区间及统计显著性。"
+    ],
+    "validation_plan": {
+      "recommended_action": "创建待人工审批的问题草案，明确拆分为两个工作流：A）测量口径核查：冻结统一事件定义并重算比较期与观察期；B）产品问题验证：针对法国 Web 的法语地址验证文案执行小范围回滚或受控新旧文案对照。草案不得将文案变更写为已确认根因。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "web"
+          ]
+        },
+        {
+          "name": "region",
+          "values": [
+            "FR"
+          ]
+        },
+        {
+          "name": "locale",
+          "values": [
+            "fr-FR"
+          ]
+        },
+        {
+          "name": "module",
+          "values": [
+            "checkout",
+            "address validation"
+          ]
+        },
+        {
+          "name": "validation_cohort",
+          "values": [
+            "文案变更曝光用户",
+            "匹配的未曝光或旧文案对照用户"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "固定定义的地址确认成功率",
+        "统一 numerator/denominator 后的结账完成率",
+        "地址步骤放弃率",
+        "地址验证错误率和重试率"
+      ],
+      "guardrail_metrics": [
+        "支付成功率",
+        "订单创建成功率",
+        "结账总时长",
+        "客服联系率",
+        "地址纠错率或无效地址率",
+        "非法国地区固定口径指标"
+      ],
+      "risks": [
+        "直接全量回滚可能重新引入旧文案的合规、可理解性或地址质量问题。",
+        "若未先统一指标口径，验证结果可能继续混合测量变化与产品变化。",
+        "德国不一定是法国用户的可比对照，地区差异可能造成误判。"
+      ],
+      "stop_conditions": [
+        "回滚或实验期间地址无效率、订单失败率或其他关键护栏出现显著恶化。",
+        "发现埋点或口径仍不一致，导致实验组与对照组不可比。",
+        "无法确认用户实际文案曝光或存在严重分流污染。"
+      ],
+      "rollback_conditions": [
+        "受控验证显示旧文案显著改善固定口径地址确认率，且护栏无实质恶化时，可考虑扩大回滚。",
+        "若旧文案导致地址质量、订单失败或合规风险恶化，则立即恢复当前文案并停止扩量。",
+        "若统一口径重算后异常消失，则撤销产品回滚方向，将问题转为测量配置修复。"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-005",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-005",
+    "required_source_coverage": 0.6666666666666666,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 0.8,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

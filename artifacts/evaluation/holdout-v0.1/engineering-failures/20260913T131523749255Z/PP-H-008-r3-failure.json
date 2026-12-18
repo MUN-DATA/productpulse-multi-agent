@@ -1,0 +1,7 @@
+{
+  "case_id": "PP-H-008",
+  "repetition": 3,
+  "completed": false,
+  "error_type": "InvestigationNotFoundError",
+  "error_message": "investigation:pp-h-008"
+}

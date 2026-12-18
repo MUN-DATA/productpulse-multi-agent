@@ -1,0 +1,17 @@
+{
+  "experiment": "limitations-ablation-20261120",
+  "hypothesis": "Removing potentially label-bearing limitations changes predictions under fixed weights and decoding.",
+  "model": ".model-cache/qwen3-1.7b-mlx-4bit",
+  "adapter": "experiments/evidence_relation_classifier/adapters/mlx-1.7b-v2-seed-20261117-epoch1",
+  "selection_reason": "v2 had the highest original dev Macro-F1 before this ablation; selection is not based on ablation results",
+  "splits": ["dev", "hard_dev"],
+  "profiles": ["keep", "remove"],
+  "prompt_profile": "default",
+  "few_shot": false,
+  "max_new_tokens": 32,
+  "sampler": "argmax",
+  "predictions": 576,
+  "changed_factor": "presence of evidence.limitations only",
+  "decision": "Report paired label flips, class recall and F1. No retraining or held-out runs in this experiment. A drop indicates input dependence, not by itself semantic cheating or a causal training defect.",
+  "heldout_gate": "Both dev and hard_dev must meet contradict/scope_gap recall >=0.85 and JSON >=0.99; macro-F1 must exceed same-input rule/few-shot. Three independent training seeds required before formal test."
+}

@@ -1,0 +1,8 @@
+# Install in a dedicated training environment, never in the frozen PP-H2 environment.
+accelerate>=1.10,<2
+datasets>=4,<5
+peft>=0.17,<1
+torch>=2.7,<3
+transformers>=4.55,<6
+trl>=0.23,<2
+mlx-lm>=0.29,<0.31; sys_platform == "darwin" and platform_machine == "arm64"

@@ -4,6 +4,7 @@ from typing import List
 
 from fastapi import FastAPI, HTTPException
 
+from app.api.event_review import router as event_review_router
 from app.config import Settings
 from app.db import runtime_connection
 from app.models.evidence import EvidenceEnvelope
@@ -30,6 +31,7 @@ from app.tools.change import ChangeTool
 from app.tools.feedback import FeedbackTool
 
 app = FastAPI(title="ProductPulse", version="0.1.0")
+app.include_router(event_review_router)
 
 
 def _settings() -> Settings:

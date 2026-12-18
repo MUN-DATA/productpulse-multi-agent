@@ -1,0 +1,166 @@
+{
+  "run_id": "holdout-v0.1:no_reviewer:pp-h-001:r1:20260913T132736997432Z",
+  "approach": "no_reviewer",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-no-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-001",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 1,
+  "input_tokens": 1630,
+  "output_tokens": 1205,
+  "estimated_cost_usd": "0.03062",
+  "latency_ms": 15180,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-001",
+    "anomaly_summary": "在请求范围 iOS v21 内，2026-10-01 至 2026-10-08 的登录成功率为 0.90，与比较值 0.90 持平，未发现当前版本指标异常。已见登录失败信号来自 iOS v19，属于范围外旧版本，因此不能据此认定 v21 发布导致登录问题。",
+    "affected_scope": [
+      {
+        "name": "in_scope_evaluated",
+        "values": [
+          "platform=iOS",
+          "app_version=21",
+          "2026-10-01T00:00:00Z to 2026-10-08T00:00:00Z"
+        ]
+      },
+      {
+        "name": "out_of_scope_issue_signal",
+        "values": [
+          "platform=iOS",
+          "app_version=19",
+          "region=US"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "登录失败问题可能集中在 iOS v19，而非请求核查的 v21。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "behavior:legacy:101",
+          "feedback:theme:101",
+          "behavior:current:101"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "v19 登录失败的样本量、分母及统计显著性未提供。",
+          "尚无按设备、操作系统版本、地区和用户群拆分的数据。",
+          "仅有一条 v19 用户反馈，无法判断问题普遍程度。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "v21 发布可能不是当前登录失败反馈的原因，因为 v21 登录成功率稳定，且现有反馈来自 v19；但现有证据不足以确认或彻底排除发布影响。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:current:101",
+          "feedback:theme:101"
+        ],
+        "contradicting_evidence_ids": [
+          "change:release:101"
+        ],
+        "information_gaps": [
+          "缺少 v21 发布前后具有样本量和置信区间的分段数据。",
+          "缺少 v21 登录失败错误码、日志及用户级反馈。",
+          "发布记录与观察窗口相邻仅表明时间关联，不构成因果证明。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "iOS v21 登录成功率观察值为 0.90，比较值为 0.90，相对变化为 0；该证据覆盖 2026-10-01 至 2026-10-08（behavior:current:101）。",
+      "iOS v19 登录成功率观察值为 0.50，比较值为 0.90，相对变化约为 -44.44%；但 v19 不在请求范围内（behavior:legacy:101）。",
+      "一条来自美国 iOS v19 的登录主题反馈被记录，时间为 2026-10-02；该反馈不属于 v21 范围（feedback:theme:101）。",
+      "iOS v21 登录版本于 2026-10-01 以 100% 暴露规则发布；时间相邻不能证明因果关系（change:release:101）。"
+    ],
+    "unknowns": [
+      "v21 当前指标的尝试次数、成功次数、置信区间及统计检验结果。",
+      "v19 指标下降是否持续，以及其绝对影响用户数。",
+      "旧版本反馈是否全部来自 v19，或还涉及其他旧版本。",
+      "v19 与 v21 是否共享后端、认证流程或配置，从而可能存在跨版本影响。",
+      "失败类型、错误码、设备与 iOS 系统版本分布。"
+    ],
+    "validation_plan": {
+      "recommended_action": "维持 v21 与旧版本分开核查：暂不将旧版本反馈归因于 v21 发布；补充按 app_version 分层的登录尝试量、成功率、错误码和反馈数量，优先验证 v19 的下降，并持续监控 v21。",
+      "target_scope": [
+        {
+          "name": "primary_investigation",
+          "values": [
+            "platform=iOS",
+            "app_version=19"
+          ]
+        },
+        {
+          "name": "guardrail_monitoring",
+          "values": [
+            "platform=iOS",
+            "app_version=21"
+          ]
+        },
+        {
+          "name": "time_window",
+          "values": [
+            "comparison=2026-09-24T00:00:00Z to 2026-10-01T00:00:00Z",
+            "observation=2026-10-01T00:00:00Z to 2026-10-08T00:00:00Z"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "按 app_version 统计的 login_success_rate",
+        "登录尝试数与失败用户数",
+        "按错误码分类的登录失败率",
+        "每千名活跃用户的登录反馈量"
+      ],
+      "guardrail_metrics": [
+        "iOS v21 login_success_rate",
+        "iOS v21 登录失败用户数",
+        "认证后端整体成功率与延迟",
+        "升级率及从 v19 升级至 v21 后的登录成功率"
+      ],
+      "risks": [
+        "聚合指标可能掩盖特定设备、地区或用户群的 v21 回归。",
+        "v19 样本量未知，观测下降可能不稳定。",
+        "共享后端问题可能同时影响多个版本，但在聚合数据中表现不同。"
+      ],
+      "stop_conditions": [
+        "若分版本数据无法满足最小样本量或指标定义不一致，则停止作版本间因果比较。",
+        "若确认现有反馈记录均不属于 v21，则停止基于这些反馈诊断 v21 客户端缺陷。"
+      ],
+      "rollback_conditions": [
+        "当前证据不支持回滚 v21。",
+        "仅当补充证据显示 v21 登录成功率显著下降且与发布变更具有可复现关联时，才评估暂停发布或回滚。"
+      ]
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-001",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-001",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

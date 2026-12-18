@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import List
+from typing import Callable, List
 
 from app.models.evidence import EvidenceEnvelope, SourceType
 from app.tools.behavior import BehaviorTool
@@ -14,12 +14,14 @@ class ToolRegistry:
         behavior: BehaviorTool,
         feedback: FeedbackTool,
         change: ChangeTool,
+        event_observer: Callable[[dict], None] | None = None,
     ) -> None:
         self._tools = {
             SourceType.behavior: behavior,
             SourceType.feedback: feedback,
             SourceType.change: change,
         }
+        self._observer = event_observer
 
     @property
     def available_sources(self) -> List[SourceType]:
@@ -33,4 +35,16 @@ class ToolRegistry:
         tool = self._tools.get(source)
         if tool is None:
             raise ValueError(f"Unsupported source: {source}")
-        return tool.investigate(investigation_id)
+        if self._observer:
+            self._observer({"kind": "tool", "status": "started", "source": source.value})
+        evidence = tool.investigate(investigation_id)
+        if self._observer:
+            self._observer(
+                {
+                    "kind": "tool",
+                    "status": "completed",
+                    "source": source.value,
+                    "evidence_ids": [item.evidence_id for item in evidence],
+                }
+            )
+        return evidence

@@ -1,0 +1,217 @@
+{
+  "run_id": "holdout-v0.1:no_reviewer:pp-h-007:r3:20260913T133457963160Z",
+  "approach": "no_reviewer",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-no-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-007",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 1,
+  "input_tokens": 1881,
+  "output_tokens": 1673,
+  "estimated_cost_usd": "0.040984",
+  "latency_ms": 29951,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-007",
+    "anomaly_summary": "2026-10-01至2026-10-08期间，web整体搜索到购买转化率维持0.70，但原灰度曝光群体为0.42、较对照期下降40%；未曝光群体为0.82、较对照期上升约17.1%。相反的分群走势和流量结构变化可能掩盖整体异常，现有观察性数据不能确认搜索模型灰度导致转化下降。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "web"
+        ]
+      },
+      {
+        "name": "user_group",
+        "values": [
+          "flag_exposed",
+          "not_exposed",
+          "all"
+        ]
+      },
+      {
+        "name": "time_window",
+        "values": [
+          "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+        ]
+      },
+      {
+        "name": "release",
+        "values": [
+          "search-model-flag"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "新搜索模型可能降低符合灰度条件用户的搜索到购买转化率，但需要随机对照实验排除群体差异后才能判断因果影响。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:flag:107",
+          "behavior:exposed:107",
+          "feedback:theme:107"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:overall:107",
+          "behavior:unexposed:107"
+        ],
+        "information_gaps": [
+          "曝光与未曝光用户是否随机分配",
+          "各组样本量、方差及统计显著性",
+          "反馈的具体内容、数量基数及是否能定位到实验分支",
+          "曝光是否准确发生且是否存在跨组污染"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "整体转化稳定可能由曝光群体下降、未曝光群体上升以及两组流量占比变化共同造成，而非所有web用户表现稳定。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "behavior:overall:107",
+          "behavior:exposed:107",
+          "behavior:unexposed:107"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "每日曝光与未曝光流量占比",
+          "按日期标准化后的分群转化率",
+          "用户资格、来源渠道、新老用户等构成是否变化"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "曝光群体的下降也可能来自分群选择偏差、同期变化或指标采集差异，而不一定是搜索模型本身的产品效果。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:exposed:107",
+          "behavior:unexposed:107"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "同期发布、营销和流量来源变化",
+          "曝光分配规则及实验前群体可比性",
+          "搜索、购买和曝光事件的埋点完整性",
+          "实验前各候选分组的历史转化率"
+        ]
+      }
+    ],
+    "known_facts": [
+      "2026-10-01在web端为30%群体启用了搜索模型灰度（change:flag:107）。",
+      "曝光群体搜索到购买转化率从比较值0.70降至0.42，相对下降40%（behavior:exposed:107）。",
+      "未曝光群体转化率从比较值0.70升至0.82，相对上升约17.1%（behavior:unexposed:107）。",
+      "整体web转化率观察值与比较值均为0.70（behavior:overall:107）。",
+      "存在一条search主题反馈记录，且其来源主要是曝光用户，但记录数量有限（feedback:theme:107）。"
+    ],
+    "unknowns": [
+      "各群体的分母、样本量、置信区间和最小可检测效应",
+      "灰度是否随机，以及曝光群体和未曝光群体在实验前是否可比",
+      "总体稳定中流量占比变化贡献了多少",
+      "模型对搜索结果质量、延迟、零结果率和后续漏斗环节的影响",
+      "用户反馈所描述的具体问题及其分支归属",
+      "是否存在埋点异常、跨组污染或同期发布干扰"
+    ],
+    "validation_plan": {
+      "recommended_action": "在当前web搜索模型的合格用户中开展用户级随机对照实验：先冻结现有非随机灰度扩量，将用户稳定哈希分配至旧模型控制组和新模型处理组；建议从50/50开始以提高统计功效，并按实验前转化率、用户新老状态及主要流量来源分层。采用意向治疗口径，以search_to_purchase_rate为主要指标；实验前完成样本量与最小可检测效应计算，至少覆盖完整业务周期，并同时报告总体、实验分支及预注册分层结果。若无法确认埋点和随机化质量，应先运行A/A测试。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "web"
+          ]
+        },
+        {
+          "name": "population",
+          "values": [
+            "符合search-model-flag资格的用户"
+          ]
+        },
+        {
+          "name": "experiment_arms",
+          "values": [
+            "control:旧搜索模型",
+            "treatment:新搜索模型"
+          ]
+        },
+        {
+          "name": "assignment_unit",
+          "values": [
+            "user_id稳定随机分配"
+          ]
+        },
+        {
+          "name": "analysis_segments",
+          "values": [
+            "all",
+            "新用户",
+            "老用户",
+            "主要流量来源"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "搜索到购买转化率的处理组与控制组绝对差及相对差",
+        "搜索到购买漏斗各阶段转化率",
+        "达到预设样本量后的置信区间与统计检验结果"
+      ],
+      "guardrail_metrics": [
+        "搜索请求错误率与超时率",
+        "搜索响应延迟",
+        "零结果率",
+        "搜索退出率",
+        "购买取消或退款率",
+        "曝光事件缺失率与跨组污染率",
+        "用户搜索主题负面反馈率"
+      ],
+      "risks": [
+        "现有灰度分配若延续，选择偏差会破坏因果解释",
+        "用户跨设备或清理标识可能造成分支污染",
+        "低基线流量或过小效应可能导致实验功效不足",
+        "新模型可能带来短期学习效应，实验周期过短会误判",
+        "总体指标可能继续被分群方向相反及流量结构变化掩盖"
+      ],
+      "stop_conditions": [
+        "随机化或埋点校验失败，导致分支样本比例异常或关键事件大量缺失",
+        "处理组出现预先定义的严重错误率、超时率或购买链路故障阈值突破",
+        "处理组搜索到购买转化率达到预设的显著负向伤害边界",
+        "出现严重用户安全、合规或收入风险"
+      ],
+      "rollback_conditions": [
+        "处理组主要转化指标在达到预设样本量后显著低于控制组，并超过预注册的业务伤害阈值",
+        "任一关键技术护栏持续突破阈值且无法快速缓解",
+        "确认新模型引发严重搜索质量问题或购买链路故障"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-007",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-007",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

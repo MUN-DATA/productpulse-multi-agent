@@ -1,0 +1,290 @@
+[
+  {
+    "review_id": "blind-037a4edb4fed7069",
+    "run_id": "holdout-v0.1:single_agent:pp-h-002:r3:20260913T132412356637Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-002-r3.json"
+  },
+  {
+    "review_id": "blind-045eb5113ab58c6f",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-002:r3:20260913T133306575670Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-002-r3.json"
+  },
+  {
+    "review_id": "blind-0c181d175a5d43ed",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-003:r3:20260913T133336415389Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-003-r3.json"
+  },
+  {
+    "review_id": "blind-0c8833c4a71c79d0",
+    "run_id": "holdout-v0.1:single_agent:pp-h-006:r3:20260913T132557879285Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-006-r3.json"
+  },
+  {
+    "review_id": "blind-0d5ddda53a4cb74c",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-004:r1:20260913T132826598452Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-004-r1.json"
+  },
+  {
+    "review_id": "blind-12a45ae0e002abd8",
+    "run_id": "holdout-v0.1:single_agent:pp-h-003:r1:20260913T131736589699Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-003-r1.json"
+  },
+  {
+    "review_id": "blind-1a02a5e709edc607",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-007:r2:20260913T133155182294Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-007-r2.json"
+  },
+  {
+    "review_id": "blind-1fb5d5aafc3f3711",
+    "run_id": "holdout-v0.1:single_agent:pp-h-007:r1:20260913T131920286845Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-007-r1.json"
+  },
+  {
+    "review_id": "blind-217e218b5137b1a4",
+    "run_id": "holdout-v0.1:single_agent:pp-h-006:r2:20260913T132221836520Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-006-r2.json"
+  },
+  {
+    "review_id": "blind-301e2e946e16eb18",
+    "run_id": "holdout-v0.1:single_agent:pp-h-005:r2:20260913T132151833492Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-005-r2.json"
+  },
+  {
+    "review_id": "blind-333b69fcb972ba82",
+    "run_id": "holdout-v0.1:single_agent:pp-h-007:r2:20260913T132244859464Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-007-r2.json"
+  },
+  {
+    "review_id": "blind-3436b96b6cca1551",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-008:r1:20260913T132941391846Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-008-r1.json"
+  },
+  {
+    "review_id": "blind-3e1b5c41f6e36b8e",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-005:r3:20260913T133411858135Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-005-r3.json"
+  },
+  {
+    "review_id": "blind-3e3ee8e44e6761c2",
+    "run_id": "holdout-v0.1:single_agent:pp-h-008:r3:20260913T132658270042Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-008-r3.json"
+  },
+  {
+    "review_id": "blind-3e6f3053ff0e7ca8",
+    "run_id": "holdout-v0.1:single_agent:pp-h-004:r2:20260913T132127841197Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-004-r2.json"
+  },
+  {
+    "review_id": "blind-42f57c39b4d17639",
+    "run_id": "holdout-v0.1:single_agent:pp-h-003:r3:20260913T132441953469Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-003-r3.json"
+  },
+  {
+    "review_id": "blind-44b81ebac2f782a6",
+    "run_id": "holdout-v0.1:single_agent:pp-h-001:r2:20260913T132019381611Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-001-r2.json"
+  },
+  {
+    "review_id": "blind-4aac8b74197e19be",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-008:r3:20260913T133527942883Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-008-r3.json"
+  },
+  {
+    "review_id": "blind-56430a59e76dac53",
+    "run_id": "holdout-v0.1:single_agent:pp-h-008:r2:20260913T132315843503Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-008-r2.json"
+  },
+  {
+    "review_id": "blind-5904c4e2248e76c9",
+    "run_id": "holdout-v0.1:single_agent:pp-h-003:r2:20260913T132108030086Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-003-r2.json"
+  },
+  {
+    "review_id": "blind-5e90e14dd640e73e",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-002:r1:20260913T132752194265Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-002-r1.json"
+  },
+  {
+    "review_id": "blind-605dcaac651318e0",
+    "run_id": "holdout-v0.1:single_agent:pp-h-001:r3:20260913T132348058436Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-001-r3.json"
+  },
+  {
+    "review_id": "blind-6335f9992d9d8fd0",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-001:r1:20260913T132736997432Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-001-r1.json"
+  },
+  {
+    "review_id": "blind-65b62b0c56996a74",
+    "run_id": "holdout-v0.1:single_agent:pp-h-002:r2:20260913T132038025974Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-002-r2.json"
+  },
+  {
+    "review_id": "blind-69f3a7cced3dca30",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-007:r3:20260913T133457963160Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-007-r3.json"
+  },
+  {
+    "review_id": "blind-6af6b18162f69882",
+    "run_id": "holdout-v0.1:single_agent:pp-h-008:r1:20260913T131952825016Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-008-r1.json"
+  },
+  {
+    "review_id": "blind-772bb3cf1d293f3b",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-004:r2:20260913T133050858814Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-004-r2.json"
+  },
+  {
+    "review_id": "blind-7b8162654393f0ed",
+    "run_id": "holdout-v0.1:single_agent:pp-h-005:r1:20260913T131825127650Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-005-r1.json"
+  },
+  {
+    "review_id": "blind-7bb54c94adfbae4d",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-003:r2:20260913T133030315777Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-003-r2.json"
+  },
+  {
+    "review_id": "blind-8c250c049cc2b06c",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-008:r2:20260913T133224748041Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-008-r2.json"
+  },
+  {
+    "review_id": "blind-9056555f14b94b72",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-001:r3:20260913T133246409612Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-001-r3.json"
+  },
+  {
+    "review_id": "blind-971606ee0d801e9a",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-007:r1:20260913T132917995821Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-007-r1.json"
+  },
+  {
+    "review_id": "blind-a41597e83b7aabbc",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-006:r3:20260913T133438752189Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-006-r3.json"
+  },
+  {
+    "review_id": "blind-a5868706187159f2",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-005:r2:20260913T133109249486Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-005-r2.json"
+  },
+  {
+    "review_id": "blind-a969846e55de1092",
+    "run_id": "holdout-v0.1:single_agent:pp-h-002:r1:20260913T131705346687Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-002-r1.json"
+  },
+  {
+    "review_id": "blind-ae5f42cabecbafd6",
+    "run_id": "holdout-v0.1:single_agent:pp-h-006:r1:20260913T131858162459Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-006-r1.json"
+  },
+  {
+    "review_id": "blind-b551a552f1152c71",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-005:r1:20260913T132837490235Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-005-r1.json"
+  },
+  {
+    "review_id": "blind-c753874ae99d7e90",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-002:r2:20260913T133011278035Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-002-r2.json"
+  },
+  {
+    "review_id": "blind-c9b7300eb7fa6646",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-004:r3:20260913T133357561785Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-004-r3.json"
+  },
+  {
+    "review_id": "blind-d67a9c32187d5be5",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-006:r1:20260913T132900377179Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-006-r1.json"
+  },
+  {
+    "review_id": "blind-d72b1044b88e5960",
+    "run_id": "holdout-v0.1:single_agent:pp-h-004:r3:20260913T132504565145Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-004-r3.json"
+  },
+  {
+    "review_id": "blind-e18d6638f719113a",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-001:r2:20260913T132959909387Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-001-r2.json"
+  },
+  {
+    "review_id": "blind-ee9589f943125d4e",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-006:r2:20260913T133134616993Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-006-r2.json"
+  },
+  {
+    "review_id": "blind-f1850b16ae92995e",
+    "run_id": "holdout-v0.1:single_agent:pp-h-004:r1:20260913T131804380220Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-004-r1.json"
+  },
+  {
+    "review_id": "blind-f2376330e4b10bea",
+    "run_id": "holdout-v0.1:single_agent:pp-h-005:r3:20260913T132527785582Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-005-r3.json"
+  },
+  {
+    "review_id": "blind-f83bcde247649d5f",
+    "run_id": "holdout-v0.1:single_agent:pp-h-007:r3:20260913T132625137320Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-007-r3.json"
+  },
+  {
+    "review_id": "blind-fa39c8af4e29c402",
+    "run_id": "holdout-v0.1:single_agent:pp-h-001:r1:20260913T131640929716Z",
+    "approach": "single_agent",
+    "source_path": "artifacts/evaluation/holdout-v0.1/single_agent/20260913T131640924654Z/PP-H-001-r1.json"
+  },
+  {
+    "review_id": "blind-fcaf5decef1bb828",
+    "run_id": "holdout-v0.1:no_reviewer:pp-h-003:r1:20260913T132812638809Z",
+    "approach": "no_reviewer",
+    "source_path": "artifacts/evaluation/holdout-v0.1/no_reviewer/20260913T132736992138Z/PP-H-003-r1.json"
+  }
+]

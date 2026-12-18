@@ -1,0 +1,214 @@
+{
+  "run_id": "holdout-v0.1:single_agent:pp-h-002:r3:20260913T132412356637Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-002",
+  "selected_sources": [
+    "change",
+    "behavior"
+  ],
+  "used_steps": 4,
+  "input_tokens": 2009,
+  "output_tokens": 1737,
+  "estimated_cost_usd": "0.042776",
+  "latency_ms": 29566,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-002",
+    "anomaly_summary": "在 2026-10-01 至 2026-10-08 的 web 观测中，排序配置暴露组 CTR 为 0.45，对比值为 0.80，相对下降 43.75%；独立的缓存配置暴露组 CTR 保持 0.80。现有证据更支持“排序配置与下降相关”，但由于暴露是观察性的，且证据人群与请求的 flag_exposed 人群不一致，不能确认因果。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "web"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+        ]
+      },
+      {
+        "name": "requested_user_group",
+        "values": [
+          "flag_exposed"
+        ]
+      },
+      {
+        "name": "evidence_user_groups",
+        "values": [
+          "rank_exposed",
+          "cache_only"
+        ]
+      },
+      {
+        "name": "metric",
+        "values": [
+          "recommendation_ctr（任务指标；现有证据分别报告 rank_exposed_ctr 和 cache_exposed_ctr）"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "排序权重变更可能是推荐页 CTR 下降的主要贡献因素。排序变更与 rank_exposed 组 43.75% 的相对下降在时间、平台和暴露模块上对齐，但观察性分组无法排除人群构成或其他同期差异。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:config-rank:102",
+          "behavior:rank:102"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "rank_exposed 与未暴露组是否经过随机分流",
+          "两组样本量、置信区间和显著性",
+          "rank_exposed 是否属于请求中的 flag_exposed 人群",
+          "rank_exposed_ctr 与任务指标 recommendation_ctr 是否完全同定义",
+          "其他同期发布、流量结构及推荐库存变化"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "缓存 TTL 变更可能导致 CTR 下降，但当前独立缓存暴露组未出现下降，因此该假设获得的支持较弱。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "change:config-cache:102"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:cache:102"
+        ],
+        "information_gaps": [
+          "cache_only 是否代表 flag_exposed 中的目标缓存配置和目标流量",
+          "缓存与排序同时启用时是否存在交互效应",
+          "缓存指标与 recommendation_ctr 的定义是否一致",
+          "缓存变更对延迟、内容新鲜度和错误率的影响"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "排序配置与缓存配置的交互效应可能造成仅在二者同时启用时出现的 CTR 下降。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "change:config-rank:102",
+          "change:config-cache:102"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "当前没有同时启用与单独启用的随机化四组数据",
+          "两个配置的实际重叠暴露比例",
+          "交互效应的最小可检测幅度及所需样本量"
+        ]
+      }
+    ],
+    "known_facts": [
+      "排序权重与缓存 TTL 均在 2026-10-01T00:00:00Z 发生配置变更，但记录显示它们面向不同暴露 cohort。",
+      "web 的 rank_exposed 组在观察期内 CTR 为 0.45，对比值为 0.80，相对变化为 -43.75%。",
+      "web 的 cache_only 组在同一观察期内 CTR 为 0.80，对比值为 0.80，没有观测到变化。",
+      "排序暴露证据明确标注为观察性，需要受控验证。"
+    ],
+    "unknowns": [
+      "请求范围 flag_exposed 与证据中的 rank_exposed、cache_only 之间的映射关系",
+      "各组样本量、方差、统计显著性和实验功效",
+      "recommendation_ctr 与证据所报两个 CTR 指标的定义一致性",
+      "排序和缓存变更同时启用时是否存在交互效应",
+      "CTR 下降是否集中于特定地区、浏览器、流量来源或新老用户",
+      "页面延迟、错误率、内容新鲜度及长期参与度是否同步变化"
+    ],
+    "validation_plan": {
+      "recommended_action": "在 web 的 flag_exposed 合格用户中开展随机化 2×2 析因实验：A 组旧排序+旧缓存（对照），B 组新排序+旧缓存，C 组旧排序+新缓存，D 组新排序+新缓存。使用互斥且稳定的用户级分流，同时估计排序主效应、缓存主效应和交互效应；实验前统一 recommendation_ctr 定义并依据基线流量、方差和最小可检测效应完成功效计算。先以小流量灰度启动，再按预设门槛扩量。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "web"
+          ]
+        },
+        {
+          "name": "user_group",
+          "values": [
+            "flag_exposed 中符合条件且可稳定随机分流的用户"
+          ]
+        },
+        {
+          "name": "factor_sorting",
+          "values": [
+            "旧排序权重",
+            "新排序权重"
+          ]
+        },
+        {
+          "name": "factor_cache",
+          "values": [
+            "旧缓存 TTL",
+            "新缓存 TTL"
+          ]
+        },
+        {
+          "name": "randomization_unit",
+          "values": [
+            "user_id"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "recommendation_ctr：分别估计排序主效应、缓存主效应及排序×缓存交互效应",
+        "各实验组相对旧排序+旧缓存对照组的绝对与相对 CTR 差异及置信区间"
+      ],
+      "guardrail_metrics": [
+        "推荐页加载延迟及尾延迟",
+        "请求错误率和超时率",
+        "缓存命中率",
+        "推荐内容新鲜度",
+        "曝光量与每用户推荐请求数",
+        "下游转化或长期参与指标（如可用）"
+      ],
+      "risks": [
+        "新排序可能继续降低 CTR",
+        "新缓存可能影响内容新鲜度或延迟",
+        "排序与缓存可能存在负向交互",
+        "分流污染、跨设备识别或配置回退失败可能削弱可解释性",
+        "四组实验会增加样本需求并延长达到统计功效的时间"
+      ],
+      "stop_conditions": [
+        "任一处理组 recommendation_ctr 相对对照组下降超过预先批准的安全阈值并达到连续监控要求",
+        "错误率、超时率或尾延迟超过预先批准的保护阈值",
+        "出现严重配置异常、分流污染或样本比例不匹配",
+        "无法验证四组配置实际生效或核心指标定义不一致"
+      ],
+      "rollback_conditions": [
+        "停止对应处理组并恢复旧配置，若其 CTR 或任一关键护栏指标触发批准的回滚阈值",
+        "若新排序主效应显著为负，则回滚排序权重；若新缓存主效应显著为负，则回滚缓存 TTL",
+        "若仅新排序+新缓存组合显著恶化，则禁止联合启用，并保留表现安全的单因素配置",
+        "发生严重可靠性事件时立即全量恢复旧排序+旧缓存"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-002",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-002",
+    "required_source_coverage": 0.6666666666666666,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 0.6666666666666666,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

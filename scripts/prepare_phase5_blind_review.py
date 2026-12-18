@@ -13,13 +13,18 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("records", nargs="+", type=Path)
     parser.add_argument("--salt", required=True)
+    parser.add_argument("--suite-id", default="productpulse-phase5-core")
     parser.add_argument("--output-dir", required=True, type=Path)
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
-    packet, mapping = build_blind_review_packet(args.records, salt=args.salt)
+    packet, mapping = build_blind_review_packet(
+        args.records,
+        salt=args.salt,
+        suite_id=args.suite_id,
+    )
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "review-packet.json").write_text(
         packet.model_dump_json(indent=2), encoding="utf-8"

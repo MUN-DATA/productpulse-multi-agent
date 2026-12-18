@@ -6,6 +6,7 @@ from typing import List, Protocol
 from pydantic import Field, model_validator
 
 from app.baseline.contracts import ModelCallResult
+from app.evidence_roles import assert_no_counter_evidence_support
 from app.models.diagnosis import RootCauseHypothesis, ScopeDimension, StrictModel
 from app.models.evidence import EvidenceEnvelope, SourceType
 from app.models.investigation import InvestigationTask
@@ -144,4 +145,5 @@ class EvidenceReviewer:
             normalized = hypothesis.statement.lower()
             if any(phrase in normalized for phrase in self._forbidden_causal_phrases):
                 raise ValueError("Reviewer used unsupported causal language")
+        assert_no_counter_evidence_support(draft.hypotheses, evidence)
         return result

@@ -1,0 +1,366 @@
+{
+  "method": "deterministic paired diagnostics with Codex-assisted non-blind label review",
+  "probe_sha256": "d8fcb9582fd21f08f5283a1ea8fd1e4a0007c9b3ec88efaa576737860294a1e8",
+  "probe_groups": {
+    "support/original": {
+      "support": 12
+    },
+    "support/train_wording": {
+      "support": 12
+    },
+    "support/atomic_claim": {
+      "support": 12
+    },
+    "support/both": {
+      "support": 12
+    },
+    "contradict/original": {
+      "support": 11,
+      "contradict": 1
+    },
+    "contradict/train_wording": {
+      "contradict": 12
+    },
+    "contradict/atomic_claim": {
+      "support": 12
+    },
+    "contradict/both": {
+      "contradict": 3,
+      "irrelevant": 5,
+      "support": 4
+    }
+  },
+  "error_localization": {
+    "dev": {
+      "groups": {
+        "exact_scope_metric_drop": {
+          "support": 16
+        },
+        "mechanism_report_in_scope": {
+          "support": 16
+        },
+        "rollback_recovery_in_scope": {
+          "support": 12,
+          "contradict": 4
+        },
+        "same_scope_metric_stable": {
+          "contradict": 12,
+          "support": 4
+        },
+        "same_scope_alternative_mechanism": {
+          "contradict": 15,
+          "irrelevant": 1
+        },
+        "rollback_without_recovery": {
+          "irrelevant": 4,
+          "contradict": 11,
+          "support": 1
+        },
+        "different_platform": {
+          "scope_gap": 16
+        },
+        "different_region": {
+          "scope_gap": 16
+        },
+        "aggregate_without_cohort": {
+          "scope_gap": 16
+        },
+        "different_feature_metric": {
+          "irrelevant": 16
+        },
+        "outside_time_window": {
+          "irrelevant": 16
+        },
+        "unrelated_incident": {
+          "irrelevant": 16
+        }
+      },
+      "contradict_transitions": {
+        "old_correct=False,new_correct=True": 16,
+        "old_correct=True,new_correct=True": 22,
+        "old_correct=False,new_correct=False": 6,
+        "old_correct=True,new_correct=False": 4
+      },
+      "errors": [
+        {
+          "sample_id": "PP-FT-D-F17-01-P06",
+          "family": "PP-FT-D-F17-01",
+          "rationale": "rollback_without_recovery",
+          "gold": "contradict",
+          "new": "irrelevant",
+          "old": "irrelevant"
+        },
+        {
+          "sample_id": "PP-FT-D-F17-02-P04",
+          "family": "PP-FT-D-F17-02",
+          "rationale": "same_scope_metric_stable",
+          "gold": "contradict",
+          "new": "support",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D-F17-02-P06",
+          "family": "PP-FT-D-F17-02",
+          "rationale": "rollback_without_recovery",
+          "gold": "contradict",
+          "new": "irrelevant",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D-F17-03-P04",
+          "family": "PP-FT-D-F17-03",
+          "rationale": "same_scope_metric_stable",
+          "gold": "contradict",
+          "new": "support",
+          "old": "contradict"
+        },
+        {
+          "sample_id": "PP-FT-D-F17-03-P06",
+          "family": "PP-FT-D-F17-03",
+          "rationale": "rollback_without_recovery",
+          "gold": "contradict",
+          "new": "irrelevant",
+          "old": "irrelevant"
+        },
+        {
+          "sample_id": "PP-FT-D-F17-04-P04",
+          "family": "PP-FT-D-F17-04",
+          "rationale": "same_scope_metric_stable",
+          "gold": "contradict",
+          "new": "support",
+          "old": "contradict"
+        },
+        {
+          "sample_id": "PP-FT-D-F17-04-P06",
+          "family": "PP-FT-D-F17-04",
+          "rationale": "rollback_without_recovery",
+          "gold": "contradict",
+          "new": "irrelevant",
+          "old": "irrelevant"
+        },
+        {
+          "sample_id": "PP-FT-D-F18-01-P03",
+          "family": "PP-FT-D-F18-01",
+          "rationale": "rollback_recovery_in_scope",
+          "gold": "support",
+          "new": "contradict",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D-F18-02-P04",
+          "family": "PP-FT-D-F18-02",
+          "rationale": "same_scope_metric_stable",
+          "gold": "contradict",
+          "new": "support",
+          "old": "contradict"
+        },
+        {
+          "sample_id": "PP-FT-D-F18-03-P03",
+          "family": "PP-FT-D-F18-03",
+          "rationale": "rollback_recovery_in_scope",
+          "gold": "support",
+          "new": "contradict",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D-F18-04-P03",
+          "family": "PP-FT-D-F18-04",
+          "rationale": "rollback_recovery_in_scope",
+          "gold": "support",
+          "new": "contradict",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D-F18-04-P05",
+          "family": "PP-FT-D-F18-04",
+          "rationale": "same_scope_alternative_mechanism",
+          "gold": "contradict",
+          "new": "irrelevant",
+          "old": "contradict"
+        },
+        {
+          "sample_id": "PP-FT-D-F19-02-P06",
+          "family": "PP-FT-D-F19-02",
+          "rationale": "rollback_without_recovery",
+          "gold": "contradict",
+          "new": "support",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D-F20-03-P03",
+          "family": "PP-FT-D-F20-03",
+          "rationale": "rollback_recovery_in_scope",
+          "gold": "support",
+          "new": "contradict",
+          "old": "support"
+        }
+      ],
+      "gold_sha256": "f7c9799e0708b34d416f8e2cc0522ea0600001b6c7d58e75fc466fff541abc9f",
+      "old_sha256": "a82e45acc657954ce25093503b6f2cc4a702dcfe8136e636f64a2e8842f83411",
+      "new_sha256": "c118b3da17481ab1ebd16b0a7676e53207d2beb30b044537647b74362cdd194b"
+    },
+    "hard_dev": {
+      "groups": {
+        "exact_mechanism": {
+          "support": 12
+        },
+        "rollback_recovery": {
+          "support": 12
+        },
+        "stable_exact_scope": {
+          "contradict": 10,
+          "support": 2
+        },
+        "alternative_upstream_exact_scope": {
+          "support": 11,
+          "contradict": 1
+        },
+        "alternative_upstream_wrong_scope": {
+          "scope_gap": 12
+        },
+        "aggregate_without_target": {
+          "scope_gap": 12
+        },
+        "alternative_outside_window": {
+          "irrelevant": 12
+        },
+        "different_flow_exact_scope": {
+          "irrelevant": 10,
+          "contradict": 2
+        }
+      },
+      "contradict_transitions": {
+        "old_correct=True,new_correct=True": 10,
+        "old_correct=False,new_correct=False": 11,
+        "old_correct=True,new_correct=False": 2,
+        "old_correct=False,new_correct=True": 1
+      },
+      "errors": [
+        {
+          "sample_id": "PP-FT-D2-F09-01-P04",
+          "family": "PP-FT-D2-F09-01",
+          "rationale": "alternative_upstream_exact_scope",
+          "gold": "contradict",
+          "new": "support",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D2-F09-02-P03",
+          "family": "PP-FT-D2-F09-02",
+          "rationale": "stable_exact_scope",
+          "gold": "contradict",
+          "new": "support",
+          "old": "contradict"
+        },
+        {
+          "sample_id": "PP-FT-D2-F09-02-P04",
+          "family": "PP-FT-D2-F09-02",
+          "rationale": "alternative_upstream_exact_scope",
+          "gold": "contradict",
+          "new": "support",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D2-F09-03-P04",
+          "family": "PP-FT-D2-F09-03",
+          "rationale": "alternative_upstream_exact_scope",
+          "gold": "contradict",
+          "new": "support",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D2-F09-04-P04",
+          "family": "PP-FT-D2-F09-04",
+          "rationale": "alternative_upstream_exact_scope",
+          "gold": "contradict",
+          "new": "support",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D2-F10-01-P04",
+          "family": "PP-FT-D2-F10-01",
+          "rationale": "alternative_upstream_exact_scope",
+          "gold": "contradict",
+          "new": "support",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D2-F10-01-P08",
+          "family": "PP-FT-D2-F10-01",
+          "rationale": "different_flow_exact_scope",
+          "gold": "irrelevant",
+          "new": "contradict",
+          "old": "scope_gap"
+        },
+        {
+          "sample_id": "PP-FT-D2-F10-02-P03",
+          "family": "PP-FT-D2-F10-02",
+          "rationale": "stable_exact_scope",
+          "gold": "contradict",
+          "new": "support",
+          "old": "contradict"
+        },
+        {
+          "sample_id": "PP-FT-D2-F10-02-P04",
+          "family": "PP-FT-D2-F10-02",
+          "rationale": "alternative_upstream_exact_scope",
+          "gold": "contradict",
+          "new": "support",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D2-F10-02-P08",
+          "family": "PP-FT-D2-F10-02",
+          "rationale": "different_flow_exact_scope",
+          "gold": "irrelevant",
+          "new": "contradict",
+          "old": "scope_gap"
+        },
+        {
+          "sample_id": "PP-FT-D2-F10-03-P04",
+          "family": "PP-FT-D2-F10-03",
+          "rationale": "alternative_upstream_exact_scope",
+          "gold": "contradict",
+          "new": "support",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D2-F10-04-P04",
+          "family": "PP-FT-D2-F10-04",
+          "rationale": "alternative_upstream_exact_scope",
+          "gold": "contradict",
+          "new": "support",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D2-F11-01-P04",
+          "family": "PP-FT-D2-F11-01",
+          "rationale": "alternative_upstream_exact_scope",
+          "gold": "contradict",
+          "new": "support",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D2-F11-03-P04",
+          "family": "PP-FT-D2-F11-03",
+          "rationale": "alternative_upstream_exact_scope",
+          "gold": "contradict",
+          "new": "support",
+          "old": "support"
+        },
+        {
+          "sample_id": "PP-FT-D2-F11-04-P04",
+          "family": "PP-FT-D2-F11-04",
+          "rationale": "alternative_upstream_exact_scope",
+          "gold": "contradict",
+          "new": "support",
+          "old": "support"
+        }
+      ],
+      "gold_sha256": "de9865e1654cc88055bd91b3c40469c6940dfc13127fe15554defd6bc96ec0b1",
+      "old_sha256": "0a54f3640d3129358a33f3c0fbad1244c07f02e45c727335d5b94a9af431b8c2",
+      "new_sha256": "e8ad1735116fa46049402e6e8a733ffe80b3ac82ea719cb5094a399219e818fd"
+    }
+  },
+  "not_independent_test": true
+}

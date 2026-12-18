@@ -1,0 +1,25 @@
+{
+  "model_assets": {
+    "README.md": "748c964f9b7e5f2c3770ce013bbc0153be7c54311d9692c343b6188eefe77ac6",
+    "chat_template.jinja": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+    "config.json": "60eef70aeb7fa7d1f9a6d45069cc7ff0f5a11139155a96aaf9d3991c5d24e58a",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "model.safetensors": "c36f6f1e992e4dbb6ad3620b3f3397e73371ff538e84f7fd3384aeb486708f79",
+    "model.safetensors.index.json": "b2e5b0437ba3dd97c262018713af2fea5c010a8a95d6e24ee6dd045f4cac8ce0",
+    "tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+    "tokenizer_config.json": "5aa5069e1b0c0d623ce38e0df387e506b843e5c4d612a36d2e79e46a400e6450"
+  },
+  "adapter_assets": {
+    "0000096_adapters.safetensors": "eafdf81ea49150f4e35d49ead53b31d706d91c46e03c0a121e29a2bd57333feb",
+    "adapter_config.json": "7c942ea688daa9c0fadf9c137416ae7ddaa3fc4e7f804e875be7336cbc40cf57",
+    "adapters.safetensors": "eafdf81ea49150f4e35d49ead53b31d706d91c46e03c0a121e29a2bd57333feb"
+  },
+  "tensor_count": 392,
+  "expected_lora_tensor_count": 392,
+  "missing_keys": [],
+  "mismatched_keys": [],
+  "nonzero_b_tensors": 196,
+  "probe_sample_id": "PP-FT-D-F17-01-P01",
+  "max_logit_delta": 21.75,
+  "passed": true
+}

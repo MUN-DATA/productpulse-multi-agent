@@ -1,0 +1,179 @@
+{
+  "run_id": "holdout-v0.1:single_agent:pp-h-001:r1:20260913T131640929716Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-001",
+  "selected_sources": [
+    "behavior",
+    "feedback"
+  ],
+  "used_steps": 4,
+  "input_tokens": 1812,
+  "output_tokens": 1310,
+  "estimated_cost_usd": "0.033448",
+  "latency_ms": 24392,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-001",
+    "anomaly_summary": "请求范围为 iOS v21。该范围内 2026-10-01 至 2026-10-08 的登录成功率为 0.90，与对比期的 0.90 相同，未见指标异常。登录失败反馈和成功率下降均来自 iOS v19，位于请求范围之外；因此现有证据更符合版本范围混淆，不能据此推断 v21 存在登录回归。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "ios"
+        ]
+      },
+      {
+        "name": "app_version_with_observed_degradation",
+        "values": [
+          "19"
+        ]
+      },
+      {
+        "name": "requested_app_version_without_observed_degradation",
+        "values": [
+          "21"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "表面矛盾可能由版本范围不一致造成：用户反馈及下降指标属于 v19，而请求核查范围是 v21。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "behavior:current:101",
+          "behavior:legacy:101",
+          "feedback:theme:101"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "无法确认是否还有未被检索到的 v21 登录失败反馈。",
+          "没有各版本用户量、登录尝试量或反馈率，无法量化范围混淆的影响。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "iOS v19 可能存在版本特定的登录问题，但现有聚合指标和单条反馈不足以判定具体根因。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:legacy:101",
+          "feedback:theme:101"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:current:101"
+        ],
+        "information_gaps": [
+          "缺少 v19 登录失败错误码、认证阶段、设备、OS 版本及用户分群。",
+          "缺少 v19 样本量和统计不确定性。",
+          "未提供更早时段趋势，无法确定下降起点及持续时间。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "iOS v21 在观察期内发生总体登录成功率回归的假设目前不受支持。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [
+          "behavior:current:101"
+        ],
+        "information_gaps": [
+          "聚合成功率可能掩盖特定设备、地区、认证方式或用户群的局部异常。",
+          "缺少分群指标、样本量和置信区间。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "iOS v21 登录成功率在观察期为 0.90，对比值亦为 0.90，相对变化为 0（behavior:current:101）。",
+      "iOS v19 登录成功率在观察期为 0.50，对比值为 0.90，相对变化约为 -44.44%（behavior:legacy:101）。",
+      "检索到 1 条 iOS v19、美国地区的登录主题反馈（feedback:theme:101）。",
+      "v19 行为数据和反馈均明确位于请求的 v21 范围之外（behavior:legacy:101、feedback:theme:101）。"
+    ],
+    "unknowns": [
+      "v21 是否存在被总体指标掩盖的局部分群异常。",
+      "v19 成功率指标的分子、分母规模及统计显著性。",
+      "v19 登录失败的技术错误类型和触发路径。",
+      "反馈样本是否具有代表性，以及是否存在更多 v21 相关反馈。",
+      "对比期数据未以独立证据记录呈现，仅包含在行为证据摘要中。"
+    ],
+    "validation_plan": {
+      "recommended_action": "保持只读诊断：按 app_version 严格分离 v19 与 v21，补查 v21 的登录成功率样本量、置信区间、错误码和设备/OS/地区/认证方式分群；另将 v19 作为独立范围核查，不将其反馈归因于 v21 发布。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "ios"
+          ]
+        },
+        {
+          "name": "app_version",
+          "values": [
+            "21",
+            "19"
+          ]
+        },
+        {
+          "name": "time_window",
+          "values": [
+            "2026-09-24T00:00:00Z/2026-10-08T00:00:00Z"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "login_success_rate by app_version",
+        "login_attempt_count by app_version",
+        "login_failure_count and error_code distribution by app_version",
+        "login-related feedback rate by app_version"
+      ],
+      "guardrail_metrics": [
+        "overall iOS login_success_rate",
+        "authentication latency",
+        "crash rate during login"
+      ],
+      "risks": [
+        "低流量分群可能产生高方差。",
+        "版本字段缺失或误报可能导致错误归类。",
+        "聚合指标可能掩盖局部故障。"
+      ],
+      "stop_conditions": [
+        "若版本字段覆盖率不足以可靠区分 v19 与 v21，则停止版本归因。",
+        "若样本量不足以支持分群比较，则保留结论为证据不足。"
+      ],
+      "rollback_conditions": []
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-001",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-001",
+    "required_source_coverage": 0.6666666666666666,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 0.6666666666666666,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "hard_dev": {
+      "families": 12,
+      "labels": {
+        "contradict": 24,
+        "irrelevant": 24,
+        "scope_gap": 24,
+        "support": 24
+      },
+      "samples": 96
+    },
+    "hard_train": {
+      "families": 32,
+      "labels": {
+        "contradict": 64,
+        "irrelevant": 64,
+        "scope_gap": 64,
+        "support": 64
+      },
+      "samples": 256
+    }
+  },
+  "dataset_status": "development",
+  "experiment_id": "productpulse-evidence-relation-hardcases-v0.2",
+  "files_sha256": {
+    "hard_dev.jsonl": "de9865e1654cc88055bd91b3c40469c6940dfc13127fe15554defd6bc96ec0b1",
+    "hard_train.jsonl": "c037e8e8dbc62e0d6aaf9af47eb882d086a8845ef613f52f210e501496742bc3"
+  },
+  "generator_files_sha256": {
+    "productpulse_ft/hardcase_builder.py": "c39255262e56da1b449ac6a6cd678034f17f1c5c89918c3f53ef6f77b95d56e2",
+    "productpulse_ft/schema.py": "29ce83acaf2cacc562134a68b711e25c5f71a365127be33bdb2c1856ebaae327"
+  },
+  "pp_ft_t_assets_read": false,
+  "pp_h2_assets_read": false,
+  "schema_version": "1.0",
+  "synthetic_data": true
+}

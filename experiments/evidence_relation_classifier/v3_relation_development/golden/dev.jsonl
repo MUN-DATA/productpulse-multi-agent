@@ -1,0 +1,12 @@
+{"sample_id": "PP-FT3-R-F05-P1", "label": "insufficient", "family": "exception_applicability", "order": "forward", "pair_key": "F05-insufficient", "review": "Codex-authored nonblind development data"}
+{"sample_id": "PP-FT3-R-F05-P2", "label": "supported", "family": "exception_applicability", "order": "reverse", "pair_key": "F05-supported", "review": "Codex-authored nonblind development data"}
+{"sample_id": "PP-FT3-R-F05-P3", "label": "refuted", "family": "exception_applicability", "order": "reverse", "pair_key": "F05-refuted", "review": "Codex-authored nonblind development data"}
+{"sample_id": "PP-FT3-R-F05-P4", "label": "insufficient", "family": "exception_applicability", "order": "reverse", "pair_key": "F05-insufficient", "review": "Codex-authored nonblind development data"}
+{"sample_id": "PP-FT3-R-F05-P5", "label": "supported", "family": "exception_applicability", "order": "forward", "pair_key": "F05-supported", "review": "Codex-authored nonblind development data"}
+{"sample_id": "PP-FT3-R-F05-P6", "label": "refuted", "family": "exception_applicability", "order": "forward", "pair_key": "F05-refuted", "review": "Codex-authored nonblind development data"}
+{"sample_id": "PP-FT3-R-F06-P1", "label": "supported", "family": "source_authentication", "order": "reverse", "pair_key": "F06-supported", "review": "Codex-authored nonblind development data"}
+{"sample_id": "PP-FT3-R-F06-P2", "label": "insufficient", "family": "source_authentication", "order": "forward", "pair_key": "F06-insufficient", "review": "Codex-authored nonblind development data"}
+{"sample_id": "PP-FT3-R-F06-P3", "label": "refuted", "family": "source_authentication", "order": "reverse", "pair_key": "F06-refuted", "review": "Codex-authored nonblind development data"}
+{"sample_id": "PP-FT3-R-F06-P4", "label": "refuted", "family": "source_authentication", "order": "forward", "pair_key": "F06-refuted", "review": "Codex-authored nonblind development data"}
+{"sample_id": "PP-FT3-R-F06-P5", "label": "insufficient", "family": "source_authentication", "order": "reverse", "pair_key": "F06-insufficient", "review": "Codex-authored nonblind development data"}
+{"sample_id": "PP-FT3-R-F06-P6", "label": "supported", "family": "source_authentication", "order": "forward", "pair_key": "F06-supported", "review": "Codex-authored nonblind development data"}

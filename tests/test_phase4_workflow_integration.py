@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import os
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 from uuid import uuid4
 
 import psycopg
@@ -195,6 +197,85 @@ def test_conflicting_replay_preserves_original_audit_decision() -> None:
                 (thread_id,),
             ).fetchone()
         assert decision == (True, "original approval", first["artifact_id"])
+    finally:
+        cleanup([thread_id])
+
+
+def test_concurrent_identical_approvals_are_idempotent() -> None:
+    task, report, writer = _workflow_context()
+    thread_id = f"phase5-concurrent-idempotent-{uuid4()}"
+    barrier = Barrier(2)
+
+    def approve():
+        barrier.wait()
+        return writer.record_decision(
+            thread_id=thread_id,
+            task=task,
+            report=report,
+            approved=True,
+            reason="concurrent approval",
+        )
+
+    try:
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            results = list(executor.map(lambda _: approve(), range(2)))
+
+        assert sorted(result["created"] for result in results) == [False, True]
+        assert results[0]["artifact_id"] == results[1]["artifact_id"]
+        with psycopg.connect(DATABASE_URL) as connection:
+            decision_count = connection.execute(
+                "SELECT count(*) FROM runtime.approval_decisions WHERE thread_id = %s",
+                (thread_id,),
+            ).fetchone()[0]
+            artifact_count = connection.execute(
+                "SELECT count(*) FROM runtime.mock_artifacts WHERE artifact_id = %s",
+                (results[0]["artifact_id"],),
+            ).fetchone()[0]
+        assert (decision_count, artifact_count) == (1, 1)
+    finally:
+        cleanup([thread_id])
+
+
+def test_concurrent_conflicting_approvals_preserve_one_consistent_decision() -> None:
+    task, report, writer = _workflow_context()
+    thread_id = f"phase5-concurrent-conflict-{uuid4()}"
+    barrier = Barrier(2)
+
+    def decide(approved: bool):
+        barrier.wait()
+        try:
+            result = writer.record_decision(
+                thread_id=thread_id,
+                task=task,
+                report=report,
+                approved=approved,
+                reason=f"concurrent decision {approved}",
+            )
+            return ("accepted", approved, result)
+        except ValueError as error:
+            return ("conflict", approved, str(error))
+
+    try:
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            outcomes = list(executor.map(decide, [True, False]))
+
+        assert sorted(item[0] for item in outcomes) == ["accepted", "conflict"]
+        accepted = next(item for item in outcomes if item[0] == "accepted")
+        with psycopg.connect(DATABASE_URL) as connection:
+            decision = connection.execute(
+                "SELECT approved, reason, artifact_id FROM runtime.approval_decisions "
+                "WHERE thread_id = %s",
+                (thread_id,),
+            ).fetchone()
+            artifact_count = connection.execute(
+                "SELECT count(*) FROM runtime.mock_artifacts WHERE investigation_id = %s "
+                "AND artifact_id = %s",
+                (task.investigation_id, decision[2]),
+            ).fetchone()[0] if decision[2] else 0
+
+        assert decision[0] is accepted[1]
+        assert decision[1] == f"concurrent decision {accepted[1]}"
+        assert artifact_count == (1 if accepted[1] else 0)
     finally:
         cleanup([thread_id])
 

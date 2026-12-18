@@ -45,6 +45,7 @@ def build_investigation_graph(
     coordinator: CoordinatorPolicy,
     agents: Dict[SourceType, SpecialistAgent],
     checkpointer: Any | None = None,
+    event_observer: Callable[[dict], None] | None = None,
 ):
     missing = set(SourceType) - set(agents)
     if missing:
@@ -67,17 +68,26 @@ def build_investigation_graph(
     def branch_node(source: SourceType) -> Callable[[InvestigationGraphState], Dict[str, Any]]:
         def investigate(state: InvestigationGraphState) -> Dict[str, Any]:
             task = InvestigationTask.model_validate(state["task"])
+            if event_observer:
+                event_observer({"kind": "specialist", "status": "started", "source": source.value})
             result = agents[source].run(_context_for(source, task))
-            return {
-                "branch_results": {source.value: result.model_dump(mode="json")}
-            }
+            if event_observer:
+                event_observer(
+                    {
+                        "kind": "specialist",
+                        "status": result.status.value,
+                        "source": source.value,
+                        "error_type": result.error_type,
+                        "evidence_ids": [item.evidence_id for item in result.evidence],
+                    }
+                )
+            return {"branch_results": {source.value: result.model_dump(mode="json")}}
 
         return investigate
 
     def aggregate(state: InvestigationGraphState) -> Dict[str, Any]:
         results = [
-            SpecialistResult.model_validate(item)
-            for item in state["branch_results"].values()
+            SpecialistResult.model_validate(item) for item in state["branch_results"].values()
         ]
         results.sort(key=lambda item: list(SourceType).index(item.source_type))
         completed = [item for item in results if item.status == BranchStatus.completed]

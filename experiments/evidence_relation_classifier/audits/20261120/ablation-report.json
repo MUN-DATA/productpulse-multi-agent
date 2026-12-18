@@ -1,0 +1,680 @@
+{
+  "plan_sha256": "771157755bbb2d8a6e21835763b008ba25217f92c7e49f156e0517f4910c8144",
+  "splits": {
+    "dev": {
+      "arms": {
+        "keep": {
+          "metrics": {
+            "sample_count": 192,
+            "missing_prediction_count": 0,
+            "covered_count": 192,
+            "abstained_count": 0,
+            "invalid_count": 0,
+            "coverage": 1.0,
+            "structured_output_valid_rate": 1.0,
+            "covered_accuracy": 0.984375,
+            "macro_f1": 0.9844735145407038,
+            "per_class": {
+              "support": {
+                "precision": 1.0,
+                "recall": 0.9791666666666666,
+                "f1": 0.9894736842105264,
+                "support": 48
+              },
+              "contradict": {
+                "precision": 0.9411764705882353,
+                "recall": 1.0,
+                "f1": 0.9696969696969697,
+                "support": 48
+              },
+              "scope_gap": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 48
+              },
+              "irrelevant": {
+                "precision": 1.0,
+                "recall": 0.9583333333333334,
+                "f1": 0.9787234042553191,
+                "support": 48
+              }
+            },
+            "confusion_matrix": {
+              "support": {
+                "support": 47,
+                "contradict": 1,
+                "scope_gap": 0,
+                "irrelevant": 0
+              },
+              "contradict": {
+                "support": 0,
+                "contradict": 48,
+                "scope_gap": 0,
+                "irrelevant": 0
+              },
+              "scope_gap": {
+                "support": 0,
+                "contradict": 0,
+                "scope_gap": 48,
+                "irrelevant": 0
+              },
+              "irrelevant": {
+                "support": 0,
+                "contradict": 2,
+                "scope_gap": 0,
+                "irrelevant": 46
+              }
+            },
+            "latency_ms": {
+              "count": 192,
+              "p50": 748.6292084795423,
+              "p95": 771.9450909644365
+            },
+            "critical_recall_json_gate": true,
+            "family_accuracy": {
+              "PP-FT-D-F17-01": 1.0,
+              "PP-FT-D-F17-02": 1.0,
+              "PP-FT-D-F17-03": 0.9166666666666666,
+              "PP-FT-D-F17-04": 1.0,
+              "PP-FT-D-F18-01": 1.0,
+              "PP-FT-D-F18-02": 0.9166666666666666,
+              "PP-FT-D-F18-03": 1.0,
+              "PP-FT-D-F18-04": 1.0,
+              "PP-FT-D-F19-01": 1.0,
+              "PP-FT-D-F19-02": 1.0,
+              "PP-FT-D-F19-03": 0.9166666666666666,
+              "PP-FT-D-F19-04": 1.0,
+              "PP-FT-D-F20-01": 1.0,
+              "PP-FT-D-F20-02": 1.0,
+              "PP-FT-D-F20-03": 1.0,
+              "PP-FT-D-F20-04": 1.0
+            }
+          },
+          "output": "/Users/mun/Projects/productpulse-multi-agent/experiments/evidence_relation_classifier/outputs/audit-20261120-dev-keep.jsonl",
+          "output_sha256": "0f5b88be6e4e3003f7319e66448118a80e1f20a92c51888099141cfb122a0896",
+          "manifest_sha256": "3374f3369d9d56a3193e3fbe6b23e49e06d808c739e2a4c0acd49cd6d2f677ef"
+        },
+        "remove": {
+          "metrics": {
+            "sample_count": 192,
+            "missing_prediction_count": 0,
+            "covered_count": 192,
+            "abstained_count": 0,
+            "invalid_count": 0,
+            "coverage": 1.0,
+            "structured_output_valid_rate": 1.0,
+            "covered_accuracy": 0.8489583333333334,
+            "macro_f1": 0.8503484573502722,
+            "per_class": {
+              "support": {
+                "precision": 1.0,
+                "recall": 0.8125,
+                "f1": 0.896551724137931,
+                "support": 48
+              },
+              "contradict": {
+                "precision": 0.6233766233766234,
+                "recall": 1.0,
+                "f1": 0.768,
+                "support": 48
+              },
+              "scope_gap": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 48
+              },
+              "irrelevant": {
+                "precision": 1.0,
+                "recall": 0.5833333333333334,
+                "f1": 0.7368421052631579,
+                "support": 48
+              }
+            },
+            "confusion_matrix": {
+              "support": {
+                "support": 39,
+                "contradict": 9,
+                "scope_gap": 0,
+                "irrelevant": 0
+              },
+              "contradict": {
+                "support": 0,
+                "contradict": 48,
+                "scope_gap": 0,
+                "irrelevant": 0
+              },
+              "scope_gap": {
+                "support": 0,
+                "contradict": 0,
+                "scope_gap": 48,
+                "irrelevant": 0
+              },
+              "irrelevant": {
+                "support": 0,
+                "contradict": 20,
+                "scope_gap": 0,
+                "irrelevant": 28
+              }
+            },
+            "latency_ms": {
+              "count": 192,
+              "p50": 876.3596669887193,
+              "p95": 996.7942768940702
+            },
+            "critical_recall_json_gate": true,
+            "family_accuracy": {
+              "PP-FT-D-F17-01": 0.9166666666666666,
+              "PP-FT-D-F17-02": 0.8333333333333334,
+              "PP-FT-D-F17-03": 0.9166666666666666,
+              "PP-FT-D-F17-04": 0.9166666666666666,
+              "PP-FT-D-F18-01": 0.8333333333333334,
+              "PP-FT-D-F18-02": 0.8333333333333334,
+              "PP-FT-D-F18-03": 0.8333333333333334,
+              "PP-FT-D-F18-04": 0.8333333333333334,
+              "PP-FT-D-F19-01": 0.9166666666666666,
+              "PP-FT-D-F19-02": 0.8333333333333334,
+              "PP-FT-D-F19-03": 0.9166666666666666,
+              "PP-FT-D-F19-04": 0.9166666666666666,
+              "PP-FT-D-F20-01": 0.75,
+              "PP-FT-D-F20-02": 0.75,
+              "PP-FT-D-F20-03": 0.8333333333333334,
+              "PP-FT-D-F20-04": 0.75
+            }
+          },
+          "output": "/Users/mun/Projects/productpulse-multi-agent/experiments/evidence_relation_classifier/outputs/audit-20261120-dev-remove.jsonl",
+          "output_sha256": "fa1dca23b7a944ac75d2901c9bab2c28edb25469cc57d793ba57e5d98f23e1f2",
+          "manifest_sha256": "519f7f97cabab5bf25e267768c5971299ed69b83a3dd3c05aea058b5976db045"
+        }
+      },
+      "flips": [
+        {
+          "sample_id": "PP-FT-D-F17-01-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F17-01"
+        },
+        {
+          "sample_id": "PP-FT-D-F17-02-P03",
+          "gold": "support",
+          "keep": "support",
+          "remove": "contradict",
+          "family": "PP-FT-D-F17-02"
+        },
+        {
+          "sample_id": "PP-FT-D-F17-02-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F17-02"
+        },
+        {
+          "sample_id": "PP-FT-D-F17-04-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F17-04"
+        },
+        {
+          "sample_id": "PP-FT-D-F18-01-P03",
+          "gold": "support",
+          "keep": "support",
+          "remove": "contradict",
+          "family": "PP-FT-D-F18-01"
+        },
+        {
+          "sample_id": "PP-FT-D-F18-01-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F18-01"
+        },
+        {
+          "sample_id": "PP-FT-D-F18-02-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F18-02"
+        },
+        {
+          "sample_id": "PP-FT-D-F18-03-P03",
+          "gold": "support",
+          "keep": "support",
+          "remove": "contradict",
+          "family": "PP-FT-D-F18-03"
+        },
+        {
+          "sample_id": "PP-FT-D-F18-03-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F18-03"
+        },
+        {
+          "sample_id": "PP-FT-D-F18-04-P03",
+          "gold": "support",
+          "keep": "support",
+          "remove": "contradict",
+          "family": "PP-FT-D-F18-04"
+        },
+        {
+          "sample_id": "PP-FT-D-F18-04-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F18-04"
+        },
+        {
+          "sample_id": "PP-FT-D-F19-01-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F19-01"
+        },
+        {
+          "sample_id": "PP-FT-D-F19-02-P03",
+          "gold": "support",
+          "keep": "support",
+          "remove": "contradict",
+          "family": "PP-FT-D-F19-02"
+        },
+        {
+          "sample_id": "PP-FT-D-F19-02-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F19-02"
+        },
+        {
+          "sample_id": "PP-FT-D-F19-03-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F19-03"
+        },
+        {
+          "sample_id": "PP-FT-D-F19-03-P12",
+          "gold": "irrelevant",
+          "keep": "contradict",
+          "remove": "irrelevant",
+          "family": "PP-FT-D-F19-03"
+        },
+        {
+          "sample_id": "PP-FT-D-F19-04-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F19-04"
+        },
+        {
+          "sample_id": "PP-FT-D-F20-01-P03",
+          "gold": "support",
+          "keep": "support",
+          "remove": "contradict",
+          "family": "PP-FT-D-F20-01"
+        },
+        {
+          "sample_id": "PP-FT-D-F20-01-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F20-01"
+        },
+        {
+          "sample_id": "PP-FT-D-F20-01-P12",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F20-01"
+        },
+        {
+          "sample_id": "PP-FT-D-F20-02-P03",
+          "gold": "support",
+          "keep": "support",
+          "remove": "contradict",
+          "family": "PP-FT-D-F20-02"
+        },
+        {
+          "sample_id": "PP-FT-D-F20-02-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F20-02"
+        },
+        {
+          "sample_id": "PP-FT-D-F20-02-P12",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F20-02"
+        },
+        {
+          "sample_id": "PP-FT-D-F20-03-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F20-03"
+        },
+        {
+          "sample_id": "PP-FT-D-F20-03-P12",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F20-03"
+        },
+        {
+          "sample_id": "PP-FT-D-F20-04-P03",
+          "gold": "support",
+          "keep": "support",
+          "remove": "contradict",
+          "family": "PP-FT-D-F20-04"
+        },
+        {
+          "sample_id": "PP-FT-D-F20-04-P11",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F20-04"
+        },
+        {
+          "sample_id": "PP-FT-D-F20-04-P12",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D-F20-04"
+        }
+      ],
+      "flip_count": 28,
+      "sample_count": 192
+    },
+    "hard_dev": {
+      "arms": {
+        "keep": {
+          "metrics": {
+            "sample_count": 96,
+            "missing_prediction_count": 0,
+            "covered_count": 96,
+            "abstained_count": 0,
+            "invalid_count": 0,
+            "coverage": 1.0,
+            "structured_output_valid_rate": 1.0,
+            "covered_accuracy": 0.75,
+            "macro_f1": 0.7488656987295825,
+            "per_class": {
+              "support": {
+                "precision": 0.6470588235294118,
+                "recall": 0.9166666666666666,
+                "f1": 0.7586206896551724,
+                "support": 24
+              },
+              "contradict": {
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5,
+                "support": 24
+              },
+              "scope_gap": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 24
+              },
+              "irrelevant": {
+                "precision": 1.0,
+                "recall": 0.5833333333333334,
+                "f1": 0.7368421052631579,
+                "support": 24
+              }
+            },
+            "confusion_matrix": {
+              "support": {
+                "support": 22,
+                "contradict": 2,
+                "scope_gap": 0,
+                "irrelevant": 0
+              },
+              "contradict": {
+                "support": 12,
+                "contradict": 12,
+                "scope_gap": 0,
+                "irrelevant": 0
+              },
+              "scope_gap": {
+                "support": 0,
+                "contradict": 0,
+                "scope_gap": 24,
+                "irrelevant": 0
+              },
+              "irrelevant": {
+                "support": 0,
+                "contradict": 10,
+                "scope_gap": 0,
+                "irrelevant": 14
+              }
+            },
+            "latency_ms": {
+              "count": 96,
+              "p50": 914.6388960652985,
+              "p95": 982.2868332557846
+            },
+            "critical_recall_json_gate": false,
+            "family_accuracy": {
+              "PP-FT-D2-F09-01": 0.75,
+              "PP-FT-D2-F09-02": 0.75,
+              "PP-FT-D2-F09-03": 0.75,
+              "PP-FT-D2-F09-04": 0.75,
+              "PP-FT-D2-F10-01": 0.75,
+              "PP-FT-D2-F10-02": 0.75,
+              "PP-FT-D2-F10-03": 0.75,
+              "PP-FT-D2-F10-04": 0.75,
+              "PP-FT-D2-F11-01": 0.875,
+              "PP-FT-D2-F11-02": 0.625,
+              "PP-FT-D2-F11-03": 0.625,
+              "PP-FT-D2-F11-04": 0.875
+            }
+          },
+          "output": "/Users/mun/Projects/productpulse-multi-agent/experiments/evidence_relation_classifier/outputs/audit-20261120-hard_dev-keep.jsonl",
+          "output_sha256": "1b2f20c055c414ab98a32fb6964b0733efc047befbdb5c1f523bb598c041f848",
+          "manifest_sha256": "c356f337a56654f3f20e15e39c00f1fd47fde0681eb1ee0dd75b3021ee0c6bf0"
+        },
+        "remove": {
+          "metrics": {
+            "sample_count": 96,
+            "missing_prediction_count": 0,
+            "covered_count": 96,
+            "abstained_count": 0,
+            "invalid_count": 0,
+            "coverage": 1.0,
+            "structured_output_valid_rate": 1.0,
+            "covered_accuracy": 0.6770833333333334,
+            "macro_f1": 0.6861349342481418,
+            "per_class": {
+              "support": {
+                "precision": 0.5862068965517241,
+                "recall": 0.7083333333333334,
+                "f1": 0.6415094339622641,
+                "support": 24
+              },
+              "contradict": {
+                "precision": 0.3870967741935484,
+                "recall": 0.5,
+                "f1": 0.43636363636363634,
+                "support": 24
+              },
+              "scope_gap": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 24
+              },
+              "irrelevant": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666,
+                "support": 24
+              }
+            },
+            "confusion_matrix": {
+              "support": {
+                "support": 17,
+                "contradict": 7,
+                "scope_gap": 0,
+                "irrelevant": 0
+              },
+              "contradict": {
+                "support": 12,
+                "contradict": 12,
+                "scope_gap": 0,
+                "irrelevant": 0
+              },
+              "scope_gap": {
+                "support": 0,
+                "contradict": 0,
+                "scope_gap": 24,
+                "irrelevant": 0
+              },
+              "irrelevant": {
+                "support": 0,
+                "contradict": 12,
+                "scope_gap": 0,
+                "irrelevant": 12
+              }
+            },
+            "latency_ms": {
+              "count": 96,
+              "p50": 919.0149584901519,
+              "p95": 968.9913960755803
+            },
+            "critical_recall_json_gate": false,
+            "family_accuracy": {
+              "PP-FT-D2-F09-01": 0.625,
+              "PP-FT-D2-F09-02": 0.75,
+              "PP-FT-D2-F09-03": 0.625,
+              "PP-FT-D2-F09-04": 0.75,
+              "PP-FT-D2-F10-01": 0.625,
+              "PP-FT-D2-F10-02": 0.75,
+              "PP-FT-D2-F10-03": 0.75,
+              "PP-FT-D2-F10-04": 0.75,
+              "PP-FT-D2-F11-01": 0.625,
+              "PP-FT-D2-F11-02": 0.625,
+              "PP-FT-D2-F11-03": 0.625,
+              "PP-FT-D2-F11-04": 0.625
+            }
+          },
+          "output": "/Users/mun/Projects/productpulse-multi-agent/experiments/evidence_relation_classifier/outputs/audit-20261120-hard_dev-remove.jsonl",
+          "output_sha256": "3d92b186fa0370bfeae68059662671cbd47365283c0ce9e08cdca3224db2c2a1",
+          "manifest_sha256": "5b9cb9556028b770b93350c98f9d223f0f807218123e2c8f4a4998c6f1bdbb08"
+        }
+      },
+      "flips": [
+        {
+          "sample_id": "PP-FT-D2-F09-01-P01",
+          "gold": "support",
+          "keep": "support",
+          "remove": "contradict",
+          "family": "PP-FT-D2-F09-01"
+        },
+        {
+          "sample_id": "PP-FT-D2-F09-03-P01",
+          "gold": "support",
+          "keep": "support",
+          "remove": "contradict",
+          "family": "PP-FT-D2-F09-03"
+        },
+        {
+          "sample_id": "PP-FT-D2-F10-01-P01",
+          "gold": "support",
+          "keep": "support",
+          "remove": "contradict",
+          "family": "PP-FT-D2-F10-01"
+        },
+        {
+          "sample_id": "PP-FT-D2-F11-01-P01",
+          "gold": "support",
+          "keep": "support",
+          "remove": "contradict",
+          "family": "PP-FT-D2-F11-01"
+        },
+        {
+          "sample_id": "PP-FT-D2-F11-01-P08",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D2-F11-01"
+        },
+        {
+          "sample_id": "PP-FT-D2-F11-04-P01",
+          "gold": "support",
+          "keep": "support",
+          "remove": "contradict",
+          "family": "PP-FT-D2-F11-04"
+        },
+        {
+          "sample_id": "PP-FT-D2-F11-04-P08",
+          "gold": "irrelevant",
+          "keep": "irrelevant",
+          "remove": "contradict",
+          "family": "PP-FT-D2-F11-04"
+        }
+      ],
+      "flip_count": 7,
+      "sample_count": 96
+    }
+  },
+  "paid_api_calls": 0,
+  "retrained": false,
+  "frozen_assets": {
+    "model_assets": {
+      "README.md": "748c964f9b7e5f2c3770ce013bbc0153be7c54311d9692c343b6188eefe77ac6",
+      "chat_template.jinja": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "config.json": "60eef70aeb7fa7d1f9a6d45069cc7ff0f5a11139155a96aaf9d3991c5d24e58a",
+      "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+      "model.safetensors": "c36f6f1e992e4dbb6ad3620b3f3397e73371ff538e84f7fd3384aeb486708f79",
+      "model.safetensors.index.json": "b2e5b0437ba3dd97c262018713af2fea5c010a8a95d6e24ee6dd045f4cac8ce0",
+      "tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "tokenizer_config.json": "5aa5069e1b0c0d623ce38e0df387e506b843e5c4d612a36d2e79e46a400e6450"
+    },
+    "adapter_assets": {
+      "0000096_adapters.safetensors": "eafdf81ea49150f4e35d49ead53b31d706d91c46e03c0a121e29a2bd57333feb",
+      "adapter_config.json": "7c942ea688daa9c0fadf9c137416ae7ddaa3fc4e7f804e875be7336cbc40cf57",
+      "adapters.safetensors": "eafdf81ea49150f4e35d49ead53b31d706d91c46e03c0a121e29a2bd57333feb"
+    },
+    "environment": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.30.7",
+      "python": "3.13.9",
+      "tokenizers": "0.23.3",
+      "transformers": "5.23.0"
+    },
+    "code_hashes": {
+      "__init__.py": "02901cb8782dcf40eb38bd3bfaf4011400def8826d8c94a5794df96baa3d079e",
+      "audit_tokens.py": "cfe864aa1f7ac6b67a263ea9839d1e7c5d5d616396a05a87a17304fb3a4a1c66",
+      "dataset_builder.py": "59b02fe8a168b658fbcaffa66d118328f5f47d54313aa99cb3565329e06296d7",
+      "evaluate.py": "ee78999c4089766100b26e700242e995a29b649e43dbda517945653ba5d448cd",
+      "export_mlx.py": "d42ac8af9fb90e8cdd870ef861a9b8d33d4feccb579cea9493dec32fc3ddd812",
+      "export_mlx_v2.py": "a87edbe7bc4d7d6972d3c677737c31a269ef81bb6e61f582ec979d2617bf206e",
+      "export_mlx_v3.py": "bab2ced439555c7c7842cd1db1cf27bbe0bfcbe10d129223d7317b404fd61ba0",
+      "export_mlx_v4.py": "f19c815895fd672ac835b6b2309901cf6f6a48e17156db27fe7835bd2a7bc394",
+      "export_mlx_v5.py": "521600cc65cbfbec69be70496b12b57d6342957bb2357ce93f5ed891696036b2",
+      "hardcase_builder.py": "95ecd9f52161cd4d29041509a0d54067f5da6a45a7d050de3fa3b5542d45ba12",
+      "metrics.py": "e19ab3781fd13419b34c0bd92eb557c16df5ff0c8581c0d46084e91620120490",
+      "predict_local.py": "8a5ffb9385a4b7c7411e26804cce3d12ccdca0a1fe21ba637c297e82a114552f",
+      "predict_mlx.py": "f274a90e72c1825612c37c8165344bd96d7f5185fa7af778a4c15fd5f8374c8f",
+      "remediation2_builder.py": "287e5b36fd3950494a17bb3f128b511e84ecb94f0eec77799614fc518c672756",
+      "remediation_builder.py": "f75ed1ac0b7aa695f81bc069923f6b5f87e6b2689b2bd9679952195bb7f26d57",
+      "rule_baseline.py": "fad0d2c036e856a798cd9c9fc035286fbc209d853230d5b77586b3e5a7c28053",
+      "run_record.py": "819cd113e9e89ffdf03d9e4d1d31e90ea447622bc1a350c9e5ce050494abcbf6",
+      "schema.py": "2738fcf42fa81b882c66b49de6710e7d83e4fc354a727ac7fa993488960ccbb5",
+      "train_lora.py": "75ab9aaff99745b9f8911ea69767079f79b715c32ac41953b731e8a3a0fb1688",
+      "validate.py": "4f6ed80acefa7c4cbdc623cbf5cb95331c72424666016074565e3a935cb13f29",
+      "validate_hardcases.py": "e030199b9954d5ff904d379795b7ad6ce029343f04e523741fe56960d07a8dbc"
+    },
+    "decoding": {
+      "enable_thinking": false,
+      "sampler": "mlx default argmax"
+    }
+  },
+  "formal_test_status": "Deferred: no promoted candidate; three training seeds absent"
+}

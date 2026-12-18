@@ -1,0 +1,15 @@
+{
+  "dataset_id": "PP-FT-D4",
+  "families": 32,
+  "files_sha256": {
+    "remediation_train.jsonl": "e986ef392b43269ad1773d3bb5ab3730e1b78dd58942ed19eb2f2e8f0ab1bb7e"
+  },
+  "labels": {
+    "contradict": 64,
+    "support": 64
+  },
+  "pp_ft_t_assets_read": false,
+  "pp_h2_assets_read": false,
+  "samples": 128,
+  "status": "development_remediation"
+}

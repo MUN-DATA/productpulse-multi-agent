@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.2",
+  "suite_id": "productpulse-independent-holdout-pp-h2",
+  "reviewer": "REPLACE_WITH_REVIEWER_OR_CODEX_ASSISTED_METHOD",
+  "review_method": "Do not claim independent blind review unless the reviewer did not participate in development.",
+  "reviewed_ids": [],
+  "stage_reviews": {
+    "raw_model": {"reviewed_ids": [], "top1_fail": [], "top3_fail": [], "notes": {}},
+    "pre_governance": {"reviewed_ids": [], "top1_fail": [], "top3_fail": [], "notes": {}},
+    "governed_final": {"reviewed_ids": [], "top1_fail": [], "top3_fail": [], "notes": {}}
+  },
+  "hitl_unassessable_raw_pre_ids": [],
+  "top1_fail": [],
+  "top3_fail": [],
+  "evidence_minor": [],
+  "evidence_fail": [],
+  "conflict_minor": [],
+  "conflict_fail": [],
+  "causal_minor": [],
+  "causal_fail": [],
+  "decision_minor": [],
+  "decision_fail": [],
+  "notes": {}
+}

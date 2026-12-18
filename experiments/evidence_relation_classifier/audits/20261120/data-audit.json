@@ -1,0 +1,1822 @@
+{
+  "files_sha256": {
+    "data/train.jsonl": "00180172ed07b8ad62129483359a74a825aa72d92c26f14c41482696a8ec28e1",
+    "data/dev.jsonl": "f7c9799e0708b34d416f8e2cc0522ea0600001b6c7d58e75fc466fff541abc9f",
+    "data_v2/hard_train.jsonl": "c037e8e8dbc62e0d6aaf9af47eb882d086a8845ef613f52f210e501496742bc3",
+    "data_v2/hard_dev.jsonl": "de9865e1654cc88055bd91b3c40469c6940dfc13127fe15554defd6bc96ec0b1",
+    "data_v4/remediation_train.jsonl": "e986ef392b43269ad1773d3bb5ab3730e1b78dd58942ed19eb2f2e8f0ab1bb7e",
+    "data_v5/remediation2_train.jsonl": "df716da0173cd7ff8e029272ca5f737ef8c4080ff41d5abfa3fee74d7a819ee2"
+  },
+  "full_train": {
+    "samples": 768,
+    "families": [
+      "PP-FT-D-F01-01",
+      "PP-FT-D-F01-02",
+      "PP-FT-D-F01-03",
+      "PP-FT-D-F01-04",
+      "PP-FT-D-F02-01",
+      "PP-FT-D-F02-02",
+      "PP-FT-D-F02-03",
+      "PP-FT-D-F02-04",
+      "PP-FT-D-F03-01",
+      "PP-FT-D-F03-02",
+      "PP-FT-D-F03-03",
+      "PP-FT-D-F03-04",
+      "PP-FT-D-F04-01",
+      "PP-FT-D-F04-02",
+      "PP-FT-D-F04-03",
+      "PP-FT-D-F04-04",
+      "PP-FT-D-F05-01",
+      "PP-FT-D-F05-02",
+      "PP-FT-D-F05-03",
+      "PP-FT-D-F05-04",
+      "PP-FT-D-F06-01",
+      "PP-FT-D-F06-02",
+      "PP-FT-D-F06-03",
+      "PP-FT-D-F06-04",
+      "PP-FT-D-F07-01",
+      "PP-FT-D-F07-02",
+      "PP-FT-D-F07-03",
+      "PP-FT-D-F07-04",
+      "PP-FT-D-F08-01",
+      "PP-FT-D-F08-02",
+      "PP-FT-D-F08-03",
+      "PP-FT-D-F08-04",
+      "PP-FT-D-F09-01",
+      "PP-FT-D-F09-02",
+      "PP-FT-D-F09-03",
+      "PP-FT-D-F09-04",
+      "PP-FT-D-F10-01",
+      "PP-FT-D-F10-02",
+      "PP-FT-D-F10-03",
+      "PP-FT-D-F10-04",
+      "PP-FT-D-F11-01",
+      "PP-FT-D-F11-02",
+      "PP-FT-D-F11-03",
+      "PP-FT-D-F11-04",
+      "PP-FT-D-F12-01",
+      "PP-FT-D-F12-02",
+      "PP-FT-D-F12-03",
+      "PP-FT-D-F12-04",
+      "PP-FT-D-F13-01",
+      "PP-FT-D-F13-02",
+      "PP-FT-D-F13-03",
+      "PP-FT-D-F13-04",
+      "PP-FT-D-F14-01",
+      "PP-FT-D-F14-02",
+      "PP-FT-D-F14-03",
+      "PP-FT-D-F14-04",
+      "PP-FT-D-F15-01",
+      "PP-FT-D-F15-02",
+      "PP-FT-D-F15-03",
+      "PP-FT-D-F15-04",
+      "PP-FT-D-F16-01",
+      "PP-FT-D-F16-02",
+      "PP-FT-D-F16-03",
+      "PP-FT-D-F16-04"
+    ],
+    "features": {
+      "checkout_reminder": 48,
+      "search_filter": 48,
+      "onboarding_tooltip": 48,
+      "image_uploader": 48,
+      "notification_center": 48,
+      "address_autofill": 48,
+      "coupon_wallet": 48,
+      "subscription_pause": 48,
+      "review_composer": 48,
+      "chat_attachment": 48,
+      "delivery_tracker": 48,
+      "wishlist_share": 48,
+      "profile_avatar": 48,
+      "password_reset": 48,
+      "invoice_download": 48,
+      "accessibility_reader": 48
+    },
+    "labels": {
+      "support": 192,
+      "contradict": 192,
+      "scope_gap": 192,
+      "irrelevant": 192
+    }
+  },
+  "historical_replay": {
+    "samples": 256,
+    "families": [
+      "PP-FT-D-F01-01",
+      "PP-FT-D-F01-02",
+      "PP-FT-D-F01-03",
+      "PP-FT-D-F01-04",
+      "PP-FT-D-F02-01",
+      "PP-FT-D-F02-02",
+      "PP-FT-D-F02-03",
+      "PP-FT-D-F02-04",
+      "PP-FT-D-F03-01",
+      "PP-FT-D-F03-02",
+      "PP-FT-D-F03-03",
+      "PP-FT-D-F03-04",
+      "PP-FT-D-F04-01",
+      "PP-FT-D-F04-02",
+      "PP-FT-D-F04-03",
+      "PP-FT-D-F04-04",
+      "PP-FT-D-F05-01",
+      "PP-FT-D-F05-02",
+      "PP-FT-D-F05-03",
+      "PP-FT-D-F05-04",
+      "PP-FT-D-F06-01",
+      "PP-FT-D-F06-02"
+    ],
+    "features": {
+      "checkout_reminder": 48,
+      "search_filter": 48,
+      "onboarding_tooltip": 48,
+      "image_uploader": 48,
+      "notification_center": 48,
+      "address_autofill": 16
+    },
+    "labels": {
+      "support": 64,
+      "contradict": 64,
+      "scope_gap": 64,
+      "irrelevant": 64
+    }
+  },
+  "uncovered_train_families": [
+    "PP-FT-D-F06-03",
+    "PP-FT-D-F06-04",
+    "PP-FT-D-F07-01",
+    "PP-FT-D-F07-02",
+    "PP-FT-D-F07-03",
+    "PP-FT-D-F07-04",
+    "PP-FT-D-F08-01",
+    "PP-FT-D-F08-02",
+    "PP-FT-D-F08-03",
+    "PP-FT-D-F08-04",
+    "PP-FT-D-F09-01",
+    "PP-FT-D-F09-02",
+    "PP-FT-D-F09-03",
+    "PP-FT-D-F09-04",
+    "PP-FT-D-F10-01",
+    "PP-FT-D-F10-02",
+    "PP-FT-D-F10-03",
+    "PP-FT-D-F10-04",
+    "PP-FT-D-F11-01",
+    "PP-FT-D-F11-02",
+    "PP-FT-D-F11-03",
+    "PP-FT-D-F11-04",
+    "PP-FT-D-F12-01",
+    "PP-FT-D-F12-02",
+    "PP-FT-D-F12-03",
+    "PP-FT-D-F12-04",
+    "PP-FT-D-F13-01",
+    "PP-FT-D-F13-02",
+    "PP-FT-D-F13-03",
+    "PP-FT-D-F13-04",
+    "PP-FT-D-F14-01",
+    "PP-FT-D-F14-02",
+    "PP-FT-D-F14-03",
+    "PP-FT-D-F14-04",
+    "PP-FT-D-F15-01",
+    "PP-FT-D-F15-02",
+    "PP-FT-D-F15-03",
+    "PP-FT-D-F15-04",
+    "PP-FT-D-F16-01",
+    "PP-FT-D-F16-02",
+    "PP-FT-D-F16-03",
+    "PP-FT-D-F16-04"
+  ],
+  "augmentation_ancestry": [
+    {
+      "sample_id": "PP-FT-D4-F01-01-P01",
+      "source_sample_id": "PP-FT-D2-F01-01-P01",
+      "source_family_id": "PP-FT-D2-F01-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-01-P02",
+      "source_sample_id": "PP-FT-D2-F01-01-P01",
+      "source_family_id": "PP-FT-D2-F01-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-01-P03",
+      "source_sample_id": "PP-FT-D2-F01-01-P03",
+      "source_family_id": "PP-FT-D2-F01-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-01-P04",
+      "source_sample_id": "PP-FT-D2-F01-01-P03",
+      "source_family_id": "PP-FT-D2-F01-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-02-P01",
+      "source_sample_id": "PP-FT-D2-F01-02-P01",
+      "source_family_id": "PP-FT-D2-F01-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-02-P02",
+      "source_sample_id": "PP-FT-D2-F01-02-P01",
+      "source_family_id": "PP-FT-D2-F01-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-02-P03",
+      "source_sample_id": "PP-FT-D2-F01-02-P03",
+      "source_family_id": "PP-FT-D2-F01-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-02-P04",
+      "source_sample_id": "PP-FT-D2-F01-02-P03",
+      "source_family_id": "PP-FT-D2-F01-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-03-P01",
+      "source_sample_id": "PP-FT-D2-F01-03-P01",
+      "source_family_id": "PP-FT-D2-F01-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-03-P02",
+      "source_sample_id": "PP-FT-D2-F01-03-P01",
+      "source_family_id": "PP-FT-D2-F01-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-03-P03",
+      "source_sample_id": "PP-FT-D2-F01-03-P03",
+      "source_family_id": "PP-FT-D2-F01-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-03-P04",
+      "source_sample_id": "PP-FT-D2-F01-03-P03",
+      "source_family_id": "PP-FT-D2-F01-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-04-P01",
+      "source_sample_id": "PP-FT-D2-F01-04-P01",
+      "source_family_id": "PP-FT-D2-F01-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-04-P02",
+      "source_sample_id": "PP-FT-D2-F01-04-P01",
+      "source_family_id": "PP-FT-D2-F01-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-04-P03",
+      "source_sample_id": "PP-FT-D2-F01-04-P03",
+      "source_family_id": "PP-FT-D2-F01-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F01-04-P04",
+      "source_sample_id": "PP-FT-D2-F01-04-P03",
+      "source_family_id": "PP-FT-D2-F01-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-01-P01",
+      "source_sample_id": "PP-FT-D2-F02-01-P01",
+      "source_family_id": "PP-FT-D2-F02-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-01-P02",
+      "source_sample_id": "PP-FT-D2-F02-01-P01",
+      "source_family_id": "PP-FT-D2-F02-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-01-P03",
+      "source_sample_id": "PP-FT-D2-F02-01-P03",
+      "source_family_id": "PP-FT-D2-F02-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-01-P04",
+      "source_sample_id": "PP-FT-D2-F02-01-P03",
+      "source_family_id": "PP-FT-D2-F02-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-02-P01",
+      "source_sample_id": "PP-FT-D2-F02-02-P01",
+      "source_family_id": "PP-FT-D2-F02-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-02-P02",
+      "source_sample_id": "PP-FT-D2-F02-02-P01",
+      "source_family_id": "PP-FT-D2-F02-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-02-P03",
+      "source_sample_id": "PP-FT-D2-F02-02-P03",
+      "source_family_id": "PP-FT-D2-F02-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-02-P04",
+      "source_sample_id": "PP-FT-D2-F02-02-P03",
+      "source_family_id": "PP-FT-D2-F02-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-03-P01",
+      "source_sample_id": "PP-FT-D2-F02-03-P01",
+      "source_family_id": "PP-FT-D2-F02-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-03-P02",
+      "source_sample_id": "PP-FT-D2-F02-03-P01",
+      "source_family_id": "PP-FT-D2-F02-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-03-P03",
+      "source_sample_id": "PP-FT-D2-F02-03-P03",
+      "source_family_id": "PP-FT-D2-F02-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-03-P04",
+      "source_sample_id": "PP-FT-D2-F02-03-P03",
+      "source_family_id": "PP-FT-D2-F02-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-04-P01",
+      "source_sample_id": "PP-FT-D2-F02-04-P01",
+      "source_family_id": "PP-FT-D2-F02-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-04-P02",
+      "source_sample_id": "PP-FT-D2-F02-04-P01",
+      "source_family_id": "PP-FT-D2-F02-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-04-P03",
+      "source_sample_id": "PP-FT-D2-F02-04-P03",
+      "source_family_id": "PP-FT-D2-F02-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F02-04-P04",
+      "source_sample_id": "PP-FT-D2-F02-04-P03",
+      "source_family_id": "PP-FT-D2-F02-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-01-P01",
+      "source_sample_id": "PP-FT-D2-F03-01-P01",
+      "source_family_id": "PP-FT-D2-F03-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-01-P02",
+      "source_sample_id": "PP-FT-D2-F03-01-P01",
+      "source_family_id": "PP-FT-D2-F03-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-01-P03",
+      "source_sample_id": "PP-FT-D2-F03-01-P03",
+      "source_family_id": "PP-FT-D2-F03-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-01-P04",
+      "source_sample_id": "PP-FT-D2-F03-01-P03",
+      "source_family_id": "PP-FT-D2-F03-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-02-P01",
+      "source_sample_id": "PP-FT-D2-F03-02-P01",
+      "source_family_id": "PP-FT-D2-F03-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-02-P02",
+      "source_sample_id": "PP-FT-D2-F03-02-P01",
+      "source_family_id": "PP-FT-D2-F03-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-02-P03",
+      "source_sample_id": "PP-FT-D2-F03-02-P03",
+      "source_family_id": "PP-FT-D2-F03-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-02-P04",
+      "source_sample_id": "PP-FT-D2-F03-02-P03",
+      "source_family_id": "PP-FT-D2-F03-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-03-P01",
+      "source_sample_id": "PP-FT-D2-F03-03-P01",
+      "source_family_id": "PP-FT-D2-F03-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-03-P02",
+      "source_sample_id": "PP-FT-D2-F03-03-P01",
+      "source_family_id": "PP-FT-D2-F03-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-03-P03",
+      "source_sample_id": "PP-FT-D2-F03-03-P03",
+      "source_family_id": "PP-FT-D2-F03-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-03-P04",
+      "source_sample_id": "PP-FT-D2-F03-03-P03",
+      "source_family_id": "PP-FT-D2-F03-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-04-P01",
+      "source_sample_id": "PP-FT-D2-F03-04-P01",
+      "source_family_id": "PP-FT-D2-F03-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-04-P02",
+      "source_sample_id": "PP-FT-D2-F03-04-P01",
+      "source_family_id": "PP-FT-D2-F03-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-04-P03",
+      "source_sample_id": "PP-FT-D2-F03-04-P03",
+      "source_family_id": "PP-FT-D2-F03-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F03-04-P04",
+      "source_sample_id": "PP-FT-D2-F03-04-P03",
+      "source_family_id": "PP-FT-D2-F03-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-01-P01",
+      "source_sample_id": "PP-FT-D2-F04-01-P01",
+      "source_family_id": "PP-FT-D2-F04-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-01-P02",
+      "source_sample_id": "PP-FT-D2-F04-01-P01",
+      "source_family_id": "PP-FT-D2-F04-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-01-P03",
+      "source_sample_id": "PP-FT-D2-F04-01-P03",
+      "source_family_id": "PP-FT-D2-F04-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-01-P04",
+      "source_sample_id": "PP-FT-D2-F04-01-P03",
+      "source_family_id": "PP-FT-D2-F04-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-02-P01",
+      "source_sample_id": "PP-FT-D2-F04-02-P01",
+      "source_family_id": "PP-FT-D2-F04-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-02-P02",
+      "source_sample_id": "PP-FT-D2-F04-02-P01",
+      "source_family_id": "PP-FT-D2-F04-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-02-P03",
+      "source_sample_id": "PP-FT-D2-F04-02-P03",
+      "source_family_id": "PP-FT-D2-F04-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-02-P04",
+      "source_sample_id": "PP-FT-D2-F04-02-P03",
+      "source_family_id": "PP-FT-D2-F04-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-03-P01",
+      "source_sample_id": "PP-FT-D2-F04-03-P01",
+      "source_family_id": "PP-FT-D2-F04-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-03-P02",
+      "source_sample_id": "PP-FT-D2-F04-03-P01",
+      "source_family_id": "PP-FT-D2-F04-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-03-P03",
+      "source_sample_id": "PP-FT-D2-F04-03-P03",
+      "source_family_id": "PP-FT-D2-F04-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-03-P04",
+      "source_sample_id": "PP-FT-D2-F04-03-P03",
+      "source_family_id": "PP-FT-D2-F04-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-04-P01",
+      "source_sample_id": "PP-FT-D2-F04-04-P01",
+      "source_family_id": "PP-FT-D2-F04-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-04-P02",
+      "source_sample_id": "PP-FT-D2-F04-04-P01",
+      "source_family_id": "PP-FT-D2-F04-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-04-P03",
+      "source_sample_id": "PP-FT-D2-F04-04-P03",
+      "source_family_id": "PP-FT-D2-F04-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F04-04-P04",
+      "source_sample_id": "PP-FT-D2-F04-04-P03",
+      "source_family_id": "PP-FT-D2-F04-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-01-P01",
+      "source_sample_id": "PP-FT-D2-F05-01-P01",
+      "source_family_id": "PP-FT-D2-F05-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-01-P02",
+      "source_sample_id": "PP-FT-D2-F05-01-P01",
+      "source_family_id": "PP-FT-D2-F05-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-01-P03",
+      "source_sample_id": "PP-FT-D2-F05-01-P03",
+      "source_family_id": "PP-FT-D2-F05-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-01-P04",
+      "source_sample_id": "PP-FT-D2-F05-01-P03",
+      "source_family_id": "PP-FT-D2-F05-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-02-P01",
+      "source_sample_id": "PP-FT-D2-F05-02-P01",
+      "source_family_id": "PP-FT-D2-F05-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-02-P02",
+      "source_sample_id": "PP-FT-D2-F05-02-P01",
+      "source_family_id": "PP-FT-D2-F05-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-02-P03",
+      "source_sample_id": "PP-FT-D2-F05-02-P03",
+      "source_family_id": "PP-FT-D2-F05-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-02-P04",
+      "source_sample_id": "PP-FT-D2-F05-02-P03",
+      "source_family_id": "PP-FT-D2-F05-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-03-P01",
+      "source_sample_id": "PP-FT-D2-F05-03-P01",
+      "source_family_id": "PP-FT-D2-F05-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-03-P02",
+      "source_sample_id": "PP-FT-D2-F05-03-P01",
+      "source_family_id": "PP-FT-D2-F05-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-03-P03",
+      "source_sample_id": "PP-FT-D2-F05-03-P03",
+      "source_family_id": "PP-FT-D2-F05-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-03-P04",
+      "source_sample_id": "PP-FT-D2-F05-03-P03",
+      "source_family_id": "PP-FT-D2-F05-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-04-P01",
+      "source_sample_id": "PP-FT-D2-F05-04-P01",
+      "source_family_id": "PP-FT-D2-F05-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-04-P02",
+      "source_sample_id": "PP-FT-D2-F05-04-P01",
+      "source_family_id": "PP-FT-D2-F05-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-04-P03",
+      "source_sample_id": "PP-FT-D2-F05-04-P03",
+      "source_family_id": "PP-FT-D2-F05-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F05-04-P04",
+      "source_sample_id": "PP-FT-D2-F05-04-P03",
+      "source_family_id": "PP-FT-D2-F05-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-01-P01",
+      "source_sample_id": "PP-FT-D2-F06-01-P01",
+      "source_family_id": "PP-FT-D2-F06-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-01-P02",
+      "source_sample_id": "PP-FT-D2-F06-01-P01",
+      "source_family_id": "PP-FT-D2-F06-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-01-P03",
+      "source_sample_id": "PP-FT-D2-F06-01-P03",
+      "source_family_id": "PP-FT-D2-F06-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-01-P04",
+      "source_sample_id": "PP-FT-D2-F06-01-P03",
+      "source_family_id": "PP-FT-D2-F06-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-02-P01",
+      "source_sample_id": "PP-FT-D2-F06-02-P01",
+      "source_family_id": "PP-FT-D2-F06-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-02-P02",
+      "source_sample_id": "PP-FT-D2-F06-02-P01",
+      "source_family_id": "PP-FT-D2-F06-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-02-P03",
+      "source_sample_id": "PP-FT-D2-F06-02-P03",
+      "source_family_id": "PP-FT-D2-F06-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-02-P04",
+      "source_sample_id": "PP-FT-D2-F06-02-P03",
+      "source_family_id": "PP-FT-D2-F06-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-03-P01",
+      "source_sample_id": "PP-FT-D2-F06-03-P01",
+      "source_family_id": "PP-FT-D2-F06-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-03-P02",
+      "source_sample_id": "PP-FT-D2-F06-03-P01",
+      "source_family_id": "PP-FT-D2-F06-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-03-P03",
+      "source_sample_id": "PP-FT-D2-F06-03-P03",
+      "source_family_id": "PP-FT-D2-F06-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-03-P04",
+      "source_sample_id": "PP-FT-D2-F06-03-P03",
+      "source_family_id": "PP-FT-D2-F06-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-04-P01",
+      "source_sample_id": "PP-FT-D2-F06-04-P01",
+      "source_family_id": "PP-FT-D2-F06-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-04-P02",
+      "source_sample_id": "PP-FT-D2-F06-04-P01",
+      "source_family_id": "PP-FT-D2-F06-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-04-P03",
+      "source_sample_id": "PP-FT-D2-F06-04-P03",
+      "source_family_id": "PP-FT-D2-F06-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F06-04-P04",
+      "source_sample_id": "PP-FT-D2-F06-04-P03",
+      "source_family_id": "PP-FT-D2-F06-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-01-P01",
+      "source_sample_id": "PP-FT-D2-F07-01-P01",
+      "source_family_id": "PP-FT-D2-F07-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-01-P02",
+      "source_sample_id": "PP-FT-D2-F07-01-P01",
+      "source_family_id": "PP-FT-D2-F07-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-01-P03",
+      "source_sample_id": "PP-FT-D2-F07-01-P03",
+      "source_family_id": "PP-FT-D2-F07-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-01-P04",
+      "source_sample_id": "PP-FT-D2-F07-01-P03",
+      "source_family_id": "PP-FT-D2-F07-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-02-P01",
+      "source_sample_id": "PP-FT-D2-F07-02-P01",
+      "source_family_id": "PP-FT-D2-F07-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-02-P02",
+      "source_sample_id": "PP-FT-D2-F07-02-P01",
+      "source_family_id": "PP-FT-D2-F07-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-02-P03",
+      "source_sample_id": "PP-FT-D2-F07-02-P03",
+      "source_family_id": "PP-FT-D2-F07-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-02-P04",
+      "source_sample_id": "PP-FT-D2-F07-02-P03",
+      "source_family_id": "PP-FT-D2-F07-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-03-P01",
+      "source_sample_id": "PP-FT-D2-F07-03-P01",
+      "source_family_id": "PP-FT-D2-F07-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-03-P02",
+      "source_sample_id": "PP-FT-D2-F07-03-P01",
+      "source_family_id": "PP-FT-D2-F07-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-03-P03",
+      "source_sample_id": "PP-FT-D2-F07-03-P03",
+      "source_family_id": "PP-FT-D2-F07-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-03-P04",
+      "source_sample_id": "PP-FT-D2-F07-03-P03",
+      "source_family_id": "PP-FT-D2-F07-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-04-P01",
+      "source_sample_id": "PP-FT-D2-F07-04-P01",
+      "source_family_id": "PP-FT-D2-F07-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-04-P02",
+      "source_sample_id": "PP-FT-D2-F07-04-P01",
+      "source_family_id": "PP-FT-D2-F07-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-04-P03",
+      "source_sample_id": "PP-FT-D2-F07-04-P03",
+      "source_family_id": "PP-FT-D2-F07-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F07-04-P04",
+      "source_sample_id": "PP-FT-D2-F07-04-P03",
+      "source_family_id": "PP-FT-D2-F07-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-01-P01",
+      "source_sample_id": "PP-FT-D2-F08-01-P01",
+      "source_family_id": "PP-FT-D2-F08-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-01-P02",
+      "source_sample_id": "PP-FT-D2-F08-01-P01",
+      "source_family_id": "PP-FT-D2-F08-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-01-P03",
+      "source_sample_id": "PP-FT-D2-F08-01-P03",
+      "source_family_id": "PP-FT-D2-F08-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-01-P04",
+      "source_sample_id": "PP-FT-D2-F08-01-P03",
+      "source_family_id": "PP-FT-D2-F08-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-02-P01",
+      "source_sample_id": "PP-FT-D2-F08-02-P01",
+      "source_family_id": "PP-FT-D2-F08-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-02-P02",
+      "source_sample_id": "PP-FT-D2-F08-02-P01",
+      "source_family_id": "PP-FT-D2-F08-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-02-P03",
+      "source_sample_id": "PP-FT-D2-F08-02-P03",
+      "source_family_id": "PP-FT-D2-F08-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-02-P04",
+      "source_sample_id": "PP-FT-D2-F08-02-P03",
+      "source_family_id": "PP-FT-D2-F08-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-03-P01",
+      "source_sample_id": "PP-FT-D2-F08-03-P01",
+      "source_family_id": "PP-FT-D2-F08-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-03-P02",
+      "source_sample_id": "PP-FT-D2-F08-03-P01",
+      "source_family_id": "PP-FT-D2-F08-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-03-P03",
+      "source_sample_id": "PP-FT-D2-F08-03-P03",
+      "source_family_id": "PP-FT-D2-F08-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-03-P04",
+      "source_sample_id": "PP-FT-D2-F08-03-P03",
+      "source_family_id": "PP-FT-D2-F08-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-04-P01",
+      "source_sample_id": "PP-FT-D2-F08-04-P01",
+      "source_family_id": "PP-FT-D2-F08-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-04-P02",
+      "source_sample_id": "PP-FT-D2-F08-04-P01",
+      "source_family_id": "PP-FT-D2-F08-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-04-P03",
+      "source_sample_id": "PP-FT-D2-F08-04-P03",
+      "source_family_id": "PP-FT-D2-F08-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D4-F08-04-P04",
+      "source_sample_id": "PP-FT-D2-F08-04-P03",
+      "source_family_id": "PP-FT-D2-F08-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-01-P01",
+      "source_sample_id": "PP-FT-D2-F01-01-P04",
+      "source_family_id": "PP-FT-D2-F01-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-01-P02",
+      "source_sample_id": "PP-FT-D2-F01-01-P04",
+      "source_family_id": "PP-FT-D2-F01-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-01-P03",
+      "source_sample_id": "PP-FT-D2-F01-01-P08",
+      "source_family_id": "PP-FT-D2-F01-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-01-P04",
+      "source_sample_id": "PP-FT-D2-F01-01-P08",
+      "source_family_id": "PP-FT-D2-F01-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-02-P01",
+      "source_sample_id": "PP-FT-D2-F01-02-P04",
+      "source_family_id": "PP-FT-D2-F01-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-02-P02",
+      "source_sample_id": "PP-FT-D2-F01-02-P04",
+      "source_family_id": "PP-FT-D2-F01-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-02-P03",
+      "source_sample_id": "PP-FT-D2-F01-02-P08",
+      "source_family_id": "PP-FT-D2-F01-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-02-P04",
+      "source_sample_id": "PP-FT-D2-F01-02-P08",
+      "source_family_id": "PP-FT-D2-F01-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-03-P01",
+      "source_sample_id": "PP-FT-D2-F01-03-P04",
+      "source_family_id": "PP-FT-D2-F01-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-03-P02",
+      "source_sample_id": "PP-FT-D2-F01-03-P04",
+      "source_family_id": "PP-FT-D2-F01-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-03-P03",
+      "source_sample_id": "PP-FT-D2-F01-03-P08",
+      "source_family_id": "PP-FT-D2-F01-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-03-P04",
+      "source_sample_id": "PP-FT-D2-F01-03-P08",
+      "source_family_id": "PP-FT-D2-F01-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-04-P01",
+      "source_sample_id": "PP-FT-D2-F01-04-P04",
+      "source_family_id": "PP-FT-D2-F01-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-04-P02",
+      "source_sample_id": "PP-FT-D2-F01-04-P04",
+      "source_family_id": "PP-FT-D2-F01-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-04-P03",
+      "source_sample_id": "PP-FT-D2-F01-04-P08",
+      "source_family_id": "PP-FT-D2-F01-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F01-04-P04",
+      "source_sample_id": "PP-FT-D2-F01-04-P08",
+      "source_family_id": "PP-FT-D2-F01-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-01-P01",
+      "source_sample_id": "PP-FT-D2-F02-01-P04",
+      "source_family_id": "PP-FT-D2-F02-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-01-P02",
+      "source_sample_id": "PP-FT-D2-F02-01-P04",
+      "source_family_id": "PP-FT-D2-F02-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-01-P03",
+      "source_sample_id": "PP-FT-D2-F02-01-P08",
+      "source_family_id": "PP-FT-D2-F02-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-01-P04",
+      "source_sample_id": "PP-FT-D2-F02-01-P08",
+      "source_family_id": "PP-FT-D2-F02-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-02-P01",
+      "source_sample_id": "PP-FT-D2-F02-02-P04",
+      "source_family_id": "PP-FT-D2-F02-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-02-P02",
+      "source_sample_id": "PP-FT-D2-F02-02-P04",
+      "source_family_id": "PP-FT-D2-F02-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-02-P03",
+      "source_sample_id": "PP-FT-D2-F02-02-P08",
+      "source_family_id": "PP-FT-D2-F02-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-02-P04",
+      "source_sample_id": "PP-FT-D2-F02-02-P08",
+      "source_family_id": "PP-FT-D2-F02-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-03-P01",
+      "source_sample_id": "PP-FT-D2-F02-03-P04",
+      "source_family_id": "PP-FT-D2-F02-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-03-P02",
+      "source_sample_id": "PP-FT-D2-F02-03-P04",
+      "source_family_id": "PP-FT-D2-F02-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-03-P03",
+      "source_sample_id": "PP-FT-D2-F02-03-P08",
+      "source_family_id": "PP-FT-D2-F02-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-03-P04",
+      "source_sample_id": "PP-FT-D2-F02-03-P08",
+      "source_family_id": "PP-FT-D2-F02-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-04-P01",
+      "source_sample_id": "PP-FT-D2-F02-04-P04",
+      "source_family_id": "PP-FT-D2-F02-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-04-P02",
+      "source_sample_id": "PP-FT-D2-F02-04-P04",
+      "source_family_id": "PP-FT-D2-F02-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-04-P03",
+      "source_sample_id": "PP-FT-D2-F02-04-P08",
+      "source_family_id": "PP-FT-D2-F02-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F02-04-P04",
+      "source_sample_id": "PP-FT-D2-F02-04-P08",
+      "source_family_id": "PP-FT-D2-F02-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-01-P01",
+      "source_sample_id": "PP-FT-D2-F03-01-P04",
+      "source_family_id": "PP-FT-D2-F03-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-01-P02",
+      "source_sample_id": "PP-FT-D2-F03-01-P04",
+      "source_family_id": "PP-FT-D2-F03-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-01-P03",
+      "source_sample_id": "PP-FT-D2-F03-01-P08",
+      "source_family_id": "PP-FT-D2-F03-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-01-P04",
+      "source_sample_id": "PP-FT-D2-F03-01-P08",
+      "source_family_id": "PP-FT-D2-F03-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-02-P01",
+      "source_sample_id": "PP-FT-D2-F03-02-P04",
+      "source_family_id": "PP-FT-D2-F03-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-02-P02",
+      "source_sample_id": "PP-FT-D2-F03-02-P04",
+      "source_family_id": "PP-FT-D2-F03-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-02-P03",
+      "source_sample_id": "PP-FT-D2-F03-02-P08",
+      "source_family_id": "PP-FT-D2-F03-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-02-P04",
+      "source_sample_id": "PP-FT-D2-F03-02-P08",
+      "source_family_id": "PP-FT-D2-F03-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-03-P01",
+      "source_sample_id": "PP-FT-D2-F03-03-P04",
+      "source_family_id": "PP-FT-D2-F03-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-03-P02",
+      "source_sample_id": "PP-FT-D2-F03-03-P04",
+      "source_family_id": "PP-FT-D2-F03-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-03-P03",
+      "source_sample_id": "PP-FT-D2-F03-03-P08",
+      "source_family_id": "PP-FT-D2-F03-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-03-P04",
+      "source_sample_id": "PP-FT-D2-F03-03-P08",
+      "source_family_id": "PP-FT-D2-F03-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-04-P01",
+      "source_sample_id": "PP-FT-D2-F03-04-P04",
+      "source_family_id": "PP-FT-D2-F03-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-04-P02",
+      "source_sample_id": "PP-FT-D2-F03-04-P04",
+      "source_family_id": "PP-FT-D2-F03-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-04-P03",
+      "source_sample_id": "PP-FT-D2-F03-04-P08",
+      "source_family_id": "PP-FT-D2-F03-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F03-04-P04",
+      "source_sample_id": "PP-FT-D2-F03-04-P08",
+      "source_family_id": "PP-FT-D2-F03-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-01-P01",
+      "source_sample_id": "PP-FT-D2-F04-01-P04",
+      "source_family_id": "PP-FT-D2-F04-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-01-P02",
+      "source_sample_id": "PP-FT-D2-F04-01-P04",
+      "source_family_id": "PP-FT-D2-F04-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-01-P03",
+      "source_sample_id": "PP-FT-D2-F04-01-P08",
+      "source_family_id": "PP-FT-D2-F04-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-01-P04",
+      "source_sample_id": "PP-FT-D2-F04-01-P08",
+      "source_family_id": "PP-FT-D2-F04-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-02-P01",
+      "source_sample_id": "PP-FT-D2-F04-02-P04",
+      "source_family_id": "PP-FT-D2-F04-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-02-P02",
+      "source_sample_id": "PP-FT-D2-F04-02-P04",
+      "source_family_id": "PP-FT-D2-F04-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-02-P03",
+      "source_sample_id": "PP-FT-D2-F04-02-P08",
+      "source_family_id": "PP-FT-D2-F04-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-02-P04",
+      "source_sample_id": "PP-FT-D2-F04-02-P08",
+      "source_family_id": "PP-FT-D2-F04-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-03-P01",
+      "source_sample_id": "PP-FT-D2-F04-03-P04",
+      "source_family_id": "PP-FT-D2-F04-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-03-P02",
+      "source_sample_id": "PP-FT-D2-F04-03-P04",
+      "source_family_id": "PP-FT-D2-F04-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-03-P03",
+      "source_sample_id": "PP-FT-D2-F04-03-P08",
+      "source_family_id": "PP-FT-D2-F04-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-03-P04",
+      "source_sample_id": "PP-FT-D2-F04-03-P08",
+      "source_family_id": "PP-FT-D2-F04-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-04-P01",
+      "source_sample_id": "PP-FT-D2-F04-04-P04",
+      "source_family_id": "PP-FT-D2-F04-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-04-P02",
+      "source_sample_id": "PP-FT-D2-F04-04-P04",
+      "source_family_id": "PP-FT-D2-F04-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-04-P03",
+      "source_sample_id": "PP-FT-D2-F04-04-P08",
+      "source_family_id": "PP-FT-D2-F04-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F04-04-P04",
+      "source_sample_id": "PP-FT-D2-F04-04-P08",
+      "source_family_id": "PP-FT-D2-F04-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-01-P01",
+      "source_sample_id": "PP-FT-D2-F05-01-P04",
+      "source_family_id": "PP-FT-D2-F05-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-01-P02",
+      "source_sample_id": "PP-FT-D2-F05-01-P04",
+      "source_family_id": "PP-FT-D2-F05-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-01-P03",
+      "source_sample_id": "PP-FT-D2-F05-01-P08",
+      "source_family_id": "PP-FT-D2-F05-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-01-P04",
+      "source_sample_id": "PP-FT-D2-F05-01-P08",
+      "source_family_id": "PP-FT-D2-F05-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-02-P01",
+      "source_sample_id": "PP-FT-D2-F05-02-P04",
+      "source_family_id": "PP-FT-D2-F05-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-02-P02",
+      "source_sample_id": "PP-FT-D2-F05-02-P04",
+      "source_family_id": "PP-FT-D2-F05-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-02-P03",
+      "source_sample_id": "PP-FT-D2-F05-02-P08",
+      "source_family_id": "PP-FT-D2-F05-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-02-P04",
+      "source_sample_id": "PP-FT-D2-F05-02-P08",
+      "source_family_id": "PP-FT-D2-F05-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-03-P01",
+      "source_sample_id": "PP-FT-D2-F05-03-P04",
+      "source_family_id": "PP-FT-D2-F05-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-03-P02",
+      "source_sample_id": "PP-FT-D2-F05-03-P04",
+      "source_family_id": "PP-FT-D2-F05-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-03-P03",
+      "source_sample_id": "PP-FT-D2-F05-03-P08",
+      "source_family_id": "PP-FT-D2-F05-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-03-P04",
+      "source_sample_id": "PP-FT-D2-F05-03-P08",
+      "source_family_id": "PP-FT-D2-F05-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-04-P01",
+      "source_sample_id": "PP-FT-D2-F05-04-P04",
+      "source_family_id": "PP-FT-D2-F05-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-04-P02",
+      "source_sample_id": "PP-FT-D2-F05-04-P04",
+      "source_family_id": "PP-FT-D2-F05-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-04-P03",
+      "source_sample_id": "PP-FT-D2-F05-04-P08",
+      "source_family_id": "PP-FT-D2-F05-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F05-04-P04",
+      "source_sample_id": "PP-FT-D2-F05-04-P08",
+      "source_family_id": "PP-FT-D2-F05-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-01-P01",
+      "source_sample_id": "PP-FT-D2-F06-01-P04",
+      "source_family_id": "PP-FT-D2-F06-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-01-P02",
+      "source_sample_id": "PP-FT-D2-F06-01-P04",
+      "source_family_id": "PP-FT-D2-F06-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-01-P03",
+      "source_sample_id": "PP-FT-D2-F06-01-P08",
+      "source_family_id": "PP-FT-D2-F06-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-01-P04",
+      "source_sample_id": "PP-FT-D2-F06-01-P08",
+      "source_family_id": "PP-FT-D2-F06-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-02-P01",
+      "source_sample_id": "PP-FT-D2-F06-02-P04",
+      "source_family_id": "PP-FT-D2-F06-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-02-P02",
+      "source_sample_id": "PP-FT-D2-F06-02-P04",
+      "source_family_id": "PP-FT-D2-F06-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-02-P03",
+      "source_sample_id": "PP-FT-D2-F06-02-P08",
+      "source_family_id": "PP-FT-D2-F06-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-02-P04",
+      "source_sample_id": "PP-FT-D2-F06-02-P08",
+      "source_family_id": "PP-FT-D2-F06-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-03-P01",
+      "source_sample_id": "PP-FT-D2-F06-03-P04",
+      "source_family_id": "PP-FT-D2-F06-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-03-P02",
+      "source_sample_id": "PP-FT-D2-F06-03-P04",
+      "source_family_id": "PP-FT-D2-F06-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-03-P03",
+      "source_sample_id": "PP-FT-D2-F06-03-P08",
+      "source_family_id": "PP-FT-D2-F06-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-03-P04",
+      "source_sample_id": "PP-FT-D2-F06-03-P08",
+      "source_family_id": "PP-FT-D2-F06-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-04-P01",
+      "source_sample_id": "PP-FT-D2-F06-04-P04",
+      "source_family_id": "PP-FT-D2-F06-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-04-P02",
+      "source_sample_id": "PP-FT-D2-F06-04-P04",
+      "source_family_id": "PP-FT-D2-F06-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-04-P03",
+      "source_sample_id": "PP-FT-D2-F06-04-P08",
+      "source_family_id": "PP-FT-D2-F06-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F06-04-P04",
+      "source_sample_id": "PP-FT-D2-F06-04-P08",
+      "source_family_id": "PP-FT-D2-F06-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-01-P01",
+      "source_sample_id": "PP-FT-D2-F07-01-P04",
+      "source_family_id": "PP-FT-D2-F07-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-01-P02",
+      "source_sample_id": "PP-FT-D2-F07-01-P04",
+      "source_family_id": "PP-FT-D2-F07-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-01-P03",
+      "source_sample_id": "PP-FT-D2-F07-01-P08",
+      "source_family_id": "PP-FT-D2-F07-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-01-P04",
+      "source_sample_id": "PP-FT-D2-F07-01-P08",
+      "source_family_id": "PP-FT-D2-F07-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-02-P01",
+      "source_sample_id": "PP-FT-D2-F07-02-P04",
+      "source_family_id": "PP-FT-D2-F07-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-02-P02",
+      "source_sample_id": "PP-FT-D2-F07-02-P04",
+      "source_family_id": "PP-FT-D2-F07-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-02-P03",
+      "source_sample_id": "PP-FT-D2-F07-02-P08",
+      "source_family_id": "PP-FT-D2-F07-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-02-P04",
+      "source_sample_id": "PP-FT-D2-F07-02-P08",
+      "source_family_id": "PP-FT-D2-F07-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-03-P01",
+      "source_sample_id": "PP-FT-D2-F07-03-P04",
+      "source_family_id": "PP-FT-D2-F07-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-03-P02",
+      "source_sample_id": "PP-FT-D2-F07-03-P04",
+      "source_family_id": "PP-FT-D2-F07-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-03-P03",
+      "source_sample_id": "PP-FT-D2-F07-03-P08",
+      "source_family_id": "PP-FT-D2-F07-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-03-P04",
+      "source_sample_id": "PP-FT-D2-F07-03-P08",
+      "source_family_id": "PP-FT-D2-F07-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-04-P01",
+      "source_sample_id": "PP-FT-D2-F07-04-P04",
+      "source_family_id": "PP-FT-D2-F07-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-04-P02",
+      "source_sample_id": "PP-FT-D2-F07-04-P04",
+      "source_family_id": "PP-FT-D2-F07-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-04-P03",
+      "source_sample_id": "PP-FT-D2-F07-04-P08",
+      "source_family_id": "PP-FT-D2-F07-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F07-04-P04",
+      "source_sample_id": "PP-FT-D2-F07-04-P08",
+      "source_family_id": "PP-FT-D2-F07-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-01-P01",
+      "source_sample_id": "PP-FT-D2-F08-01-P04",
+      "source_family_id": "PP-FT-D2-F08-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-01-P02",
+      "source_sample_id": "PP-FT-D2-F08-01-P04",
+      "source_family_id": "PP-FT-D2-F08-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-01-P03",
+      "source_sample_id": "PP-FT-D2-F08-01-P08",
+      "source_family_id": "PP-FT-D2-F08-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-01-P04",
+      "source_sample_id": "PP-FT-D2-F08-01-P08",
+      "source_family_id": "PP-FT-D2-F08-01",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-02-P01",
+      "source_sample_id": "PP-FT-D2-F08-02-P04",
+      "source_family_id": "PP-FT-D2-F08-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-02-P02",
+      "source_sample_id": "PP-FT-D2-F08-02-P04",
+      "source_family_id": "PP-FT-D2-F08-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-02-P03",
+      "source_sample_id": "PP-FT-D2-F08-02-P08",
+      "source_family_id": "PP-FT-D2-F08-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-02-P04",
+      "source_sample_id": "PP-FT-D2-F08-02-P08",
+      "source_family_id": "PP-FT-D2-F08-02",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-03-P01",
+      "source_sample_id": "PP-FT-D2-F08-03-P04",
+      "source_family_id": "PP-FT-D2-F08-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-03-P02",
+      "source_sample_id": "PP-FT-D2-F08-03-P04",
+      "source_family_id": "PP-FT-D2-F08-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-03-P03",
+      "source_sample_id": "PP-FT-D2-F08-03-P08",
+      "source_family_id": "PP-FT-D2-F08-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-03-P04",
+      "source_sample_id": "PP-FT-D2-F08-03-P08",
+      "source_family_id": "PP-FT-D2-F08-03",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-04-P01",
+      "source_sample_id": "PP-FT-D2-F08-04-P04",
+      "source_family_id": "PP-FT-D2-F08-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-04-P02",
+      "source_sample_id": "PP-FT-D2-F08-04-P04",
+      "source_family_id": "PP-FT-D2-F08-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-04-P03",
+      "source_sample_id": "PP-FT-D2-F08-04-P08",
+      "source_family_id": "PP-FT-D2-F08-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    },
+    {
+      "sample_id": "PP-FT-D5-F08-04-P04",
+      "source_sample_id": "PP-FT-D2-F08-04-P08",
+      "source_family_id": "PP-FT-D2-F08-04",
+      "transformation": "training paraphrase; text and limitations replaced"
+    }
+  ],
+  "ancestry_method": "reconstructed from builder mapping; hypothesis and scope verified",
+  "limitations_label_counts": {
+    "train": {
+      "[\"observational comparison; does not alone prove causality\"]": {
+        "support": 64
+      },
+      "[\"self-reported feedback is not a population estimate\"]": {
+        "support": 64
+      },
+      "[\"other changes in the interval remain possible confounders\"]": {
+        "support": 64
+      },
+      "[\"aggregate stability can still hide narrower subsegments\"]": {
+        "contradict": 64
+      },
+      "[\"feedback volume is limited\"]": {
+        "contradict": 64
+      },
+      "[\"a delayed recovery cannot be excluded\"]": {
+        "contradict": 64
+      },
+      "[\"platform does not match the target scope\"]": {
+        "scope_gap": 64
+      },
+      "[\"region does not match the target scope\"]": {
+        "scope_gap": 64
+      },
+      "[\"aggregation may mask the target cohort\"]": {
+        "scope_gap": 64
+      },
+      "[\"different feature and outcome\"]": {
+        "irrelevant": 64
+      },
+      "[\"event does not overlap the investigation window\"]": {
+        "irrelevant": 64
+      },
+      "[\"incident belongs to another component\"]": {
+        "irrelevant": 64
+      }
+    },
+    "dev": {
+      "[\"observational comparison; does not alone prove causality\"]": {
+        "support": 16
+      },
+      "[\"self-reported feedback is not a population estimate\"]": {
+        "support": 16
+      },
+      "[\"other changes in the interval remain possible confounders\"]": {
+        "support": 16
+      },
+      "[\"aggregate stability can still hide narrower subsegments\"]": {
+        "contradict": 16
+      },
+      "[\"feedback volume is limited\"]": {
+        "contradict": 16
+      },
+      "[\"a delayed recovery cannot be excluded\"]": {
+        "contradict": 16
+      },
+      "[\"platform does not match the target scope\"]": {
+        "scope_gap": 16
+      },
+      "[\"region does not match the target scope\"]": {
+        "scope_gap": 16
+      },
+      "[\"aggregation may mask the target cohort\"]": {
+        "scope_gap": 16
+      },
+      "[\"different feature and outcome\"]": {
+        "irrelevant": 16
+      },
+      "[\"event does not overlap the investigation window\"]": {
+        "irrelevant": 16
+      },
+      "[\"incident belongs to another component\"]": {
+        "irrelevant": 16
+      }
+    },
+    "hard_train": {
+      "[\"synthetic paired hard case; does not establish causality\"]": {
+        "support": 64,
+        "contradict": 64,
+        "scope_gap": 64,
+        "irrelevant": 64
+      }
+    },
+    "hard_dev": {
+      "[\"synthetic paired hard case; does not establish causality\"]": {
+        "support": 24,
+        "contradict": 24,
+        "scope_gap": 24,
+        "irrelevant": 24
+      }
+    }
+  },
+  "heldout_assets_read": false
+}

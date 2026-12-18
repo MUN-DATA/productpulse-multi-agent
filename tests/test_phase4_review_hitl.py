@@ -124,6 +124,19 @@ def review_draft(*, blocking_gap: bool = False, citation: str = "behavior:1") ->
     )
 
 
+def test_reviewer_rejects_counter_evidence_as_positive_support() -> None:
+    counter = evidence()[0].model_copy(
+        update={"evidence_kind": EvidenceKind.counter_evidence}
+    )
+    reviewer = EvidenceReviewer(ScriptedReviewerModel(review_draft()))
+
+    with pytest.raises(ValueError, match="cannot be cited as positive support"):
+        reviewer.review(
+            make_task(RequestedAction.diagnose_only),
+            [counter, evidence()[1]],
+        )
+
+
 class ScriptedReviewerModel:
     def __init__(self, draft: ReviewDraft) -> None:
         self.draft = draft

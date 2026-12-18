@@ -11,6 +11,7 @@ from pydantic import Field
 from app.baseline.contracts import ModelCallResult
 from app.baseline.prompts import ChatMessage
 from app.baseline.structured_model import StructuredCompletionClient
+from app.evidence_roles import normalize_supporting_evidence_roles
 from app.models.diagnosis import (
     DiagnosisReport,
     RootCauseHypothesis,
@@ -20,10 +21,10 @@ from app.models.diagnosis import (
 )
 from app.models.evidence import EvidenceEnvelope
 from app.models.investigation import InvestigationTask
-from app.multi_agent.approval_policy import decide_approval
+from app.multi_agent.approval_policy import decide_approval, experiment_draft_is_complete
 from app.multi_agent.contracts import InvestigationGraphState
 
-NO_REVIEWER_PROMPT_VERSION = "multi-agent-no-reviewer-v0.1"
+NO_REVIEWER_PROMPT_VERSION = "multi-agent-no-reviewer-v0.2"
 
 
 class NoReviewerSynthesis(StrictModel):
@@ -33,6 +34,7 @@ class NoReviewerSynthesis(StrictModel):
     known_facts: List[str]
     unknowns: List[str]
     validation_plan: ValidationPlan
+    blocking_evidence_gaps: List[str]
     action_ready: bool
 
 
@@ -63,9 +65,12 @@ def build_no_reviewer_messages(
             content=(
                 "You synthesize ProductPulse specialist findings into the requested "
                 "structured diagnosis. Cite only supplied evidence_id values. Do not "
-                "claim confirmed causality. Set action_ready=false when the available "
-                "evidence is insufficient for the requested draft action. You have no "
-                "additional retrieval step. Return only the requested schema."
+                "claim confirmed causality. Never cite evidence_kind=counter_evidence "
+                "as positive support; use it as contradiction or describe it as a "
+                "scope gap. List only gaps that must be resolved before an experiment "
+                "draft can safely enter owner review in blocking_evidence_gaps. "
+                "action_ready is advisory; deterministic policy controls HITL. You "
+                "have no additional retrieval step. Return only the requested schema."
             ),
         ),
         ChatMessage(
@@ -144,9 +149,12 @@ class NoReviewerSynthesizer:
 
 
 class NoReviewerGraphState(InvestigationGraphState, total=False):
+    raw_synthesis: Dict[str, Any]
     synthesis: Dict[str, Any]
     report: Dict[str, Any]
     approval: Dict[str, Any]
+    approval_policy_audit: Dict[str, Any]
+    evidence_role_audit: List[Dict[str, Any]]
     model_usage: Dict[str, Dict[str, Any]]
 
 
@@ -164,10 +172,22 @@ def build_no_reviewer_graph(
         task = InvestigationTask.model_validate(state["task"])
         evidence = [EvidenceEnvelope.model_validate(item) for item in state["evidence"]]
         call = synthesizer.synthesize(task, evidence)
+        normalized_hypotheses, role_corrections = normalize_supporting_evidence_roles(
+            call.value.hypotheses,
+            evidence,
+            call.value.affected_scope,
+        )
+        normalized_synthesis = call.value.model_copy(
+            update={"hypotheses": normalized_hypotheses}
+        )
         completed_at = datetime.now(timezone.utc)
         usage = call.usage
         return {
-            "synthesis": call.value.model_dump(mode="json"),
+            "raw_synthesis": call.value.model_dump(mode="json"),
+            "synthesis": normalized_synthesis.model_dump(mode="json"),
+            "evidence_role_audit": [
+                item.model_dump(mode="json") for item in role_corrections
+            ],
             "model_usage": {
                 "no_reviewer_synthesis": {
                     "input_tokens": usage.input_tokens,
@@ -190,6 +210,15 @@ def build_no_reviewer_graph(
         approval = decide_approval(
             task.requested_action,
             action_ready=draft.action_ready,
+            has_blocking_gap=bool(draft.blocking_evidence_gaps),
+            draft_complete=experiment_draft_is_complete(
+                target_scope=draft.validation_plan.target_scope,
+                primary_metrics=draft.validation_plan.primary_metrics,
+                guardrail_metrics=draft.validation_plan.guardrail_metrics,
+                risks=draft.validation_plan.risks,
+                stop_conditions=draft.validation_plan.stop_conditions,
+                rollback_conditions=draft.validation_plan.rollback_conditions,
+            ),
         )
         report = DiagnosisReport(
             investigation_id=task.investigation_id,
@@ -201,7 +230,14 @@ def build_no_reviewer_graph(
             validation_plan=draft.validation_plan,
             requires_human_approval=approval.requires_human_approval,
         )
-        return {"report": report.model_dump(mode="json")}
+        return {
+            "report": report.model_dump(mode="json"),
+            "approval_policy_audit": {
+                "policy_version": approval.policy_version,
+                "reason_code": approval.reason_code,
+                "requires_human_approval": approval.requires_human_approval,
+            },
+        }
 
     def after_finalize(state: NoReviewerGraphState) -> str:
         report = DiagnosisReport.model_validate(state["report"])

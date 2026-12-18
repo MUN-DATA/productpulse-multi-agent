@@ -1,0 +1,11 @@
+{
+  "training_mask_offset": 372,
+  "inference_prefix_length": 376,
+  "prefilled_supervised_tokens": "<think>\n\n</think>\n\n",
+  "remaining_target": "{\"label\": \"support\"}<|im_end|>\n",
+  "full_length": 384,
+  "training_supervised_interval": [
+    372,
+    383
+  ]
+}

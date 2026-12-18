@@ -1,0 +1,69 @@
+{
+  "claim": {
+    "scope": {
+      "platform": "android"
+    },
+    "start": "2026-06-10T00:00:00Z",
+    "end": "2026-06-17T00:00:00Z",
+    "kind": "absence",
+    "subject": "investigation:pp-g-001",
+    "event": "__productpulse_nonexistent_event_probe__"
+  },
+  "model_calls": 0,
+  "status": "completed",
+  "result": {
+    "receipt": {
+      "investigation_id": "investigation:pp-g-001",
+      "snapshot": "synthetic-v0.1-pp-g-001",
+      "query_id": "event-query-835cc3a81eb49de1e254408d73863339559f74fbe7dd13bba2c93654e86486d2",
+      "event": "__productpulse_nonexistent_event_probe__",
+      "scope": {
+        "platform": "android"
+      },
+      "start": "2026-06-10T00:00:00Z",
+      "end": "2026-06-17T00:00:00Z",
+      "queried_at": "2026-11-24T07:32:17.820020Z",
+      "count": 0,
+      "witness_event_id": null
+    },
+    "evidence": {
+      "evidence_id": "event-query-835cc3a81eb49de1e254408d73863339559f74fbe7dd13bba2c93654e86486d2",
+      "source_type": "behavior",
+      "source_record_ids": [
+        "event-query-835cc3a81eb49de1e254408d73863339559f74fbe7dd13bba2c93654e86486d2"
+      ],
+      "observed_start": "2026-06-10T00:00:00Z",
+      "observed_end": "2026-06-17T00:00:00Z",
+      "collected_at": "2026-11-24T07:32:17.820020Z",
+      "scope": {
+        "platform": "android"
+      },
+      "summary": "Observed 0 stored __productpulse_nonexistent_event_probe__ events.",
+      "evidence_kind": "aggregate",
+      "provenance": {
+        "tool": "event_absence_tool",
+        "investigation_id": "investigation:pp-g-001",
+        "data_snapshot_version": "synthetic-v0.1-pp-g-001",
+        "window_semantics": "[start,end)",
+        "query_receipt_id": "event-query-835cc3a81eb49de1e254408d73863339559f74fbe7dd13bba2c93654e86486d2",
+        "witness_event_id": null
+      },
+      "limitations": [
+        "Stored events only; ingestion completeness and finality are unknown.",
+        "Query receipt is a query reference, not an observed event.",
+        "collected_at records query time, not original event ingestion time."
+      ]
+    },
+    "decision": {
+      "label": "insufficient",
+      "reason": "zero_without_complete_collection",
+      "evidence_ids": [
+        "event-query-835cc3a81eb49de1e254408d73863339559f74fbe7dd13bba2c93654e86486d2"
+      ],
+      "excluded_ids": [],
+      "method": "tool_attested_deterministic",
+      "requires_source_review": true,
+      "changes_approval": false
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "run_id": "holdout-v0.1:single_agent:pp-h-007:r3:20260913T132625137320Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-007",
+  "selected_sources": [
+    "behavior",
+    "change"
+  ],
+  "used_steps": 4,
+  "input_tokens": 2067,
+  "output_tokens": 1708,
+  "estimated_cost_usd": "0.042428",
+  "latency_ms": 33107,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-007",
+    "anomaly_summary": "2026-10-01至2026-10-08，Web端整体搜索到购买转化率保持0.70，但灰度曝光组降至0.42（相较对照期0.70下降40%），未曝光组升至0.82（相较对照期0.70上升约17.1%）。分群方向相反且存在流量构成抵消，整体稳定不能排除曝光组受损。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "web"
+        ]
+      },
+      {
+        "name": "user_group",
+        "values": [
+          "flag_exposed"
+        ]
+      },
+      {
+        "name": "metric",
+        "values": [
+          "search_to_purchase_rate"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+        ]
+      },
+      {
+        "name": "module_or_change",
+        "values": [
+          "search-model-flag"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "搜索模型灰度可能降低了曝光用户的搜索到购买转化率；当前证据仅表明变更时间、平台、曝光人群和指标异常相互对齐，尚不能确认因果。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:flag:107",
+          "behavior:exposed:107"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:overall:107",
+          "behavior:unexposed:107"
+        ],
+        "information_gaps": [
+          "缺少随机分流或灰度前曝光组与未曝光组的可比性验证",
+          "缺少样本量、方差、置信区间及统计显著性",
+          "缺少地区、设备、用户新老程度、流量来源和搜索意图等协变量分布",
+          "缺少模型输出、搜索结果质量以及购买漏斗中间步骤指标"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "曝光组与未曝光组的用户或流量构成差异可能造成相反方向，灰度本身未必是转化下降的原因。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:overall:107",
+          "behavior:unexposed:107"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:exposed:107",
+          "change:flag:107"
+        ],
+        "information_gaps": [
+          "灰度分配是否随机且是否存在资格筛选",
+          "两组在灰度前的基线趋势是否平行",
+          "观察期内是否发生渠道、地区、设备或用户结构变化",
+          "是否存在跨组污染、曝光记录错误或实际模型调用不一致"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "指标埋点、分母定义或曝光归因差异可能制造分群异常，但现有证据不足以判断。",
+        "confidence": "low",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [
+          "behavior:overall:107"
+        ],
+        "information_gaps": [
+          "attempt与success事件在各分群中的完整性和去重逻辑",
+          "曝光日志与模型实际生效日志的一致性",
+          "指标定义版本v0.1在观察期和比较期是否完全一致",
+          "跨分群用户的归属规则"
+        ]
+      }
+    ],
+    "known_facts": [
+      "2026-10-01在Web端对30% cohort启用了搜索模型灰度。",
+      "曝光组观察期转化率为0.42，比较值为0.70，相对变化为-40%。",
+      "未曝光组观察期转化率为0.82，比较值为0.70，相对变化约为+17.1%。",
+      "全量观察期与比较期转化率均为0.70。",
+      "所有行为指标覆盖同一观察窗口、Web平台并使用指标定义版本v0.1；整体稳定被流量构成变化抵消的可能性明确存在。"
+    ],
+    "unknowns": [
+      "各分群样本量、曝光占比的实际实现值及统计不确定性",
+      "比较值是否来自同一批可比用户，以及各组灰度前基线",
+      "灰度分配机制、实验单位、持久分桶和互斥规则",
+      "地区、设备、版本、渠道、新老用户及搜索意图的异质性",
+      "收入、订单量、搜索成功率、零结果率、点击率、延迟和错误率变化",
+      "同期其他发布、促销、库存或价格变化",
+      "埋点与实际模型调用是否准确"
+    ],
+    "validation_plan": {
+      "recommended_action": "起草一个需人工批准后执行的Web端随机对照实验：在符合当前灰度资格的用户中采用持久用户级随机分桶，将新版搜索模型与旧版模型并行比较；先做A/A及曝光日志校验，再启动小流量试验并按预先完成的功效分析逐步扩量。主要检验搜索到购买转化率的组间差异，同时分层检查既有曝光资格、设备、新老用户和流量来源；不要用全量聚合稳定作为安全结论。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "web"
+          ]
+        },
+        {
+          "name": "eligible_population",
+          "values": [
+            "search-model-flag当前符合资格的用户"
+          ]
+        },
+        {
+          "name": "treatment",
+          "values": [
+            "新版搜索模型"
+          ]
+        },
+        {
+          "name": "control",
+          "values": [
+            "旧版搜索模型"
+          ]
+        },
+        {
+          "name": "randomization_unit",
+          "values": [
+            "持久化user_id"
+          ]
+        },
+        {
+          "name": "analysis_window",
+          "values": [
+            "覆盖完整业务周期；时长与样本量由基线流量和最小可检测效应的功效分析确定"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "search_to_purchase_rate：按预先固定的attempt与success口径计算处理组相对对照组差异",
+        "处理效应的绝对差、相对差、置信区间及预先定义的显著性检验",
+        "按设备、新老用户、流量来源和搜索意图分层的处理效应"
+      ],
+      "guardrail_metrics": [
+        "每用户购买订单数与收入",
+        "搜索结果点击率与零结果率",
+        "搜索至商品页、加购、结账各漏斗转化率",
+        "搜索请求延迟、错误率和超时率",
+        "实验组实际曝光率、跨组污染率及样本比例失配",
+        "退款或取消率"
+      ],
+      "risks": [
+        "若新版模型确实有害，继续暴露会造成购买损失",
+        "分桶不持久或跨设备识别不稳定可能污染实验",
+        "当前资格规则可能限制结果向全量用户推广",
+        "流量构成继续变化可能导致聚合指标误导",
+        "多重分层检验可能提高假阳性风险"
+      ],
+      "stop_conditions": [
+        "出现严重搜索故障、错误率或延迟突破预先批准的安全阈值",
+        "检测到显著样本比例失配、曝光日志缺失或处理污染，导致实验不可解释",
+        "购买、收入或核心漏斗指标达到预先批准的伤害阈值",
+        "发生隐私、安全或合规事件"
+      ],
+      "rollback_conditions": [
+        "处理组search_to_purchase_rate达到预先批准的统计与业务伤害阈值",
+        "收入、订单量或结账转化任一关键护栏达到预先批准的负向阈值",
+        "错误率、超时率或延迟持续超过服务等级阈值",
+        "实验完整性检查失败且无法及时修复"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-007",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-007",
+    "required_source_coverage": 0.6666666666666666,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 0.75,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

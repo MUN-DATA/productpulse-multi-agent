@@ -1,0 +1,211 @@
+{
+  "run_id": "holdout-v0.1:no_reviewer:pp-h-002:r2:20260913T133011278035Z",
+  "approach": "no_reviewer",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-no-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-002",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 1,
+  "input_tokens": 1822,
+  "output_tokens": 1565,
+  "estimated_cost_usd": "0.038588",
+  "latency_ms": 19003,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-002",
+    "anomaly_summary": "2026-10-01至2026-10-08，web端排序配置暴露组CTR由对照期的0.80降至0.45，相对下降43.75%；同期缓存单独暴露组CTR维持0.80。现有证据提示下降更集中于排序配置暴露，但均为观察性数据，不能确认排序、缓存或两者交互的因果作用。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "web"
+        ]
+      },
+      {
+        "name": "requested_user_group",
+        "values": [
+          "flag_exposed"
+        ]
+      },
+      {
+        "name": "observed_user_groups",
+        "values": [
+          "rank_exposed",
+          "cache_only"
+        ]
+      },
+      {
+        "name": "metric",
+        "values": [
+          "recommendation_ctr"
+        ]
+      },
+      {
+        "name": "observation_window",
+        "values": [
+          "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "排序权重变更可能是CTR下降的主要贡献因素。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:config-rank:102",
+          "behavior:rank:102",
+          "feedback:theme:102"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "排序暴露并非随机分配，可能存在用户构成或流量差异。",
+          "缺少排序新旧配置同期随机对照。",
+          "单条自选用户反馈不能代表整体影响。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "缓存TTL变更单独导致CTR下降的可能性较低。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:config-cache:102",
+          "behavior:cache:102"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少缓存新旧配置同期随机对照。",
+          "尚未评估缓存配置与排序配置之间的交互效应。",
+          "未提供缓存命中率、内容新鲜度和响应时延数据。"
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "排序配置与缓存配置可能存在交互作用，只有同时启用时才放大CTR下降。",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "change:config-rank:102",
+          "change:config-cache:102"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:cache:102"
+        ],
+        "information_gaps": [
+          "现有证据未提供四种配置组合的独立结果。",
+          "无法从缓存单独暴露组推断联合暴露效果。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "排序权重变更于2026-10-01记录在web端rank_exposed队列中。",
+      "rank_exposed组CTR观察值为0.45，对照值为0.80，相对变化为-43.75%。",
+      "缓存TTL变更于2026-10-01记录在web端cache_only队列中。",
+      "cache_only组CTR观察值和对照值均为0.80。",
+      "存在1条与ranking主题有关的web端自选用户反馈。",
+      "排序暴露结果为观察性关联，需要受控验证。"
+    ],
+    "unknowns": [
+      "requested user_group“flag_exposed”与rank_exposed、cache_only队列之间的映射关系。",
+      "同时修改排序和缓存的联合暴露组CTR。",
+      "排序与缓存变更的独立因果效应及交互效应。",
+      "实验所需样本量、基线流量、最小可检测效应和运行周期。",
+      "各实验单元是否能够独立回滚排序与缓存配置。",
+      "配置变化对延迟、错误率、缓存命中率、结果新鲜度及其他参与度指标的影响。"
+    ],
+    "validation_plan": {
+      "recommended_action": "在web端符合资格且可独立控制两项配置的用户中开展随机化2×2析因实验：A组旧排序+旧缓存（基线），B组新排序+旧缓存（排序主效应），C组旧排序+新缓存（缓存主效应），D组新排序+新缓存（联合效果）。按用户稳定分桶、同期运行，并保持页面、流量来源及其他推荐参数一致。分别估计排序主效应、缓存主效应和排序×缓存交互效应；在启动前确认flag_exposed与实际配置暴露的映射，并依据基线CTR和最小可检测效应完成样本量计算。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "web"
+          ]
+        },
+        {
+          "name": "user_group",
+          "values": [
+            "flag_exposed中可随机分桶且可独立切换排序与缓存配置的用户"
+          ]
+        },
+        {
+          "name": "experiment_cells",
+          "values": [
+            "旧排序+旧缓存",
+            "新排序+旧缓存",
+            "旧排序+新缓存",
+            "新排序+新缓存"
+          ]
+        },
+        {
+          "name": "randomization_unit",
+          "values": [
+            "user"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "recommendation_ctr总体差异",
+        "排序配置主效应",
+        "缓存配置主效应",
+        "排序与缓存配置交互效应"
+      ],
+      "guardrail_metrics": [
+        "推荐请求错误率",
+        "推荐页响应延迟",
+        "缓存命中率",
+        "推荐结果新鲜度",
+        "曝光量与可点击推荐覆盖率",
+        "会话退出率"
+      ],
+      "risks": [
+        "配置无法独立切换会导致主效应与交互效应不可识别。",
+        "跨实验组缓存共享或用户跨组污染可能破坏随机化。",
+        "CTR口径、曝光记录或埋点变化可能造成测量偏差。",
+        "流量不足会导致实验对交互效应检验能力不足。",
+        "新排序可能继续影响用户体验。"
+      ],
+      "stop_conditions": [
+        "任一实验组出现预先设定的严重错误率或延迟阈值突破。",
+        "发现随机分桶、配置下发或曝光记录异常，导致组间污染。",
+        "关键CTR或曝光埋点缺失，无法可靠计算主指标。",
+        "出现严重用户体验或业务安全事件。"
+      ],
+      "rollback_conditions": [
+        "新排序相关实验组相对旧排序基线达到预设的显著负向CTR阈值。",
+        "新缓存相关实验组触发错误率、延迟、新鲜度或缓存稳定性 guardrail。",
+        "联合配置组出现超出两个单项效应预期的显著负向交互。"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-002",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-002",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

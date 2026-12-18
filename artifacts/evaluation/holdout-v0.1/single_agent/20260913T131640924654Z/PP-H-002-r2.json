@@ -1,0 +1,208 @@
+{
+  "run_id": "holdout-v0.1:single_agent:pp-h-002:r2:20260913T132038025974Z",
+  "approach": "single_agent",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "single-agent-v0.2",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-002",
+  "selected_sources": [
+    "behavior",
+    "change"
+  ],
+  "used_steps": 4,
+  "input_tokens": 2009,
+  "output_tokens": 1602,
+  "estimated_cost_usd": "0.040076",
+  "latency_ms": 29973,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-002",
+    "anomaly_summary": "On web during 2026-10-01 through 2026-10-08, the rank-exposed cohort's CTR was 0.45 versus 0.80 in the comparison, a 43.75% relative decline. The cache-only cohort remained at 0.80. Ranking and cache configuration changes occurred at the observation boundary, but the observational, cohort-separated evidence cannot establish causality or rule out an interaction between the changes.",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "web"
+        ]
+      },
+      {
+        "name": "observed_user_group",
+        "values": [
+          "rank_exposed"
+        ]
+      },
+      {
+        "name": "requested_user_group",
+        "values": [
+          "flag_exposed"
+        ]
+      },
+      {
+        "name": "observation_period",
+        "values": [
+          "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+        ]
+      },
+      {
+        "name": "metric",
+        "values": [
+          "recommendation_ctr"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "The ranking-weight change may be responsible for some or all of the CTR decline among exposed web users.",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "change:config-rank:102",
+          "behavior:rank:102"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "Exposure is observational rather than randomized.",
+          "No sample sizes, uncertainty intervals, or pre-change cohort-balance checks are supplied.",
+          "The evidence metric is labeled rank_exposed_ctr rather than explicitly recommendation_ctr.",
+          "It is unknown whether rank_exposed and requested flag_exposed identify the same population."
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "The cache-TTL change alone is less consistent with the observed decline because cache-only users were stable, although a smaller effect or cohort-specific effect remains possible.",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "change:config-cache:102"
+        ],
+        "contradicting_evidence_ids": [
+          "behavior:cache:102"
+        ],
+        "information_gaps": [
+          "Cache-only stability does not estimate the cache effect within the rank-exposed or flag-exposed population.",
+          "No sample sizes or uncertainty intervals are supplied.",
+          "Cache hit rate, latency, freshness, and recommendation-content changes are unavailable."
+        ]
+      },
+      {
+        "hypothesis_id": "H3",
+        "statement": "An interaction between ranking and cache changes may reduce CTR only when both configurations are active.",
+        "confidence": "low",
+        "supporting_evidence_ids": [
+          "change:config-rank:102",
+          "change:config-cache:102"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "No cohort with both changes is identified in the supplied evidence.",
+          "Separate observational cohorts cannot estimate a ranking-by-cache interaction.",
+          "Joint exposure assignment and overlap are unknown."
+        ]
+      }
+    ],
+    "known_facts": [
+      "The ranking-weight configuration changed for a web rank_exposed cohort at 2026-10-01T00:00:00Z. [change:config-rank:102]",
+      "Rank-exposed web CTR was 0.45 versus 0.80, a relative delta of -43.75%, during the observation window. [behavior:rank:102]",
+      "The cache TTL changed for a separate web cache_only cohort at 2026-10-01T00:00:00Z. [change:config-cache:102]",
+      "Cache-only web CTR was stable at 0.80 versus 0.80 during the observation window. [behavior:cache:102]",
+      "Both behavioral results are cohort-level observational aggregates rather than controlled causal estimates. [behavior:rank:102] [behavior:cache:102]"
+    ],
+    "unknowns": [
+      "Whether flag_exposed, rank_exposed, and cache_only overlap or represent comparable populations.",
+      "Whether the provided CTR aggregates use exactly the recommendation_ctr definition and denominator.",
+      "Traffic counts, variance, statistical power, novelty effects, and pre-period trends.",
+      "Current joint configuration state for users receiving both ranking and cache changes.",
+      "Whether instrumentation, recommendation inventory, latency, or unrelated releases changed concurrently.",
+      "Whether disabling either configuration is technically safe and whether cache carryover requires a washout period."
+    ],
+    "validation_plan": {
+      "recommended_action": "Run a randomized 2x2 factorial experiment among eligible web flag_exposed users: (1) old ranking plus old cache TTL, (2) new ranking plus old cache TTL, (3) old ranking plus new cache TTL, and (4) new ranking plus new cache TTL. Randomize persistently at user level, verify mutually exclusive assignment and exposure logging, and use the unchanged/unchanged cell as control. Estimate ranking and cache main effects plus their interaction on recommendation_ctr. Before launch, confirm that flag_exposed maps to the population represented by the anomaly, align the metric definition, calculate sample size, and define a cache washout procedure.",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "web"
+          ]
+        },
+        {
+          "name": "user_group",
+          "values": [
+            "flag_exposed"
+          ]
+        },
+        {
+          "name": "experiment_cells",
+          "values": [
+            "old_rank+old_cache",
+            "new_rank+old_cache",
+            "old_rank+new_cache",
+            "new_rank+new_cache"
+          ]
+        },
+        {
+          "name": "randomization_unit",
+          "values": [
+            "persistent_user_id"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "recommendation_ctr by experiment cell",
+        "ranking main effect on recommendation_ctr",
+        "cache main effect on recommendation_ctr",
+        "ranking-by-cache interaction effect on recommendation_ctr"
+      ],
+      "guardrail_metrics": [
+        "recommendation impressions and eligible-user coverage",
+        "cache hit rate and content freshness",
+        "recommendation API latency and error rate",
+        "page load latency",
+        "session engagement and downstream conversion",
+        "sample-ratio mismatch and exposure-log integrity"
+      ],
+      "risks": [
+        "The degraded configuration may further reduce CTR for treated users.",
+        "Cache state may persist across assignments and contaminate cells without isolation or washout.",
+        "Insufficient traffic may leave main effects or the interaction underpowered.",
+        "Population or metric-definition mismatch could make the experiment non-diagnostic.",
+        "Concurrent changes could contaminate estimates."
+      ],
+      "stop_conditions": [
+        "Stop enrollment for a cell if pre-specified sequential safety bounds show a material CTR decline versus old_rank+old_cache.",
+        "Stop if latency, error rate, freshness, or downstream-conversion guardrails breach pre-approved thresholds.",
+        "Stop if sample-ratio mismatch, cross-cell contamination, or exposure-logging failures invalidate randomization.",
+        "Stop if the experiment cannot reproduce the intended four configuration combinations safely."
+      ],
+      "rollback_conditions": [
+        "Restore old ranking weights for cells showing ranking-related harm beyond the approved threshold.",
+        "Restore the old cache TTL if cache-related harm or operational guardrail breaches exceed approved thresholds.",
+        "Roll back both changes if the joint-treatment cell shows severe harm or if attribution remains unreliable because of contamination."
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-002",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-002",
+    "required_source_coverage": 0.6666666666666666,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 0.6666666666666666,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": false,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

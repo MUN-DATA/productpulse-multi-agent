@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from app.models.diagnosis import DiagnosisReport, RootCauseHypothesis, ValidationPlan
 from app.models.investigation import InvestigationTask
-from app.multi_agent.approval_policy import decide_approval
+from app.multi_agent.approval_policy import decide_approval, experiment_draft_is_complete
 from app.multi_agent.review import (
     HypothesisRelationship,
     MetricAlignment,
@@ -68,6 +68,19 @@ class ExperimentPlanner:
             task.requested_action,
             action_ready=review.action_ready,
             has_blocking_gap=has_blocking_gap,
+            # The Reviewer path has an explicit follow-up lifecycle. A Reviewer
+            # that remains not-ready after the bounded follow-up is exhausted is
+            # treated as an unresolved blocker, unlike the No-Reviewer advisory
+            # flag that triggered PP-ISSUE-024.
+            draft_complete=review.action_ready
+            and experiment_draft_is_complete(
+                target_scope=review.validation_intent.target_scope,
+                primary_metrics=review.validation_intent.primary_metrics,
+                guardrail_metrics=review.validation_intent.guardrail_metrics,
+                risks=review.validation_intent.risks,
+                stop_conditions=review.validation_intent.stop_conditions,
+                rollback_conditions=review.validation_intent.rollback_conditions,
+            ),
         )
         intent = review.validation_intent
         return DiagnosisReport(

@@ -1,0 +1,153 @@
+{
+  "run_id": "holdout-v0.1:no_reviewer:pp-h-004:r1:20260913T132826598452Z",
+  "approach": "no_reviewer",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-no-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-004",
+  "selected_sources": [
+    "behavior"
+  ],
+  "used_steps": 1,
+  "input_tokens": 997,
+  "output_tokens": 879,
+  "estimated_cost_usd": "0.021568",
+  "latency_ms": 10859,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-004",
+    "anomaly_summary": "外部告警称移动端注册完成率下降，但现有快照仅包含 Web 数据。Web 注册完成率在观察期与对比期均为 0.78（相对变化为 0），因此未发现 Web 异常；移动端告警无法用现有证据验证。",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "ios",
+          "android"
+        ]
+      },
+      {
+        "name": "status",
+        "values": [
+          "unverified"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "移动端注册完成率可能下降，但由于缺少 iOS 和 Android 事件，当前无法验证该异常，更不能确认其原因。",
+        "confidence": "low",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "iOS 和 Android 的注册尝试与成功事件",
+          "移动端观察期和对比期的注册完成率",
+          "移动端样本量、版本、渠道、地区及注册步骤分布"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "该告警可能并非全平台问题，因为 Web 注册完成率保持稳定。",
+        "confidence": "medium",
+        "supporting_evidence_ids": [
+          "behavior:web:104"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "iOS 和 Android 同期指标",
+          "跨平台统一口径与埋点完整性"
+        ]
+      }
+    ],
+    "known_facts": [
+      "Web 注册完成率在 2026-10-01 至 2026-10-08 为 0.78，与 2026-09-24 至 2026-10-01 的 0.78 相同，相对变化为 0。",
+      "当前数据快照没有 iOS 或 Android 事件。",
+      "现有证据不支持 Web 注册完成率下降。"
+    ],
+    "unknowns": [
+      "移动端注册完成率是否实际下降及下降幅度",
+      "异常是否仅影响 iOS、Android 或两者",
+      "移动端告警的指标口径、阈值、样本量和数据完整性",
+      "异常是否与应用版本、渠道、地区、设备或注册步骤有关",
+      "移动端近期发布、配置或依赖变化"
+    ],
+    "validation_plan": {
+      "recommended_action": "保持只读诊断；补充 iOS 和 Android 在相同观察期与对比期的注册尝试和成功事件，先校验指标口径与埋点完整性，再按平台、应用版本、渠道、地区和注册步骤切分对比。当前不建议发布修复或回滚。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "ios",
+            "android"
+          ]
+        },
+        {
+          "name": "period",
+          "values": [
+            "2026-09-24T00:00:00Z/2026-10-01T00:00:00Z",
+            "2026-10-01T00:00:00Z/2026-10-08T00:00:00Z"
+          ]
+        },
+        {
+          "name": "breakdown",
+          "values": [
+            "app_version",
+            "channel",
+            "region",
+            "signup_step"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "iOS 注册完成率及尝试数、成功数",
+        "Android 注册完成率及尝试数、成功数",
+        "各注册步骤转化率和流失率"
+      ],
+      "guardrail_metrics": [
+        "Web 注册完成率",
+        "移动端注册事件上报覆盖率",
+        "注册错误率与崩溃率",
+        "各平台样本量"
+      ],
+      "risks": [
+        "缺失或延迟的移动端事件可能制造虚假下降",
+        "跨平台指标定义不一致可能导致不可比",
+        "低样本量或流量结构变化可能放大波动"
+      ],
+      "stop_conditions": [
+        "若仍无法获得 iOS 或 Android 的分母与分子事件，则停止根因判断并维持证据不足结论。",
+        "若发现指标定义或埋点版本不一致，则暂停趋势比较，先统一口径。"
+      ],
+      "rollback_conditions": [
+        "本任务为只读诊断，不执行变更，因此无直接回滚操作。",
+        "若后续基于补充证据实施变更，当移动端注册完成率进一步恶化、错误率或崩溃率显著上升时应回滚。"
+      ]
+    },
+    "requires_human_approval": false
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-004",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-004",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}

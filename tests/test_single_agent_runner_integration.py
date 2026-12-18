@@ -201,12 +201,11 @@ def test_pp_g_004_dry_run_preserves_primary_and_secondary_evidence(
             "investigation:pp-g-004",
             [
                 "behavior:cohort:004",
-                "behavior:counter:004",
                 "feedback:theme:004",
                 "change:config:004",
                 "change:distractor:004",
             ],
-            ["behavior:scope:004"],
+            ["behavior:scope:004", "behavior:counter:004"],
             approval=True,
         ),
         traces,
@@ -215,7 +214,31 @@ def test_pp_g_004_dry_run_preserves_primary_and_secondary_evidence(
     cited_ids = set(result.report.hypotheses[0].supporting_evidence_ids)
     assert "change:config:004" in cited_ids
     assert "change:distractor:004" in cited_ids
+    assert "behavior:counter:004" in set(
+        result.report.hypotheses[0].contradicting_evidence_ids
+    )
     assert result.report.requires_human_approval is True
+
+
+def test_single_agent_rejects_counter_evidence_as_positive_support(
+    settings: Settings,
+) -> None:
+    runner = _runner(
+        settings,
+        "investigation:pp-g-004",
+        [SourceType.behavior],
+        _report(
+            "investigation:pp-g-004",
+            ["behavior:counter:004"],
+        ),
+        InMemoryTraceRepository(),
+    )
+
+    with pytest.raises(ValueError, match="cannot be cited as positive support"):
+        runner.run(
+            "investigation:pp-g-004",
+            run_id="dev-counter-evidence-role-regression",
+        )
 
 
 def test_pp_g_005_dry_run_preserves_information_gap(settings: Settings) -> None:

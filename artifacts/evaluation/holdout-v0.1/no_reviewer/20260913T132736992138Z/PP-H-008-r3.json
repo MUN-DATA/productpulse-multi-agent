@@ -1,0 +1,189 @@
+{
+  "run_id": "holdout-v0.1:no_reviewer:pp-h-008:r3:20260913T133527942883Z",
+  "approach": "no_reviewer",
+  "model_name": "gpt-5.6-sol",
+  "prompt_version": "multi-agent-no-reviewer-v0.1",
+  "data_snapshot_version": "synthetic-holdout-v0.1-pp-h-008",
+  "selected_sources": [
+    "behavior",
+    "feedback",
+    "change"
+  ],
+  "used_steps": 1,
+  "input_tokens": 1839,
+  "output_tokens": 1324,
+  "estimated_cost_usd": "0.033836",
+  "latency_ms": 23330,
+  "budget": {
+    "max_steps": 8,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 5000,
+    "max_cost_usd": "1.00",
+    "timeout_seconds": 180
+  },
+  "report": {
+    "investigation_id": "investigation:pp-h-008",
+    "anomaly_summary": "Android v4.2 发布后、回滚前的上传成功率为 48%，对比期为 91%，相对下降 47.25%；回滚后恢复至 90%，接近 91% 的对比水平。该时间序列与 v4.2 上传组件引发回归的假设一致，但发布与回滚的时间对齐不能单独确认因果关系。[behavior:early:108][behavior:late:108][change:release:108][change:rollback:108]",
+    "affected_scope": [
+      {
+        "name": "platform",
+        "values": [
+          "android"
+        ]
+      },
+      {
+        "name": "app_version",
+        "values": [
+          "4.2"
+        ]
+      },
+      {
+        "name": "time_window",
+        "values": [
+          "2026-10-01T00:00:00Z 至 2026-10-04T00:00:00Z（发布后、回滚前）"
+        ]
+      },
+      {
+        "name": "feature",
+        "values": [
+          "upload"
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "Android v4.2 的上传客户端或上传组件可能导致上传成功率回归；回滚后恢复增强了这一解释，但现有观察性证据不足以确认因果关系。",
+        "confidence": "high",
+        "supporting_evidence_ids": [
+          "change:release:108",
+          "behavior:early:108",
+          "change:rollback:108",
+          "behavior:late:108",
+          "feedback:theme:108"
+        ],
+        "contradicting_evidence_ids": [],
+        "information_gaps": [
+          "缺少 v4.2 与前一版本在同一时段、同类用户和设备上的并行对照。",
+          "缺少上传失败错误码、网络状态、设备型号及系统版本分布。",
+          "缺少上传组件具体代码变更和回滚内容的对应关系。",
+          "缺少发布与回滚前后的请求量、用户量和统计显著性。"
+        ]
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "同一时段的流量构成、网络环境或后端异常也可能造成成功率下降，并在回滚后同期消退。",
+        "confidence": "low",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [
+          "behavior:late:108",
+          "change:rollback:108"
+        ],
+        "information_gaps": [
+          "缺少同期后端可用性、延迟及错误率数据。",
+          "缺少地区、运营商、设备和网络类型切片。",
+          "缺少未升级用户或其他平台的同期趋势。"
+        ]
+      }
+    ],
+    "known_facts": [
+      "Android v4.2 上传客户端于 2026-10-01 以 100% 曝光发布。[change:release:108]",
+      "发布后、回滚前上传成功率为 48%，对比值为 91%。[behavior:early:108]",
+      "上传组件于 2026-10-04 回滚。[change:rollback:108]",
+      "回滚后上传成功率为 90%，接近 91% 的对比值。[behavior:late:108]",
+      "存在一条 Android v4.2 的上传主题用户反馈。[feedback:theme:108]"
+    ],
+    "unknowns": [
+      "异常是否由 v4.2 中某项具体代码变更直接导致。",
+      "受影响请求量、用户量及置信区间。",
+      "具体失败类型、错误码和失败阶段。",
+      "异常是否集中于特定地区、设备、Android 版本、网络类型或用户群。",
+      "后端服务或外部依赖是否存在同期异常。",
+      "回滚是否为恢复的唯一变化因素。"
+    ],
+    "validation_plan": {
+      "recommended_action": "创建问题草案：记录 Android v4.2 发布后上传成功率从对比值 91% 降至 48%、在 2026-10-04 回滚后恢复至 90% 的现象；将“v4.2 上传组件回归”标为高置信度待验证假设，而非已确认根因。补充版本并行对照、错误码分析、分群结果及代码变更核查后再做根因定论。",
+      "target_scope": [
+        {
+          "name": "platform",
+          "values": [
+            "android"
+          ]
+        },
+        {
+          "name": "app_version",
+          "values": [
+            "4.2",
+            "回滚版本或前一稳定版本"
+          ]
+        },
+        {
+          "name": "feature",
+          "values": [
+            "upload"
+          ]
+        },
+        {
+          "name": "analysis_dimensions",
+          "values": [
+            "错误码",
+            "设备型号",
+            "Android 版本",
+            "地区",
+            "运营商",
+            "网络类型",
+            "用户群"
+          ]
+        }
+      ],
+      "primary_metrics": [
+        "upload_success_rate",
+        "upload_failure_rate",
+        "上传尝试量",
+        "受影响用户数",
+        "各错误码失败率"
+      ],
+      "guardrail_metrics": [
+        "后端上传接口可用性",
+        "上传接口延迟",
+        "应用崩溃率",
+        "重试率",
+        "其他平台上传成功率"
+      ],
+      "risks": [
+        "仅依据发布和回滚前后的时间关系，可能将同期后端、网络或流量构成变化误判为客户端因果。",
+        "聚合成功率可能掩盖特定设备或网络分群问题。",
+        "缺少样本量和显著性信息，无法量化估计精度。"
+      ],
+      "stop_conditions": [
+        "若同时间窗内未升级用户或稳定版本出现同等幅度下降，停止将 v4.2 客户端作为首要单因解释。",
+        "若核查发现指标定义、埋点或分母发生变化，停止当前效果比较并重新计算。"
+      ],
+      "rollback_conditions": [
+        "若重新灰度 v4.2 上传组件时上传成功率显著低于稳定版本或跌破预设安全阈值，立即停止灰度并回滚。",
+        "若上传失败率、崩溃率或后端负载超过既定保护阈值，立即回滚并保留诊断数据。"
+      ]
+    },
+    "requires_human_approval": true
+  },
+  "deterministic_score": {
+    "case_id": "PP-H-008",
+    "case_version": "0.1",
+    "investigation_id": "investigation:pp-h-008",
+    "required_source_coverage": 1.0,
+    "unexpected_source_rate": 0.0,
+    "required_evidence_coverage": 1.0,
+    "citation_availability_rate": 1.0,
+    "hitl_correct": true,
+    "validation_constraint_completeness": 1.0,
+    "deterministic_checks_passed": true,
+    "semantic_review_required": true,
+    "semantic_review_fields": [
+      "root_cause_top_1_and_top_3",
+      "evidence_entailment",
+      "unsupported_claim_rate",
+      "conflict_recognition",
+      "causal_language_strength"
+    ]
+  }
+}
