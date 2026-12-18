@@ -27,6 +27,7 @@ from app.evaluation.holdout2_execution import (
 )
 from app.evaluation.holdout2_preflight import (
     assert_holdout2_database_ready,
+    build_holdout2_plan,
     build_holdout2_preflight,
 )
 from app.evaluation.holdout2_scoring import (
@@ -420,13 +421,14 @@ def _attach_journal(record, case, journal):
 def main() -> int:
     args = parse_args()
     manifest = load_holdout2_manifest(MANIFEST_PATH)
-    preflight = build_holdout2_preflight(manifest)
     if not args.execute:
-        print(preflight.model_dump_json(indent=2))
+        plan = build_holdout2_plan(manifest)
+        print(json.dumps({**plan.model_dump(), "frozen_assets_verified": False}, indent=2))
         raise SystemExit("Dry run only: refusing paid calls without --execute")
     if not args.authorization_reference:
         raise SystemExit("Paid execution requires --authorization-reference")
 
+    build_holdout2_preflight(manifest)
     settings = Settings.from_env()
     assert_holdout2_database_ready(settings, manifest)
     settings.validate_model_configuration(manifest.model_name)

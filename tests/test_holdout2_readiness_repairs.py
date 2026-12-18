@@ -300,8 +300,13 @@ def test_ledger_persistence_failure_stops_dispatch_and_stays_failed(tmp_path, mo
     assert not sdk.calls
 
 
-def test_frozen_execution_dependency_and_environment_cannot_be_omitted():
+def test_frozen_execution_dependency_and_environment_cannot_be_omitted(monkeypatch):
+    from app.evaluation import holdout2_preflight
+
     lock = load_holdout2_lock(Path("evaluation/suites/holdout-v0.2.lock.json"))
+    monkeypatch.setattr(holdout2_preflight.platform, "python_version", lambda: lock.python_version)
+    expected_packages = dict(lock.package_versions)
+    monkeypatch.setattr(holdout2_preflight, "environment_versions", lambda: expected_packages)
     lock.files_sha256.pop("app/baseline/budget.py")
     with pytest.raises(RuntimeError, match="missing"):
         assert_frozen_assets(Path("."), lock)

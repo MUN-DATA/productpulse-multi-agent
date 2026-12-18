@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from difflib import SequenceMatcher
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Literal
 
 from psycopg.rows import dict_row
 from pydantic import Field
@@ -73,7 +73,7 @@ class Holdout2CostEstimate(StrictModel):
     estimation_basis: str
 
 
-class Holdout2PreflightReport(StrictModel):
+class Holdout2PlanReport(StrictModel):
     suite_id: str
     suite_version: str
     independent_case_count: int
@@ -86,9 +86,13 @@ class Holdout2PreflightReport(StrictModel):
     tool_calls: int
     runtime_event_counts: dict[str, int]
     leakage: LeakageReport
-    frozen_asset_hashes: dict[str, str]
     cost_estimate: Holdout2CostEstimate
-    paid_client_created: bool
+    paid_client_created: Literal[False] = False
+
+
+class Holdout2PreflightReport(Holdout2PlanReport):
+    frozen_asset_hashes: dict[str, str]
+    frozen_assets_verified: Literal[True] = True
 
 
 def normalized_text(value: str) -> str:
@@ -256,12 +260,12 @@ def estimate_cost(manifest: Holdout2Manifest) -> Holdout2CostEstimate:
     )
 
 
-def build_holdout2_preflight(
+def build_holdout2_plan(
     manifest: Holdout2Manifest,
     *,
     root: Path = Path("."),
-    lock_path: Path = Path("evaluation/suites/holdout-v0.2.lock.json"),
-) -> Holdout2PreflightReport:
+) -> Holdout2PlanReport:
+    """Validate the task contract and calculate counts, without certifying execution assets."""
     if manifest.model_name != FORMAL_MODEL:
         raise ValueError("PP-H2 model differs from the executable formal client")
     if manifest.reasoning_effort != FORMAL_REASONING_EFFORT:
@@ -287,11 +291,9 @@ def build_holdout2_preflight(
     leakage = validate_holdout2_leakage(manifest, root=root)
     if not leakage.passed:
         raise ValueError(f"PP-H2 leakage/near-duplicate preflight failed: {leakage}")
-    lock = load_holdout2_lock(root / lock_path)
-    frozen_hashes = assert_frozen_assets(root, lock)
     runs_per_approach = len(manifest.cases) * manifest.repetitions_per_case
     base_model_calls = runs_per_approach * 2 + runs_per_approach
-    return Holdout2PreflightReport(
+    return Holdout2PlanReport(
         suite_id=manifest.suite_id,
         suite_version=manifest.suite_version,
         independent_case_count=len(manifest.cases),
@@ -316,10 +318,21 @@ def build_holdout2_preflight(
             ),
         },
         leakage=leakage,
-        frozen_asset_hashes=frozen_hashes,
         cost_estimate=estimate_cost(manifest),
         paid_client_created=False,
     )
+
+
+def build_holdout2_preflight(
+    manifest: Holdout2Manifest,
+    *,
+    root: Path = Path("."),
+    lock_path: Path = Path("evaluation/suites/holdout-v0.2.lock.json"),
+) -> Holdout2PreflightReport:
+    plan = build_holdout2_plan(manifest, root=root)
+    lock = load_holdout2_lock(root / lock_path)
+    frozen_hashes = assert_frozen_assets(root, lock)
+    return Holdout2PreflightReport(**plan.model_dump(), frozen_asset_hashes=frozen_hashes)
 
 
 def assert_holdout2_database_ready(settings: Settings, manifest: Holdout2Manifest) -> None:

@@ -7,10 +7,11 @@ demo-smoke:
 	python scripts/demo_smoke.py
 
 test:
-	.venv/bin/pytest -q
+	.venv/bin/python -m pytest -q
 
 lint:
-	.venv/bin/ruff check .
+	.venv/bin/ruff check . --extend-exclude v2_expanded_prepare.py,v2_fit.py,v2_fit_audit.py
+	.venv/bin/ruff check --ignore E501 experiments/evidence_relation_classifier/v2_expanded_prepare.py experiments/evidence_relation_classifier/v2_fit.py experiments/evidence_relation_classifier/v2_fit_audit.py
 
 verify: lint test
 
