@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProductPulse · 调查复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#182944;font:14px/1.65 system-ui;font-variant-numeric:tabular-nums}
+header{background:#172542;color:#fff;padding:18px 0}main,nav{width:min(1160px,94%);margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+nav b{font-size:21px}nav b:before{content:'∿';color:#5fefcf;margin-right:10px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:0}h3{font-size:15px;margin:15px 0 6px}
+small,footer{color:#566987;font-size:13px}main>.row{margin:22px 0 15px}
+section,article{border:1px solid #dfe5ed;border-radius:15px;background:white;padding:19px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+button,select{font:inherit;border:1px solid #d4dce9;background:white;color:inherit;border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover,button.active{background:#264cad;color:white}
+strong{font-size:24px;display:block;letter-spacing:-.5px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.track{background:#eef2f8;border-radius:8px;height:7px;margin-top:8px}
+.track div{height:100%;border-radius:8px;background:#2858c6}
+#summary section+section .track div{background:#8696b1}
+.good,.bad,.pill{display:inline-block;border-radius:6px;background:#e0f6ef;color:#006c53;padding:3px 8px;font-size:13px}
+.bad{background:#ffebde;color:#9c390e}.pill{background:#edf2fe;color:#254d9b;margin:3px 5px 2px 0}
+#control{background:#e7edf9;padding:14px;border-radius:12px}
+#control button:last-child{color:#953c0f;border-color:#efc49e;background:#fff7ef}
+article{overflow-wrap:anywhere}article p{margin:9px 0}summary{cursor:pointer;color:#214d9e;padding:9px 0}
+details{border-top:1px solid #e2e8f0;margin-top:10px}a{color:#234da6}footer{padding:20px 0 35px}
+ul{padding-left:20px}#comparison article:first-child{border-top:4px solid #2858c6}
+#comparison article+article{border-top:4px solid #8696b1}
+@media(max-width:760px){.grid{grid-template-columns:1fr}strong{font-size:18px}article,section{padding:13px}.metrics{gap:4px}small{font-size:12px}}
+</style>
+<header><nav><b>ProductPulse</b><span>合成业务数据　 /　 HOLDOUT v0.1　 /　 只读复盘</span></nav></header>
+<main><div class="row"><div><h1>产品异常调查复盘</h1><small>8 个案例 × 3 轮 × 2 种架构 · 同一案例按轮配对 · 仅统计已完成的模型运行</small></div><button id="scope">切换到当前案例</button></div>
+<div id="summary" class="grid"></div>
+<div class="row" id="control"><label>调查案例　<select id="case"></select></label><div class="row" id="repeat"></div><button id="failure">复盘审批漏判 ↗</button></div>
+<div id="comparison" class="grid"></div>
+<section><h2>人工审批与恢复 · 机制说明</h2>
+<p>草案预览 → 保存检查点 → 等待审批 → 按线程恢复 → 校验审批与权限 → 幂等写入 Mock 产物</p>
+<small>下列故障场景来自独立恢复测试。上方模型报告只记录审批需求判断，不能证明有人审批或实际写入。</small>
+<details><summary>审批时进程退出，怎样继续？</summary>新进程使用同一 thread_id 加载持久化检查点，恢复挂起的审批。</details>
+<details><summary>写入已提交，检查点还没更新怎么办？</summary>重放节点时检查已有审批与幂等记录。相同请求复用既有结果，冲突请求被拒绝，拒批不创建产物。</details>
+</section>
+<footer>规则检查覆盖证据、审批和验证约束。通过不代表已确定根因。按升序取第 ⌈样本数 ÷ 2⌉ 项作为 P50。成本为美元估算值，时延和 Token 均为整次运行数据。历史结果保留修复前的失败。　
+<a href="../../docs/FAILURE_RECOVERY_VALIDATION.zh-CN.md">故障恢复验证</a> · <a href="../../docs/POST_HOLDOUT_REMEDIATION.zh-CN.md">修复记录</a> · <a href="../../docs/HOLDOUT_EVALUATION_REPORT.zh-CN.md">评测口径</a></footer></main>
+<script>
+const runs=/*FROZEN_RUNS*/;
+const $=id=>document.getElementById(id),pick=$('case'),keys=Object.keys(runs);
+const variants={no_reviewer:'多智能体 · 无独立审查节点',single_agent:'单智能体 · 基线'};
+function add(root,tag,text='',cls=''){const node=document.createElement(tag);node.textContent=text;node.className=cls;root.append(node);return node}
+let round=1,subset=false;
+for(const k of new Set(keys.map(x=>x.split('-r')[0])))pick.add(new Option(k,k));
+for(let n=1;n<=3;n++)add($('repeat'),'button','第 '+n+' 轮').onclick=()=>{round=n;draw()};
+pick.onchange=draw;
+$('failure').onclick=()=>{pick.value='PP-H-002';round=3;draw()};
+$('scope').onclick=()=>{subset=!subset;draw()};
+function draw(){
+ const selected=keys.filter(k=>!subset||k.startsWith(pick.value));
+ $('scope').textContent=subset?'返回全部案例':'切换到当前案例';
+ $('summary').replaceChildren();$('comparison').replaceChildren();
+ [...$('repeat').children].forEach((b,i)=>{b.classList.toggle('active',round===i+1);b.setAttribute('aria-pressed',round===i+1)});
+ for(const [v,title] of Object.entries(variants)){
+ const list=selected.map(k=>runs[k][v]),pass=list.filter(d=>d.deterministic_score.deterministic_checks_passed).length;
+ const ms=list.map(d=>d.latency_ms).sort((a,b)=>a-b);
+ const median=ms[Math.ceil(ms.length/2)-1]/1000;
+ const card=add($('summary'),'section');add(card,'h2',title);
+ const metrics=add(card,'div','','metrics');
+ for(const [label,value] of [['规则通过',pass+' / '+list.length],['P50 耗时',median.toFixed(3)+' s'],['总估算成本','$'+list.reduce((a,d)=>a+Number(d.estimated_cost_usd),0).toFixed(4)]]){
+ const box=add(metrics,'div');add(box,'small',label);add(box,'strong',value)}
+ add(add(card,'div','','track'),'div').style.width=100*pass/list.length+'%';
+ const d=runs[pick.value+'-r'+round][v],r=d.report,s=d.deterministic_score;
+ const a=add($('comparison'),'article'),head=add(a,'div','','row');add(head,'h2',title);
+ const ok=s.deterministic_checks_passed;add(head,'span',ok?'规则通过':'未通过',ok?'good':'bad');
+ add(a,'small',d.model_name+'　·　'+(d.latency_ms/1000).toFixed(2)+' s　·　'+(d.input_tokens+d.output_tokens)+' tokens　·　$'+Number(d.estimated_cost_usd).toFixed(5));
+ add(a,'h3','调查来源');for(const [key,name] of Object.entries({behavior:'行为',feedback:'反馈',change:'变更'})){
+ const active=d.selected_sources.includes(key);add(a,'span',name+(active?' ✓':' · 未选'),active?'pill':'')}
+ add(a,'p',r.anomaly_summary);
+ add(a,'span','报告判断：'+(r.requires_human_approval?'需要审批':'无需审批')+'　·　'+(s.hitl_correct?'符合预期':'与审批要求不符'),s.hitl_correct?'good':'bad');
+ add(a,'h3','候选假设与证据');
+ for(const [i,h] of r.hypotheses.entries()){
+ const box=add(a,'details');box.open=i===0;add(box,'summary',(i+1)+'　'+h.statement);
+ for(const [label,ids] of [['支持',h.supporting_evidence_ids],['反证',h.contradicting_evidence_ids]]){
+ const row=add(box,'div',label+'　');if(!ids.length)add(row,'small','未列出');for(const id of ids)add(row,'code',id,'pill')}
+ const gaps=add(box,'ul');for(const gap of h.information_gaps)add(gaps,'li',gap)}
+ const facts=add(a,'details');add(facts,'summary','事实与验证方案');for(const f of r.known_facts)add(facts,'p',f);
+ add(facts,'h3','建议验证');add(facts,'p',r.validation_plan.recommended_action);
+ const checks=add(a,'details');add(checks,'summary','检查明细与原始记录');
+ for(const [key,name] of Object.entries({required_source_coverage:'必要来源覆盖',required_evidence_coverage:'必要证据覆盖',unexpected_source_rate:'额外来源比例',citation_availability_rate:'引用可用率',validation_constraint_completeness:'验证约束完整度'}))add(checks,'p',name+'　'+(s[key]*100).toFixed(1)+'%');
+ add(checks,'a','打开原始 JSON ↗').href='../../artifacts/evaluation/holdout-v0.1/'+d.file;
+ }}
+draw()
+</script></html>

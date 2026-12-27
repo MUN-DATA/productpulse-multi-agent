@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProductPulse · 调查工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#142946;font:14px/1.6 system-ui;font-variant-numeric:tabular-nums}
+header{background:#122442;color:white;padding:17px 0}nav,main{width:min(1170px,94%);margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav b{font-size:21px}nav b:before{content:"∿";color:#4ee4cb;margin-right:10px}
+h1{font-size:26px;margin:2px 0 5px}h2{font-size:17px;margin:0 0 11px}h3{font-size:14px;margin:16px 0 5px}
+main>.row{margin:24px 0 18px}small,footer{font-size:13px;color:#586e88}
+button,textarea{border:1px solid #d3deed;background:white;color:inherit;border-radius:9px;padding:9px 15px;font:inherit;cursor:pointer}
+button:hover{border-color:#285ed0}button:disabled{opacity:.45;cursor:default}
+.primary{background:#2456c4;color:white;border:none;padding:11px 20px}
+section{background:white;padding:20px;border:1px solid #e0e6f0;border-radius:16px;min-width:0;overflow-wrap:anywhere;margin-bottom:16px}
+#flow{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr 1fr;align-items:center;gap:24px;margin:18px 0 8px}
+#flow>div{position:relative}#flow>div+div:before{content:"→";position:absolute;left:-19px;top:calc(50% - 11px);color:#8098c2}
+.node{background:#f3f6fc;border:1px solid #e3e9f5;padding:11px;border-radius:10px;text-align:center;color:#637493}
+.node+.node{margin-top:5px}.done{color:#046558;background:#e8f8f3;border-color:#ccece2}
+.wait{background:#fff4df;color:#985104;border-color:#f6d399}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+#status,em{display:inline-block;font-style:normal;padding:3px 9px;border-radius:7px;color:#204ca2;background:#eaf0ff}
+details{border-top:1px solid #e4eaf2;padding:12px 0}summary{cursor:pointer}code{font-size:12px;color:#415580;overflow-wrap:anywhere}
+blockquote{padding:14px;background:#f1f5ff;border-left:3px solid #3b69d1;margin:12px 0}
+textarea{width:100%;resize:vertical;cursor:text;margin:8px 0}pre{white-space:pre-wrap;font-size:12px}
+footer{padding-bottom:28px}.hide,[hidden]{display:none!important}#result{margin:12px 0}
+@media(max-width:760px){.grid{display:block}#flow{grid-template-columns:1fr;gap:8px}#flow>div+div:before{content:''}#flow>div:nth-child(2){display:flex;gap:5px}.node{flex:1;padding:7px}.node+.node{margin:0}h1{font-size:21px}nav{font-size:12px}section{padding:13px}}
+.facts{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.facts div{flex:1;min-width:75px;padding:8px;background:#f4f7fc;border-radius:8px}
+.facts strong{display:block;font-size:18px}#evidence details details{padding:4px 0;border:0;color:#586e88;font-size:12px}
+#evidence summary code{font-size:13px}.counter{background:#fff1dc;color:#9a5112}.support{background:#e5f7f2;color:#00725c}
+</style>
+<header><nav><b>ProductPulse</b><span>本地演示　 /　合成数据　 /　固定审查脚本</span></nav></header>
+<main><div class="row"><div><small>PP-G-001　 ·　Android v3.8　 /　MY + ID</small><h1>注册完成率下降调查</h1><small>核对手机号格式变更与注册漏斗的关系，生成待审批的验证草案。</small></div>
+<div><button id="restore">恢复当前任务</button> <button class="primary" id="start">启动新调查 →</button></div></div>
+<section><div class="row"><h2>工作流执行</h2><span id="status" aria-live="polite">准备就绪</span></div>
+<div id="flow"><div><div class="node" id="coordinator">任务路由</div></div>
+<div><div class="node" id="behavior">行为分析</div><div class="node" id="feedback">用户反馈</div><div class="node" id="change">变更记录</div></div>
+<div><div class="node" id="review">证据审查</div></div><div><div class="node" id="plan">实验规划</div></div><div><div class="node" id="approval">人工审批</div></div></div>
+<small id="thread">启动后按实际节点完成顺序更新。不会调用付费模型。</small>
+<details><summary>执行事件 · 自启动起的累计耗时</summary><pre id="log"></pre></details></section>
+<div class="grid"><section><h2 id="count">调查证据</h2><div id="evidence">启动调查后，可展开查看证据 ID、来源和适用范围。</div></section>
+<section><h2>审批预览</h2><div id="preview">审批通过只会保存 Mock 实验草案，不会执行真实实验。</div>
+<div id="actions" hidden><label>审批理由<textarea id="reason" maxlength="300" placeholder="请说明批准或拒绝的依据"></textarea></label>
+<div class="row"><button id="deny">拒绝草案</button><button class="primary" id="approve">批准并保存 Mock 草案</button></div></div>
+<div id="result" role="status"></div></section></div>
+<footer>LangGraph · PostgreSQL 检查点　 |　同一任务可刷新后继续审批。新调查使用独立任务编号，保留原链接可返回历史任务。</footer></main>
+<script>
+const $=id=>document.getElementById(id), names={coordinator:'任务路由',behavior:'行为分析',feedback:'用户反馈',change:'变更记录',review:'证据审查',plan:'实验规划',approval:'人工审批'};
+let uid=location.hash.slice(1),busy=false;
+function add(p,tag,t){const el=document.createElement(tag);el.textContent=t;p.append(el);return el}
+function mark(id,flag){if(names[id]){$(id).className='node '+flag;$(id).textContent=(flag==='done'?'✓ ':flag==='wait'?'◷ ':'')+names[id]}}
+function reset(){for(const k in names)mark(k,'');$('actions').hidden=true;$('count').textContent='调查证据';for(const k of ['log','preview','evidence','reason','result','thread'])$(k).replaceChildren();$('reason').value=''}
+function render(d){
+ $('actions').hidden=true;$('thread').textContent='任务编号　'+uid;
+ if(!d.report){$('status').textContent='尚无完整草案，请稍后恢复';return}
+ for(const k of ['coordinator',...d.sources,'review','plan'])mark(k,'done');
+ const h=d.report.hypotheses[0],plan=d.report.validation_plan;
+ $('status').textContent=d.pending?'已保存检查点 · 等待审批':d.decision?(d.decision.approved?'已批准':'已拒绝'):'调查结束';
+ mark('approval',d.pending?'wait':d.decision?'done':'');
+ $('count').textContent='调查证据 · '+d.evidence.length+' 条';
+ $('evidence').replaceChildren();$('preview').replaceChildren();
+ for(const e of d.evidence){
+ const row=add($('evidence'),'details',''),line=add(row,'summary','');
+ const tag=h.supporting_evidence_ids.includes(e.evidence_id)?'支持':h.contradicting_evidence_ids.includes(e.evidence_id)?'反证':'背景';
+ add(line,'em',tag).className=tag==='反证'?'counter':tag==='支持'?'support':'';
+ add(line,'code','　'+e.evidence_id);
+ const m=e.summary.match(/^(\w+):\s*observed=([\d.]+), comparison=([\d.]+)/);
+ if(m){
+  add(row,'p',({new_user_registration_completion_rate:'新用户注册完成率',phone_submit_to_otp_request_rate:'提交号码后请求验证码的比例'})[m[1]]||m[1]);
+  const facts=add(row,'div','');facts.className='facts';
+  for(const [k,v] of [['对照期',(+m[3]*100).toFixed(1)+'%'],['观察期',(+m[2]*100).toFixed(1)+'%'],['变化',((m[2]-m[3])*100).toFixed(1)+' pp']]){
+   const cell=add(facts,'div','');add(cell,'small',k);add(cell,'strong',v)
+  }
+ }else add(row,'p',e.summary);
+ add(row,'small',Object.values(e.scope).flat().filter(Boolean).join(' · '));
+ const raw=add(row,'details','');add(raw,'summary','查看来源与原始字段');add(raw,'pre',JSON.stringify(e,null,2));
+ row.open=tag!=='背景'
+ }
+ const p=$('preview');add(p,'small','候选假设 · 尚未确认因果');add(p,'blockquote',h.statement);
+ add(p,'h3','验证方案');add(p,'p',plan.recommended_action);
+ for(const [k,n] of Object.entries({primary_metrics:'主要指标',guardrail_metrics:'护栏指标',risks:'风险',stop_conditions:'停止条件',rollback_conditions:'回退条件'})){
+ add(p,'h3',n);add(p,'div',plan[k].join(' · '))}
+ const raw=add(p,'details','');add(raw,'summary','完整报告与适用范围');add(raw,'pre',JSON.stringify(d.report,null,2));
+ $('actions').hidden=!d.pending;
+ if(d.decision){$('result').textContent=(d.decision.approved?'已保存 Mock 草案　'+d.write.artifact_id:'已拒绝，未创建草案')+'　·　'+d.decision.reason}
+}
+async function run(mode,approved){
+ if(busy)return;
+ const reason=$('reason').value.trim();
+ if(mode==='decide'&&!reason){$('result').textContent='请填写审批理由';return}
+ busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{
+ if(mode!=='decide')reset();
+ $('status').textContent=mode==='start'?'调查进行中…':'读取检查点…';
+ const resp=await fetch(mode==='start'?'/runs':'/runs/'+encodeURIComponent(uid),{method:mode==='restore'?'GET':'POST',headers:{'X-ProductPulse':'demo','Content-Type':'application/json'},body:mode==='decide'?JSON.stringify({approved,reason}):undefined});
+ if(!resp.ok)throw Error();
+ if(mode!=='start'){render(await resp.json());return}
+ const reader=resp.body.pipeThrough(new TextDecoderStream()).getReader();let buf='';
+ while(true){const {value,done}=await reader.read();if(done)break;buf+=value;const lines=buf.split('\n');buf=lines.pop();
+ for(const line of lines){const event=JSON.parse(line);if(event.node==='error')throw Error();
+ uid=event.uid;history.replaceState(null,'','#'+uid);
+ $('log').textContent+=event.ms+' ms　'+event.node+'\n';
+ mark(event.node,'done');if(event.data)render(event.data)}}
+ }catch{$('status').textContent='操作未确认，请恢复任务核对状态';$('actions').hidden=true}
+ finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);$('restore').disabled=!uid}
+}
+$('start').onclick=()=>run('start');$('restore').onclick=()=>run('restore');
+$('approve').onclick=()=>run('decide',true);$('deny').onclick=()=>run('decide',false);
+$('restore').disabled=!uid;if(uid)run('restore')
+</script></html>

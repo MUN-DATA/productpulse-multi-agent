@@ -6,6 +6,40 @@ hypotheses, and prepare validation plans. All business data is synthetic and all
 
 **Stack:** Python · FastAPI · LangGraph · PostgreSQL · Docker Compose · pytest
 
+## Run the interactive investigation
+
+![Android signup investigation and approval preview](docs/live-demo.png)
+
+With the project installed in an activated Python environment and Docker running:
+
+```sh
+docker compose up -d --wait db
+export DATABASE_URL=postgresql://productpulse:productpulse_local_only@127.0.0.1:55432/productpulse_dev
+python -m scripts.setup_checkpoint
+python -m uvicorn app.api.live_demo:app --host 127.0.0.1 --port 8092
+```
+
+Open [the local workbench](http://127.0.0.1:8092/), start PP-G-001 and inspect the evidence.
+Refresh the task URL before approving or rejecting. Each new investigation gets its own thread.
+The live graph reads seeded synthetic data and streams node completions. The review uses a
+fixed script with no model calls. Times are cumulative from start, not per-node durations.
+PostgreSQL retains checkpoints and decisions. Approval creates a **Mock** draft only.
+This unauthenticated, single-worker demo must stay on loopback.
+
+## Inspect a missed approval offline
+
+![Side-by-side investigation review](docs/investigation-preview.png)
+
+Run `python scripts/build_investigation_demo.py` with Python 3.11+ and open
+`output/productpulse/index.html` in a browser. No server, database, API key or model call is required.
+Keep the generated file in place to follow relative links to the frozen JSON and validation records.
+
+Select **复盘审批漏判** to inspect PP-H-002, round 3. Compare the approval flags, expand each
+hypothesis to inspect supporting and conflicting evidence IDs, then open the gate details.
+The viewer pairs 48 completed synthetic holdout runs. It shows historical model decisions,
+not live approvals or writes. [Recovery tests](docs/FAILURE_RECOVERY_VALIDATION.zh-CN.md)
+document separate process-restart and idempotency checks.
+
 ## Features
 
 - Conditional routing and parallel investigation by Behavior, Feedback, and Change specialists.
